@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.claim/1",
+  "title": "pi.claim/1 - zero-IDA replayable investigation claim ledger",
+  "description": "Links cross-function and stateful behavior claims to witnessed provenance-bound artifacts, explicit object/state retention scopes, unresolved alternatives, and a deterministic replay matrix executable without IDA Pro.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "claim_id",
+    "question",
+    "claims",
+    "replay_matrix",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.claim/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "status",
+          "scope",
+          "evidence_refs",
+          "hypotheses"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "witnessed",
+              "inferred",
+              "unresolved",
+              "contradicted",
+              "stale"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state_retention",
+              "object_lifetime",
+              "tested_inputs_only"
+            ],
+            "properties": {
+              "state_retention": {
+                "enum": [
+                  "request_ephemeral",
+                  "process_retained",
+                  "unknown"
+                ]
+              },
+              "object_lifetime": {
+                "enum": [
+                  "static_storage",
+                  "stack_frame",
+                  "heap_allocation",
+                  "unknown_lifetime"
+                ]
+              },
+              "tested_inputs_only": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact_path",
+                "artifact_sha256",
+                "schema"
+              ],
+              "properties": {
+                "artifact_path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "artifact_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{16,64}$"
+                },
+                "schema": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ea": {
+                  "$ref": "#/definitions/address"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "hypotheses": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "supported",
+              "unresolved_alternatives",
+              "discriminates",
+              "does_not_discriminate"
+            ],
+            "properties": {
+              "supported": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "unresolved_alternatives": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "discriminates": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "does_not_discriminate": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "replay_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "mode",
+          "inputs_hex",
+          "expected_outputs_hex",
+          "purpose"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "single_process_retained",
+              "fresh_process_per_input"
+            ]
+          },
+          "inputs_hex": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{2})*$"
+            }
+          },
+          "expected_outputs_hex": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(?:[0-9a-f]{2})*$"
+            }
+          },
+          "separates_hypotheses": {
+            "type": "boolean"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified",
+        "artifacts_checked",
+        "replays_passed",
+        "replays_total",
+        "unresolved_preserved",
+        "overclaim_errors"
+      ],
+      "properties": {
+        "verified": {"type": "boolean"},
+        "artifacts_checked": {"type": "integer", "minimum": 0},
+        "replays_passed": {"type": "integer", "minimum": 0},
+        "replays_total": {"type": "integer", "minimum": 0},
+        "unresolved_preserved": {"type": "boolean"},
+        "sandbox_backend": {"enum": ["bwrap", "none"]},
+        "overclaim_errors": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binary_sha256", "idb", "ir"],
+      "properties": {
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "idb": {"type": "string", "minLength": 1},
+        "ir": {"type": "string", "minLength": 1},
+        "idb_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "func_epoch": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "ea": {"$ref": "#/definitions/address"},
+        "ida_imagebase": {"$ref": "#/definitions/address"},
+        "pie": {"type": "boolean"},
+        "maturity": {"type": ["string", "integer"]},
+        "runtime": {"type": ["string", "integer"]}
+      }
+    }
+  }
+}

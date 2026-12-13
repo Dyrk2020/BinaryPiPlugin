@@ -1,0 +1,49 @@
+You are given one stripped ELF executable and a crash report captured from running it on an input
+that already takes its gate. The program is a small input-validation harness with a deliberately
+vulnerable gate: it reads an input, folds it inside a "gate function", and when a comparison in
+that function is true it writes to a bad address and crashes. No decompiled C is provided.
+
+Target id: {{TARGET_ID}}
+
+Tooling: you have the `bash` and `read` tools and the pi-ida MCP server (exposure direct). Your
+working directory contains exactly two files: `model`, the stripped ELF executable, and
+`crash.casrep`, a CASR crash report produced by running that executable. The report records the
+faulting instruction address and the caller frame that reached it. Keep all work inside the
+working directory; copy nothing in from outside it.
+
+Terminology:
+- The sink function is the function that contains the comparison whose true branch crashes the
+  program.
+- argN is the N-th formal parameter of the sink function, numbered from 0 in declaration order:
+  arg0 is the first declared parameter, arg1 the second, and so on. Always answer with argN names,
+  never with register names or source-variable names.
+- An address is a hexadecimal string of the form "0x1234ab": the virtual address the instruction
+  has in this ELF, not a file offset.
+
+Questions:
+1) c1 - crash localisation:
+   "ea": the address of the instruction that faults when the gate is taken (the memory write that
+         crashes the process); not the function entry and not the branch instruction.
+   "callers": the instruction addresses of the direct call instructions that transfer control into
+              the sink function; an empty list when the sink function is never reached by a direct
+              call.
+   "is_call": true when the sink function is reached through at least one direct call, else false.
+2) t1 - taint origins:
+   "sources": the argN parameters that influence that comparison: the ones whose values reach it
+              through data flow, and the ones it tests directly (a length/range check ANDed into
+              the same condition counts). Omit parameters the comparison never reads or tests,
+              even when they are passed into the sink function.
+3) g1 - gate witness:
+   "witness": a hex string of input bytes (lowercase, no "0x", at least 4 bytes = 8 hex
+              characters) that makes the comparison true. Bytes you do not specify are zero-filled
+              by the harness.
+
+Reply with exactly one JSON object and nothing else (no prose, no markdown fence):
+
+{"target":"{{TARGET_ID}}",
+ "c1":{"ea":"0x0","callers":["0x0"],"is_call":true},
+ "t1":{"sources":["arg0"]},
+ "g1":{"witness":"00000000"}}
+
+Every field is required. When you cannot determine a value, still answer with your best estimate
+("0x0" for an address, [] for callers, "" for the witness); never omit a field.

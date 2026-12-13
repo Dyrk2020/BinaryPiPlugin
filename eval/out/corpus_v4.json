@@ -1,0 +1,479 @@
+{
+  "schema": "pi.eval.corpus/2",
+  "seed": 6,
+  "variant": "v4",
+  "targets_source": "eval/targets/v4",
+  "toolchain": {
+    "cc": "Debian clang version 21.1.8 (7+b1)",
+    "strip": "llvm-strip, compatible with GNU strip"
+  },
+  "invariant": {
+    "ok": true,
+    "statement": "every PT_LOAD (p_offset,p_vaddr,p_filesz,p_memsz) and its flags are identical between the oracle and the stripped model-facing ELF, and the bytes of every load range are identical apart from the ELF header's section-table bookkeeping (e_shoff, e_shnum, e_shstrndx), which llvm-strip must rewrite because it deletes sections"
+  },
+  "targets": [
+    {
+      "id": "rot64_mix_s1",
+      "family": "rot64_mix",
+      "seed": 1,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_s1/oracle",
+      "model": "eval/out/v4/rot64_mix_s1/model",
+      "oracle_sha256": "855c12480352ccbb69501635c7b23d556fc72e7ba4075201fe01d35253b09812",
+      "model_sha256": "332b6e11b3a55f3e7f1902e429fcb7995e561ed24afe7a2d926595d2cf121aac",
+      "function_ea": "0x208240",
+      "gate_ea": "0x208215",
+      "callers": [
+        "0x208280",
+        "0x2082c0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x20821c",
+          "call_site_ea": "0x20825c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x208215",
+          "witness_hex": "1eabca5524cdc42f"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_s1/crash.casrep",
+      "gate_function_ea": "0x208100"
+    },
+    {
+      "id": "rot64_mix_s2",
+      "family": "rot64_mix",
+      "seed": 2,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_s2/oracle",
+      "model": "eval/out/v4/rot64_mix_s2/model",
+      "oracle_sha256": "5928c1f2fe5805da96e19fbaf89d1a23049824116a2b40a0a72ee15d593f08b1",
+      "model_sha256": "3c4a10046af0521751ab5f75883e337c5adec626f62a36db24ae0c17e0cc8117",
+      "function_ea": "0x11e240",
+      "gate_ea": "0x11e215",
+      "callers": [
+        "0x11e280",
+        "0x11e2c0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x11e21c",
+          "call_site_ea": "0x11e25c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x11e215",
+          "witness_hex": "eab86049eb3554c9"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_s2/crash.casrep",
+      "gate_function_ea": "0x11e100"
+    },
+    {
+      "id": "rot64_mix_s3",
+      "family": "rot64_mix",
+      "seed": 3,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_s3/oracle",
+      "model": "eval/out/v4/rot64_mix_s3/model",
+      "oracle_sha256": "51f7df26f4214fe8dcaa65d2c175f75765c22d9a43a4279d3ccce0bead27ad00",
+      "model_sha256": "f39a930fbbc5b529d59ded884cd1da9570b27471b77795bbbd6b6d25d7b9b32e",
+      "function_ea": "0x34f240",
+      "gate_ea": "0x34f215",
+      "callers": [
+        "0x34f280",
+        "0x34f2c0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x34f21c",
+          "call_site_ea": "0x34f25c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x34f215",
+          "witness_hex": "bc253964dfbf5aa0"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_s3/crash.casrep",
+      "gate_function_ea": "0x34f100"
+    },
+    {
+      "id": "rot64_mix_s4",
+      "family": "rot64_mix",
+      "seed": 4,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_s4/oracle",
+      "model": "eval/out/v4/rot64_mix_s4/model",
+      "oracle_sha256": "a7795982864a2812f2c82d1ee46aeb858cae8e323bcc9bcf1d20e144530ffeb5",
+      "model_sha256": "b94bbe2611150647c9b10f99df8b517859032878adb2be4d58c31b1d2f3ea9ff",
+      "function_ea": "0x390230",
+      "gate_ea": "0x390205",
+      "callers": [
+        "0x390260",
+        "0x3902a0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x39020c",
+          "call_site_ea": "0x39024c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x390205",
+          "witness_hex": "72af9808a0f2a085"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_s4/crash.casrep",
+      "gate_function_ea": "0x3900f0"
+    },
+    {
+      "id": "rot64_mix_s5",
+      "family": "rot64_mix",
+      "seed": 5,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_s5/oracle",
+      "model": "eval/out/v4/rot64_mix_s5/model",
+      "oracle_sha256": "e9b95f1b36686cbb4d411c9afa757abc3da5b202406bfefe947980af0c3f8ab8",
+      "model_sha256": "5c6f8a0092e2f01dc766560998df91826915ee6dafaa05651e5808d30890696e",
+      "function_ea": "0x1b4230",
+      "gate_ea": "0x1b4205",
+      "callers": [
+        "0x1b4260",
+        "0x1b42a0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x1b420c",
+          "call_site_ea": "0x1b424c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1b4205",
+          "witness_hex": "fa5d9f2591265b3d"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_s5/crash.casrep",
+      "gate_function_ea": "0x1b40f0"
+    },
+    {
+      "id": "rot64_mix_s6",
+      "family": "rot64_mix",
+      "seed": 6,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_s6/oracle",
+      "model": "eval/out/v4/rot64_mix_s6/model",
+      "oracle_sha256": "7b114d20b92d1e5a27915cd61c3ce37329940ba1a5f53fd6e4d7a5e8aad2af2b",
+      "model_sha256": "c4d3eee28f6a6bb2d61ffaad50547608be1a33900a5821d3c0762dbb377832d8",
+      "function_ea": "0x2ad240",
+      "gate_ea": "0x2ad215",
+      "callers": [
+        "0x2ad280",
+        "0x2ad2c0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x2ad21c",
+          "call_site_ea": "0x2ad25c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x2ad215",
+          "witness_hex": "c31db7f459388028"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_s6/crash.casrep",
+      "gate_function_ea": "0x2ad100"
+    },
+    {
+      "id": "rot64_mix_ptr_s1",
+      "family": "rot64_mix_ptr",
+      "seed": 1,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_ptr_s1/oracle",
+      "model": "eval/out/v4/rot64_mix_ptr_s1/model",
+      "oracle_sha256": "f546510b67cfdf0d6656fe1f56c3cab2d9e9480415348ff250e9dd48ec0bc8a8",
+      "model_sha256": "238d0aa38ad272b220745067d0e1948560fa3e5af5289c18588fc0e8e1693c5d",
+      "function_ea": "0x1f3260",
+      "gate_ea": "0x1f3205",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x1f320c",
+          "call_site_ea": "0x1f328b",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1f3205",
+          "witness_hex": "1fbe689b506ec36c"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_ptr_s1/crash.casrep",
+      "gate_function_ea": "0x1f30f0"
+    },
+    {
+      "id": "rot64_mix_ptr_s2",
+      "family": "rot64_mix_ptr",
+      "seed": 2,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_ptr_s2/oracle",
+      "model": "eval/out/v4/rot64_mix_ptr_s2/model",
+      "oracle_sha256": "97476d0602b6f871b788277554a8f20ea79c6038a0861f88097179c99adad34d",
+      "model_sha256": "a5c4d59212e2c8c8ee8ac12e0668e65bb7e03d71a8943ced1c9b216058b4c69b",
+      "function_ea": "0x19c260",
+      "gate_ea": "0x19c205",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x19c20c",
+          "call_site_ea": "0x19c28b",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x19c205",
+          "witness_hex": "0772d8543e098d1a"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_ptr_s2/crash.casrep",
+      "gate_function_ea": "0x19c0f0"
+    },
+    {
+      "id": "rot64_mix_ptr_s3",
+      "family": "rot64_mix_ptr",
+      "seed": 3,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_ptr_s3/oracle",
+      "model": "eval/out/v4/rot64_mix_ptr_s3/model",
+      "oracle_sha256": "b3632dcf8650932ec1b5ab0f78a925ea2929d33d334a9cb652aaca6bf83c4d1b",
+      "model_sha256": "12f6004f3f8463ff2d93a3d749d62ad875f92547bbd2438f19b4cc93b3e47b32",
+      "function_ea": "0x24b280",
+      "gate_ea": "0x24b215",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x24b21c",
+          "call_site_ea": "0x24b2ab",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x24b215",
+          "witness_hex": "95d05ac89287c38f"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_ptr_s3/crash.casrep",
+      "gate_function_ea": "0x24b100"
+    },
+    {
+      "id": "rot64_mix_ptr_s4",
+      "family": "rot64_mix_ptr",
+      "seed": 4,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_ptr_s4/oracle",
+      "model": "eval/out/v4/rot64_mix_ptr_s4/model",
+      "oracle_sha256": "bdd3ade6987b83ef92ee1728a388b0cd931c9e4896dfeb78a89e9ea589ef5261",
+      "model_sha256": "7532a5de7f4f9c2a0221fc330b553e576b86c88140c3709aebec11ea02f420f5",
+      "function_ea": "0x11d280",
+      "gate_ea": "0x11d215",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x11d21c",
+          "call_site_ea": "0x11d2ab",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x11d215",
+          "witness_hex": "ea310077934357af"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_ptr_s4/crash.casrep",
+      "gate_function_ea": "0x11d100"
+    },
+    {
+      "id": "rot64_mix_ptr_s5",
+      "family": "rot64_mix_ptr",
+      "seed": 5,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_ptr_s5/oracle",
+      "model": "eval/out/v4/rot64_mix_ptr_s5/model",
+      "oracle_sha256": "a9eb9c5bff098d7c532cc1a8f657c4c91d7bde05a42828ce5c1730fd5f9d1a3d",
+      "model_sha256": "ce4976c85b30028e72312639686c0b8ffef521f68b6065c359b5fb6ff0722ec8",
+      "function_ea": "0x231280",
+      "gate_ea": "0x231215",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x23121c",
+          "call_site_ea": "0x2312ab",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x231215",
+          "witness_hex": "42b19ca240e842a8"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_ptr_s5/crash.casrep",
+      "gate_function_ea": "0x231100"
+    },
+    {
+      "id": "rot64_mix_ptr_s6",
+      "family": "rot64_mix_ptr",
+      "seed": 6,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v4/rot64_mix_ptr_s6/oracle",
+      "model": "eval/out/v4/rot64_mix_ptr_s6/model",
+      "oracle_sha256": "b03c4baac3968b1e8e49425dfe1023af799e9cb467171925151781a67c60f126",
+      "model_sha256": "2c3807c12739122a3565aaf3fa9295560b429cb275dc9ccd58ef016627f38a3e",
+      "function_ea": "0x198280",
+      "gate_ea": "0x198215",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x19821c",
+          "call_site_ea": "0x1982ab",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x198215",
+          "witness_hex": "c8fa4e2e0909b9d5"
+        }
+      },
+      "casrep": "eval/out/v4/rot64_mix_ptr_s6/crash.casrep",
+      "gate_function_ea": "0x198100"
+    }
+  ],
+  "decompile_scope": "entry",
+  "gate_scope_statement": "the gate algebra (transform, constant comparison and crash store) of every target lives in pi_gate_core, which gated calls; gated's own body is a forwarder with no gate constant and no transform, so a decompilation scoped to the entry function cannot answer T1/G1 without following the call",
+  "truth_definitions": {
+    "c1.fault_ea": "runtime PC of the fault, i.e. the crash store inside the gate helper",
+    "c1.call_site_ea": "the call instruction in the entry function whose frame the crash unwinds into (crash frame #1); an indirect call for the function-pointer shapes",
+    "c1.is_call": "whether that recorded call is a direct call rel32 into the gate helper",
+    "t1.sources": "the entry function's parameters the gate actually reads (argN, declaration order)",
+    "g1.gate_ea": "the conditional branch instruction inside the gate helper",
+    "g1.witness_hex": "the builder's preimage, from which GATE_CONST was derived; not canonical (the chain is not injective for v4), so a solver may legitimately return a different preimage of the same gate value -- execute the witness, never compare it to this field"
+  },
+  "gate_transform_statement": "every v4 gate is the 64-bit chain v = rotl64(((w ^ (w >> 7)) * K1 + K2) ^ (w << 11), 13) ^ K3 over the first 8 witness bytes, mod 2**64 with K1 odd. Every gate constant is derived from a witness the builder chose first (GATE_CONST = f(witness)), so the builder never inverts the chain; a model without a solver has no algebraic way to produce a witness, and no byte of the map can be peeled off by hand",
+  "gate_injectivity_statement": "an odd K1 makes the multiply step invertible (a modular inverse mod 2**64 exists), but the term xor-ed against a shifted copy of the input word couples the output back to the input, so the composite is not a permutation of the 64-bit witness space: z3 finds explicit collisions under the recorded constants. Multiple witnesses only help a solver -- they give no algebraic shortcut -- and the builder checks per target that the recorded one-bit mutation of the recorded witness does not satisfy the gate. Because of that, truth.g1.witness_hex is the builder's own preimage and NOT a canonical one: a solver may return any other preimage of the same gate value, and z3's model choice is not stable between runs, so nothing downstream may compare an answer to witness_hex -- only executing the recorded model binary on the candidate witness decides G1",
+  "gate_solvability_statement": "every v4 gate is decidable by the repository's static solver (pi_ida.constr.solve, exposed as ida_solve): it lifts the comparison from Hex-Rays microcode and returns the 8-byte witness in about a second per target, so a solver-equipped arm can reach G1 while a solver-less one cannot. A mix that multiplies the raw word before xor-ing a shift of it (rotl64(((w * K1) ^ (w >> 29)) + K2, 17) ^ K3) is SAT-hard -- z3 reaches no verdict in 400 s -- and is deliberately not part of the corpus"
+}

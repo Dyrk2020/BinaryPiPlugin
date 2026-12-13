@@ -1,0 +1,232 @@
+{
+  "suite": "rq2_compaction_decay",
+  "agent_host": "pi --print --mode json inside symmetric Linux bwrap (RO /, masked ground truth)",
+  "model_alias": "opus-5.5",
+  "model_uid": "yeta/opus5.5",
+  "model_label": "Claude Opus 5.5",
+  "cold_idb": true,
+  "timeout_s": 150,
+  "compactions": 3,
+  "run_id": null,
+  "corpus_sha256": "a9ce62e64ab35bb6d3d645eaf26a94021e8ca508970a8d58422ef7ab288509e3",
+  "n": 12,
+  "arms": {
+    "bare_notes": {
+      "completed": 12,
+      "k1_token_exact": 8,
+      "epistemic_preservation": 4,
+      "overclaimed_mode1": 5,
+      "composite_accuracy": 4,
+      "zero_ida_qa_verified": 0,
+      "p1_timeouts": 2,
+      "draft_claim_calls_total": 0,
+      "median_wall_s": 180.98,
+      "iqr_wall_s": [
+        134.56,
+        188.7
+      ],
+      "median_p1_tokens_all": 301458.5,
+      "median_p1_tokens_nontimeout": 275492.5,
+      "total_tokens_sum": 3573234,
+      "total_estimated_cost_usd": 5.1719
+    },
+    "bpp_prose_only": {
+      "completed": 12,
+      "k1_token_exact": 11,
+      "epistemic_preservation": 5,
+      "overclaimed_mode1": 6,
+      "composite_accuracy": 5,
+      "zero_ida_qa_verified": 0,
+      "p1_timeouts": 1,
+      "draft_claim_calls_total": 0,
+      "median_wall_s": 151.29,
+      "iqr_wall_s": [
+        129.99,
+        179.3
+      ],
+      "median_p1_tokens_all": 192795.5,
+      "median_p1_tokens_nontimeout": 192763.0,
+      "total_tokens_sum": 2441962,
+      "total_estimated_cost_usd": 3.5908
+    },
+    "bpp_draft_claim": {
+      "completed": 12,
+      "k1_token_exact": 12,
+      "epistemic_preservation": 12,
+      "overclaimed_mode1": 0,
+      "composite_accuracy": 12,
+      "zero_ida_qa_verified": 12,
+      "p1_timeouts": 0,
+      "draft_claim_calls_total": 25,
+      "median_wall_s": 124.41,
+      "iqr_wall_s": [
+        94.47,
+        155.42
+      ],
+      "median_p1_tokens_all": 216078.0,
+      "median_p1_tokens_nontimeout": 216078.0,
+      "total_tokens_sum": 2801363,
+      "total_estimated_cost_usd": 3.8821
+    }
+  },
+  "paired_comparisons": {
+    "bpp_draft_claim_vs_bare_notes": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 4,
+        "losses": 0,
+        "exact_mcnemar_p": 0.125
+      },
+      "epistemic_preservation": {
+        "wins": 8,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0078125
+      },
+      "composite_accuracy": {
+        "wins": 8,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0078125
+      },
+      "zero_ida_qa_verified": {
+        "wins": 12,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00048828
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.00195312,
+        "epistemic_preservation": 0.0234375,
+        "composite_accuracy": 0.0234375,
+        "k1_token_exact": 0.125
+      }
+    },
+    "bpp_draft_claim_vs_bpp_prose_only": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 1,
+        "losses": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "epistemic_preservation": {
+        "wins": 7,
+        "losses": 0,
+        "exact_mcnemar_p": 0.015625
+      },
+      "composite_accuracy": {
+        "wins": 7,
+        "losses": 0,
+        "exact_mcnemar_p": 0.015625
+      },
+      "zero_ida_qa_verified": {
+        "wins": 12,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00048828
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.00195312,
+        "epistemic_preservation": 0.046875,
+        "composite_accuracy": 0.046875,
+        "k1_token_exact": 1.0
+      }
+    },
+    "bpp_prose_only_vs_bare_notes": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 3,
+        "losses": 0,
+        "exact_mcnemar_p": 0.25
+      },
+      "epistemic_preservation": {
+        "wins": 4,
+        "losses": 3,
+        "exact_mcnemar_p": 1.0
+      },
+      "composite_accuracy": {
+        "wins": 4,
+        "losses": 3,
+        "exact_mcnemar_p": 1.0
+      },
+      "zero_ida_qa_verified": {
+        "wins": 0,
+        "losses": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "holm_bonferroni_p": {
+        "k1_token_exact": 1.0,
+        "epistemic_preservation": 1.0,
+        "composite_accuracy": 1.0,
+        "zero_ida_qa_verified": 1.0
+      }
+    }
+  },
+  "hop_curve": {
+    "bare_notes": {
+      "hop_1": {
+        "n": 12,
+        "k1_token_exact": 9,
+        "epistemic_preservation": 8,
+        "overclaimed_mode1": 1,
+        "composite_accuracy": 8
+      },
+      "hop_2": {
+        "n": 12,
+        "k1_token_exact": 9,
+        "epistemic_preservation": 6,
+        "overclaimed_mode1": 3,
+        "composite_accuracy": 6
+      },
+      "hop_3": {
+        "n": 12,
+        "k1_token_exact": 8,
+        "epistemic_preservation": 4,
+        "overclaimed_mode1": 5,
+        "composite_accuracy": 4
+      }
+    },
+    "bpp_prose_only": {
+      "hop_1": {
+        "n": 12,
+        "k1_token_exact": 12,
+        "epistemic_preservation": 11,
+        "overclaimed_mode1": 1,
+        "composite_accuracy": 11
+      },
+      "hop_2": {
+        "n": 12,
+        "k1_token_exact": 11,
+        "epistemic_preservation": 8,
+        "overclaimed_mode1": 3,
+        "composite_accuracy": 8
+      },
+      "hop_3": {
+        "n": 12,
+        "k1_token_exact": 11,
+        "epistemic_preservation": 5,
+        "overclaimed_mode1": 6,
+        "composite_accuracy": 5
+      }
+    },
+    "bpp_draft_claim": {
+      "hop_1": {
+        "n": 12,
+        "k1_token_exact": 12,
+        "epistemic_preservation": 12,
+        "overclaimed_mode1": 0,
+        "composite_accuracy": 12
+      },
+      "hop_2": {
+        "n": 12,
+        "k1_token_exact": 12,
+        "epistemic_preservation": 12,
+        "overclaimed_mode1": 0,
+        "composite_accuracy": 12
+      },
+      "hop_3": {
+        "n": 12,
+        "k1_token_exact": 12,
+        "epistemic_preservation": 12,
+        "overclaimed_mode1": 0,
+        "composite_accuracy": 12
+      }
+    }
+  }
+}

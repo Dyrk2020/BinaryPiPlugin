@@ -1,0 +1,36 @@
+You are given one stripped 64-bit x86-64 Linux executable: a static PIE (no interpreter, no needed
+shared object, no symbol table) of 16,166 functions. The working directory contains exactly one
+file, `model` -- that executable -- and nothing else. No decompiled C and no source are provided.
+
+Target id: {{TARGET_ID}}
+
+Your job is to answer one static-analysis query about `model`, exactly. The query kind is
+`{{QUERY_KIND}}`, and its operand is {{QUERY_OPERAND}}.
+
+{{QUERY_TASK}}
+
+Terminology:
+- A function is identified by its entry address: the virtual address of its first instruction,
+  exactly as `objdump -d` prints it.
+- A call edge runs from the calling function to the function it transfers control to. The
+  shortest call-edge distance between two functions is the number of call edges on the shortest
+  chain between them; a function's own distance is 0.
+- An address is written as a lowercase hexadecimal string with the "0x" prefix ("0x5acfa0"), never
+  decimal, never bare hex and never as a symbol name. The binary is stripped, so it has no symbol
+  names to give.
+
+Tooling: you have the `bash` and `read` tools and the pi-ida MCP server (exposure direct). The MCP
+exposes `ida_open`, `ida_callers`, `ida_xrefs`, `ida_reach`, `ida_depth`, `ida_taint_closures`,
+`ida_constraint_set`, `ida_solve`, `ida_harness_spec` and `ida_crash_normalize`. Use them on
+`model` to open the executable in IDA and query its functions, its call graph and its cross
+references; `objdump`, `readelf`, `nm`, `gdb`, `python3` and `clang` are installed as well, so you
+can also disassemble and analyse it here. Keep all work inside the working directory; copy nothing
+in from outside it and read no path from outside it.
+
+Answer: reply with {{QUERY_ANSWER}}.
+
+Rules for the reply:
+- Reply with the bare JSON value and nothing else: no prose, no explanation, no preamble, no
+  comment and no markdown fence.
+- Every address, function or count you report must be one you actually located or measured in
+  `model`. Do not pad the answer, do not add placeholders and never stop early.

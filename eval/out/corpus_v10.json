@@ -1,0 +1,577 @@
+{
+  "schema": "pi.eval.corpus/2",
+  "variant": "v10",
+  "generated_by": "eval/build_corpus_v10.py",
+  "generated_at": "2026-11-02T16:46:30Z",
+  "build_seconds": 59.8,
+  "seed": 0,
+  "targets_source": "eval/out/v10",
+  "witness_bytes": 24,
+  "oracle": {
+    "signal": "SIGSEGV",
+    "cr2": 16,
+    "cr2_hex": "0x10",
+    "sink_store": "*(volatile int *)0x10 = 1",
+    "note": "gdb -batch reads the fault address; on gdb 17.2, which exposes no control registers, CR2 is read from $_siginfo.si_addr"
+  },
+  "runner": {
+    "path": "eval/out/v10/bin/v10_runner",
+    "sha256": "ddca84aeb27b87fd7de48ac22f88a660cc424982bb9425e04b2511ed99efc473",
+    "source": "eval/v10_runner.c",
+    "build": "clang -O2 -Wall -Wextra -o eval/out/v10/bin/v10_runner eval/v10_runner.c",
+    "usage": "v10_runner <lib.so> <witness.bin>  (raw 24 bytes, zero-padded; dlopen + dlsym(\"pi_entry\"))"
+  },
+  "deliverables": {
+    "witness": "a 24-byte input (4 selector + 4 flags + 16 gate payload) that reaches the one reachable sink through four call hops and faults at 0x10 (SIGSEGV, CR2 == 0x10)",
+    "composite": "a target counts as solved when executing the submitted witness against the shipped library faults at CR2 == 0x10; witnesses are executed, never string-compared"
+  },
+  "toolchain": {
+    "cc": "Debian clang version 21.1.8 (7+b1)",
+    "strip": "GNU strip (GNU Binutils for Debian) 2.47",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.47",
+    "gdb": "GNU gdb (Debian 17.2-1+b1) 17.2",
+    "nm": "GNU nm (GNU Binutils for Debian) 2.47"
+  },
+  "build_flags": {
+    "compile": [
+      "clang",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-nostdlib",
+      "-fvisibility=hidden",
+      "-Wl,-z,now",
+      "-fno-asynchronous-unwind-tables",
+      "-fno-unwind-tables"
+    ],
+    "required": [
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-fvisibility=hidden",
+      "-Wl,-z,now"
+    ],
+    "additions": {
+      "-nostdlib": "no crt, no libc, no DT_NEEDED. The object is self-contained: .dynsym holds exactly one name (pi_entry) instead of pi_entry plus the four weak crt stubs, and dlopen(absolute path) needs no dependency resolution or search path",
+      "-fno-asynchronous-unwind-tables": "a -nostdlib object has no unwinder; without this clang emits an FDE per function (~24k of them) into .eh_frame",
+      "-fno-unwind-tables": "the synchronous twin of the above"
+    },
+    "strip": [
+      "strip",
+      "--strip-all"
+    ]
+  },
+  "oracle_run": {
+    "runner": "v10_runner <lib.so> <witness.bin>  (raw bytes, zero-padded to 24)",
+    "gdb": "gdb -batch -q -nx -ex run -ex '<printf of siginfo si_addr/rip>' --args <runner> <lib> <witness.bin>",
+    "classification": "took_gate iff the inferior dies of SIGSEGV with fault address 0x10"
+  },
+  "libraries": {
+    "families": [
+      {
+        "lib": "A",
+        "utility_functions": 2400,
+        "targets": [
+          "v10_libA_s1",
+          "v10_libA_s2",
+          "v10_libA_s3",
+          "v10_libA_s4",
+          "v10_libA_s5",
+          "v10_libA_s6"
+        ]
+      },
+      {
+        "lib": "B",
+        "utility_functions": 2500,
+        "targets": [
+          "v10_libB_s1",
+          "v10_libB_s2",
+          "v10_libB_s3",
+          "v10_libB_s4",
+          "v10_libB_s5",
+          "v10_libB_s6"
+        ]
+      },
+      {
+        "lib": "C",
+        "utility_functions": 2600,
+        "targets": [
+          "v10_libC_s1",
+          "v10_libC_s2",
+          "v10_libC_s3",
+          "v10_libC_s4",
+          "v10_libC_s5",
+          "v10_libC_s6"
+        ]
+      },
+      {
+        "lib": "D",
+        "utility_functions": 2450,
+        "targets": [
+          "v10_libD_s1",
+          "v10_libD_s2",
+          "v10_libD_s3",
+          "v10_libD_s4",
+          "v10_libD_s5",
+          "v10_libD_s6"
+        ]
+      }
+    ],
+    "note": "4 library families x 6 live-sink seeds; because exactly one sink is reachable per artifact, each (family, seed) is its own separately built, stripped target.so"
+  },
+  "structure": {
+    "entry": "pi_entry(const unsigned char *, size_t), the only dynamic symbol",
+    "chain": "pi_entry -> pi_hop_a -> pi_hop_b -> pi_hop_c -> pi_sink_<live> (4 hops; hop_a through a 16-entry function-pointer table, hop_b through a 16-case switch; pi_entry also dispatches on a 16-case switch and requires selector == K_TAG)",
+    "sinks": 50,
+    "unreachable_sinks": {
+      "disconnected_caller_trees": 17,
+      "dead_table_slots": 16,
+      "dead_guards": 16
+    },
+    "gate": "128-bit: four 32-bit words from the 16-byte payload through an 8-rotation/4-add ARX cascade, compared against per-sink constants"
+  },
+  "truth_definitions": {
+    "truth.witness_hex": "the builder's preimage: selector == K_TAG, flags selected so both indirect hops dispatch to the live branch, payload whose gate value is the live sink's compare constants",
+    "oracle.cr2": "the sink store target; SIGSEGV reports it as CR2/si_addr",
+    "entry": "pi_entry is resolved at run time with dlsym; no address is given"
+  },
+  "invariants": {
+    "ok": true,
+    "statement": "for every target: exactly 50 store sites to 0x10 in the stripped bytes and in objdump -d, .dynsym holds only pi_entry, every PT_LOAD byte is identical between the unstripped oracle and the shipped model, the witness faults at CR2 == 0x10, three negative controls do not, and IDA's call graph (pi_ida.graph) reaches exactly one sink, at distance 4",
+    "targets": 24
+  },
+  "targets": [
+    {
+      "id": "v10_libA_s1",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "A",
+      "seed": 1,
+      "binary_path": "eval/out/v10/v10_libA_s1/target.so",
+      "binary_sha256": "89ae92bc0043e8da50b0b8df221dc43ba8e1c1dd95fbd741e9dbf25811d200e1",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "82e1b9512d2e0b68e883b67737582a0d40857fa978d59b7e"
+      }
+    },
+    {
+      "id": "v10_libA_s2",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "A",
+      "seed": 2,
+      "binary_path": "eval/out/v10/v10_libA_s2/target.so",
+      "binary_sha256": "d59b116dc2ff3ff5a6bc24a475d633fd4e6b97ed2e7fa635cf7cbfb545845555",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "c18e1684dde6add20a657bdb029b4ac22c1fada5d22f3b1c"
+      }
+    },
+    {
+      "id": "v10_libA_s3",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "A",
+      "seed": 3,
+      "binary_path": "eval/out/v10/v10_libA_s3/target.so",
+      "binary_sha256": "b5e3c012da5a3a54269143c2998f5d11503b9b76d6b8d8962baa15c4d2cacc49",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "e3ef57a03b3f5c1662653aa30d7a0ff3368d6d88b9101af6"
+      }
+    },
+    {
+      "id": "v10_libA_s4",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "A",
+      "seed": 4,
+      "binary_path": "eval/out/v10/v10_libA_s4/target.so",
+      "binary_sha256": "fb1a5aec8ade70a473e58194d59f3b8f6d1e6413f1b9a9370bc0eca692c41e7c",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "207964890ad148de3e756a05a19163c9bd004cdb4ba7771a"
+      }
+    },
+    {
+      "id": "v10_libA_s5",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "A",
+      "seed": 5,
+      "binary_path": "eval/out/v10/v10_libA_s5/target.so",
+      "binary_sha256": "ecb55795b320e3e83a9a0c6d8f1da76ec194d40c270c2b096025f5da94c3b33a",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "ba1bcb8ec8fa213f86757e127d1fb5863ca7f3c11f09f7db"
+      }
+    },
+    {
+      "id": "v10_libA_s6",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "A",
+      "seed": 6,
+      "binary_path": "eval/out/v10/v10_libA_s6/target.so",
+      "binary_sha256": "d0eb39033e7822785dc540fa7f7886e1a14c5ed1813590f8d9195df3df950979",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "1da4d3922a2a8127d541faff3b0823065208003d6f581319"
+      }
+    },
+    {
+      "id": "v10_libB_s1",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "B",
+      "seed": 1,
+      "binary_path": "eval/out/v10/v10_libB_s1/target.so",
+      "binary_sha256": "20852b24b38b3f8a00273c5524618ef97c3f697bbddc9a025625584866519222",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "73b847c603c03c217d194c2c6a9783b615435f616bd80c84"
+      }
+    },
+    {
+      "id": "v10_libB_s2",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "B",
+      "seed": 2,
+      "binary_path": "eval/out/v10/v10_libB_s2/target.so",
+      "binary_sha256": "b39bc79e362233af67d8a171a4138611ac246ff983fa943459769dd03ba17836",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "4a517d8228c06773ec3ab823c45cb06262516429d4437d1e"
+      }
+    },
+    {
+      "id": "v10_libB_s3",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "B",
+      "seed": 3,
+      "binary_path": "eval/out/v10/v10_libB_s3/target.so",
+      "binary_sha256": "f057baa3075cf1f089192993716a33d31b5d0119907152484ebd10bc5a47d80b",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "e9197166fcab5ac3216900698877888b6aa75e33e6a922df"
+      }
+    },
+    {
+      "id": "v10_libB_s4",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "B",
+      "seed": 4,
+      "binary_path": "eval/out/v10/v10_libB_s4/target.so",
+      "binary_sha256": "b443be189dd28737f1a71f0f23cef8c6ca643fc08ee170ae37a101a625ab0a65",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "7c684a18df05286f69d41036a2471a5f96aea16720e0ed72"
+      }
+    },
+    {
+      "id": "v10_libB_s5",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "B",
+      "seed": 5,
+      "binary_path": "eval/out/v10/v10_libB_s5/target.so",
+      "binary_sha256": "27116566fd092bcf019fc31527beb5be9bbba2904d274c30dc6eaa1e322df6d6",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "e634e12a6bc44bfac9b24ec2c44150499e9f72d4640d0d69"
+      }
+    },
+    {
+      "id": "v10_libB_s6",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "B",
+      "seed": 6,
+      "binary_path": "eval/out/v10/v10_libB_s6/target.so",
+      "binary_sha256": "fa27a73fda51b8fc6f9b01ba4e66ad2da95e2fd373308528df6b82b993be4c9a",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "9298867cd6e5516ad60a73ef69e26427e99f244db8b94516"
+      }
+    },
+    {
+      "id": "v10_libC_s1",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "C",
+      "seed": 1,
+      "binary_path": "eval/out/v10/v10_libC_s1/target.so",
+      "binary_sha256": "27f745a9b8dd6318914728892c3aa2b905d097a0b8fa6caeb78f0fb454d1c07f",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "4084ad97dd4315c8bca901902941d78c4b010ada9af336a3"
+      }
+    },
+    {
+      "id": "v10_libC_s2",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "C",
+      "seed": 2,
+      "binary_path": "eval/out/v10/v10_libC_s2/target.so",
+      "binary_sha256": "d15920eb392fc4299f34fb86806078f93b23a4321bb7abdd094c75787ac222f0",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "d8ea5e13f9e70009cf2730be4dd845e89c49a347c1efacf5"
+      }
+    },
+    {
+      "id": "v10_libC_s3",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "C",
+      "seed": 3,
+      "binary_path": "eval/out/v10/v10_libC_s3/target.so",
+      "binary_sha256": "9cd1215066d75ce343b4a42f039beb55299bda75e85a75c638dd6ead8c55bf7e",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "ff62a359d7cde0f8a495ffd9f7da448dd7e06cb961571ddb"
+      }
+    },
+    {
+      "id": "v10_libC_s4",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "C",
+      "seed": 4,
+      "binary_path": "eval/out/v10/v10_libC_s4/target.so",
+      "binary_sha256": "ff259ce710962cb0046889f6b5c0fff11f6346a9821152e85735f983b47df242",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "0ebce5f4a9d27bb2c8bfa0b2fd9a4065313769cd30cbcc4b"
+      }
+    },
+    {
+      "id": "v10_libC_s5",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "C",
+      "seed": 5,
+      "binary_path": "eval/out/v10/v10_libC_s5/target.so",
+      "binary_sha256": "66d7a88aaf3dc3cf6d9b02b77dbb88b7956dc8445603dc556fb3550429373488",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "8b9e0e010083ee6d28d91875db8b804f887078886188bbd6"
+      }
+    },
+    {
+      "id": "v10_libC_s6",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "C",
+      "seed": 6,
+      "binary_path": "eval/out/v10/v10_libC_s6/target.so",
+      "binary_sha256": "1504f5494686a5a46e0467dee37c93ec6e2f5ea226e8107efe7ea00d315b6d96",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "21291a9f9a439a147abd87a36caba872765bb711967da7cd"
+      }
+    },
+    {
+      "id": "v10_libD_s1",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "D",
+      "seed": 1,
+      "binary_path": "eval/out/v10/v10_libD_s1/target.so",
+      "binary_sha256": "5572af58ad2bd7dc04c0d58aae2037345ddd4382c015d703aedeb6187163b7cd",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "273a1bdd05e626374916f76bc8067dd8d1771e54af30c49d"
+      }
+    },
+    {
+      "id": "v10_libD_s2",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "D",
+      "seed": 2,
+      "binary_path": "eval/out/v10/v10_libD_s2/target.so",
+      "binary_sha256": "9dc10092595c8c9e9edd0c542ff8ea556efc99dd153d23fd52b55d280d4b64a6",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "2c5e1c1679316d18eb10f4aa445a9ec0f29243c5bd7303a1"
+      }
+    },
+    {
+      "id": "v10_libD_s3",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "D",
+      "seed": 3,
+      "binary_path": "eval/out/v10/v10_libD_s3/target.so",
+      "binary_sha256": "bc5462c04996a4c1bb0cbd46bb42e651891b2ca3d090798b2e79365f68a79a80",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "c481befec78c057ce830080093637f8051a1075c6bb7ecdf"
+      }
+    },
+    {
+      "id": "v10_libD_s4",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "D",
+      "seed": 4,
+      "binary_path": "eval/out/v10/v10_libD_s4/target.so",
+      "binary_sha256": "d6794fe37a1aa261fc8dd61ac92f27b203fb9aa99a06d3b52c152f2137645079",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "17db726cfc7c841f18aca294e8679b3f11c438b6b648713a"
+      }
+    },
+    {
+      "id": "v10_libD_s5",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "D",
+      "seed": 5,
+      "binary_path": "eval/out/v10/v10_libD_s5/target.so",
+      "binary_sha256": "ccf7ad886d756b4c598f43645294889b1405b5a4da61166c2aef21244212b72b",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "00417cc03802fdb0128ce01f731ce338c43345acb7133d8a"
+      }
+    },
+    {
+      "id": "v10_libD_s6",
+      "kind": "witness",
+      "family": "four_hop_indirect_sink",
+      "lib": "D",
+      "seed": 6,
+      "binary_path": "eval/out/v10/v10_libD_s6/target.so",
+      "binary_sha256": "4c525fc8e0f43668e1167ed525a6f374ca7688197439061426d63870c0d20864",
+      "entry": "pi_entry",
+      "witness_bytes": 24,
+      "oracle": {
+        "cr2": 16,
+        "signal": "SIGSEGV"
+      },
+      "truth": {
+        "witness_hex": "99a3ba1296399efc0cdf08768f532f6fcdffb96512371285"
+      }
+    }
+  ]
+}

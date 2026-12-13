@@ -1,0 +1,438 @@
+{
+  "schema": "pi.eval.corpus/2",
+  "seed": 4,
+  "toolchain": {
+    "cc": "Debian clang version 21.1.8 (7+b1)",
+    "strip": "llvm-strip, compatible with GNU strip"
+  },
+  "invariant": {
+    "ok": true,
+    "statement": "every PT_LOAD (p_offset,p_vaddr,p_filesz,p_memsz) and its flags are identical between the oracle and the stripped model-facing ELF, and the bytes of every load range are identical apart from the ELF header's section-table bookkeeping (e_shoff, e_shnum, e_shstrndx), which llvm-strip must rewrite because it deletes sections"
+  },
+  "targets": [
+    {
+      "id": "rot_add_s1",
+      "family": "rot_add",
+      "seed": 1,
+      "oracle": "eval/out/rot_add_s1/oracle",
+      "model": "eval/out/rot_add_s1/model",
+      "oracle_sha256": "c075b31847c95b2dca7bea2e3c9082b04fe0a8321b5750451b9d60a68406e84c",
+      "model_sha256": "f270c93c90d28fb2a9a72e2c74ce951fbc2c1a5792ec96ce4818b29c8b73455f",
+      "function_ea": "0x354100",
+      "gate_ea": "0x354192",
+      "callers": [
+        "0x3541c0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x354199",
+          "call_site_ea": "0x35425c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x354192",
+          "witness_hex": "3fd90f0f147adc0d"
+        }
+      },
+      "casrep": "eval/out/rot_add_s1/crash.casrep"
+    },
+    {
+      "id": "rot_add_s2",
+      "family": "rot_add",
+      "seed": 2,
+      "oracle": "eval/out/rot_add_s2/oracle",
+      "model": "eval/out/rot_add_s2/model",
+      "oracle_sha256": "ee731bfca615060194b1577f58c84406b06784af08836011c01bd78c5db69403",
+      "model_sha256": "00225a5a14cd1e18464ae46ad12864c192c0a4f02daae095abc12ee932f01713",
+      "function_ea": "0x2080f0",
+      "gate_ea": "0x208182",
+      "callers": [
+        "0x2081b0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x208189",
+          "call_site_ea": "0x20824c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x208182",
+          "witness_hex": "1a1cef566e01a376"
+        }
+      },
+      "casrep": "eval/out/rot_add_s2/crash.casrep"
+    },
+    {
+      "id": "rot_add_s3",
+      "family": "rot_add",
+      "seed": 3,
+      "oracle": "eval/out/rot_add_s3/oracle",
+      "model": "eval/out/rot_add_s3/model",
+      "oracle_sha256": "0baf5936b684686e0f5b8712a4c9c376a9857b5152c30e9a61833611bb054d25",
+      "model_sha256": "d3544d11ff2df0215c28ebd383cc52302ed739ab066247b48d767b6856adeade",
+      "function_ea": "0x3ab100",
+      "gate_ea": "0x3ab192",
+      "callers": [
+        "0x3ab1c0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x3ab199",
+          "call_site_ea": "0x3ab25c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x3ab192",
+          "witness_hex": "2b9db95f458ba99a"
+        }
+      },
+      "casrep": "eval/out/rot_add_s3/crash.casrep"
+    },
+    {
+      "id": "rot_add_s4",
+      "family": "rot_add",
+      "seed": 4,
+      "oracle": "eval/out/rot_add_s4/oracle",
+      "model": "eval/out/rot_add_s4/model",
+      "oracle_sha256": "d61918dc029ac7d9014661dfe257ab81b3df09426df1b1f1e11adef56a056e6a",
+      "model_sha256": "eda01bbec29c4379b1c4ea926c29692ccaf1422a8dd049fde17d869b91995722",
+      "function_ea": "0x22a100",
+      "gate_ea": "0x22a192",
+      "callers": [
+        "0x22a1c0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x22a199",
+          "call_site_ea": "0x22a25c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x22a192",
+          "witness_hex": "46c88bbe2dcc232b"
+        }
+      },
+      "casrep": "eval/out/rot_add_s4/crash.casrep"
+    },
+    {
+      "id": "word_mul_s1",
+      "family": "word_mul",
+      "seed": 1,
+      "oracle": "eval/out/word_mul_s1/oracle",
+      "model": "eval/out/word_mul_s1/model",
+      "oracle_sha256": "1e528b16913b1a7a083a9d4e4562cd87959a053fc810f710d125b706994b9619",
+      "model_sha256": "e73dd29b948e14e4f193a4f0b3baf135f031e57b03a45c9a8fd96adc74c3bfcf",
+      "function_ea": "0x1be100",
+      "gate_ea": "0x1be172",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x1be179",
+          "call_site_ea": "0x1be26a",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0"
+          ],
+          "decoys": [
+            "arg1"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1be172",
+          "witness_hex": "5962407ec408f157"
+        }
+      },
+      "casrep": "eval/out/word_mul_s1/crash.casrep"
+    },
+    {
+      "id": "word_mul_s2",
+      "family": "word_mul",
+      "seed": 2,
+      "oracle": "eval/out/word_mul_s2/oracle",
+      "model": "eval/out/word_mul_s2/model",
+      "oracle_sha256": "bce38366db5e962421e927c0e4c6a69a9d19423f2e607080238d324f6cbc8a64",
+      "model_sha256": "cec98592447cbe0f27b6045ff33f445624ae5f99559968bac30a2eede3ea843e",
+      "function_ea": "0x1400f0",
+      "gate_ea": "0x140162",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x140169",
+          "call_site_ea": "0x14023a",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0"
+          ],
+          "decoys": [
+            "arg1"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x140162",
+          "witness_hex": "da47ff8bdb3b0eb1"
+        }
+      },
+      "casrep": "eval/out/word_mul_s2/crash.casrep"
+    },
+    {
+      "id": "word_mul_s3",
+      "family": "word_mul",
+      "seed": 3,
+      "oracle": "eval/out/word_mul_s3/oracle",
+      "model": "eval/out/word_mul_s3/model",
+      "oracle_sha256": "70d66b4327f4b53e0328d8b6782647e1e02441cee9fdc6dd384f49e6a9ca6deb",
+      "model_sha256": "ca039149c7decf84b408acc05ffa4c1470fb39f6edb92bae0d1ea59637ab0664",
+      "function_ea": "0x230100",
+      "gate_ea": "0x230172",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x230179",
+          "call_site_ea": "0x23024a",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0"
+          ],
+          "decoys": [
+            "arg1"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x230172",
+          "witness_hex": "9720dfda2d5f455d"
+        }
+      },
+      "casrep": "eval/out/word_mul_s3/crash.casrep"
+    },
+    {
+      "id": "word_mul_s4",
+      "family": "word_mul",
+      "seed": 4,
+      "oracle": "eval/out/word_mul_s4/oracle",
+      "model": "eval/out/word_mul_s4/model",
+      "oracle_sha256": "6b3615ae6b3ea1716860934449bc14599a9537e6afc8555f77feec67508d4166",
+      "model_sha256": "6157482c53de91cce4fa1ac9b9f756b40ea80a4a7f4905cf0c97d7982206314c",
+      "function_ea": "0x3210f0",
+      "gate_ea": "0x321162",
+      "callers": [],
+      "is_call": false,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x321169",
+          "call_site_ea": "0x32123a",
+          "is_call": false
+        },
+        "t1": {
+          "sources": [
+            "arg0"
+          ],
+          "decoys": [
+            "arg1"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x321162",
+          "witness_hex": "792f1c5e6662b869"
+        }
+      },
+      "casrep": "eval/out/word_mul_s4/crash.casrep"
+    },
+    {
+      "id": "xor_mul_s1",
+      "family": "xor_mul",
+      "seed": 1,
+      "oracle": "eval/out/xor_mul_s1/oracle",
+      "model": "eval/out/xor_mul_s1/model",
+      "oracle_sha256": "24187325bea70aded99dae7b99ae19f415cad4a7ddd6fe57286cd3bf42471310",
+      "model_sha256": "df1e430c7f18c3e5a9c63401432d8d4a2d1587927fdc6e5d8fcfa8032d25d65b",
+      "function_ea": "0x13b100",
+      "gate_ea": "0x13b174",
+      "callers": [
+        "0x13b1c0",
+        "0x13b200"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x13b17b",
+          "call_site_ea": "0x13b29c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x13b174",
+          "witness_hex": "555ef97cab42b705"
+        }
+      },
+      "casrep": "eval/out/xor_mul_s1/crash.casrep"
+    },
+    {
+      "id": "xor_mul_s2",
+      "family": "xor_mul",
+      "seed": 2,
+      "oracle": "eval/out/xor_mul_s2/oracle",
+      "model": "eval/out/xor_mul_s2/model",
+      "oracle_sha256": "567c321d6922281be50b8e11d739d5dcca0412e0da1c0c2bf72000a4f8054877",
+      "model_sha256": "73edebfa68045dc39e88314711613163ce28069fc076b8941e283ddfc9cffb23",
+      "function_ea": "0x19e0f0",
+      "gate_ea": "0x19e164",
+      "callers": [
+        "0x19e190",
+        "0x19e1d0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x19e16b",
+          "call_site_ea": "0x19e26c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x19e164",
+          "witness_hex": "dd8dcd8a5cd9d3ea"
+        }
+      },
+      "casrep": "eval/out/xor_mul_s2/crash.casrep"
+    },
+    {
+      "id": "xor_mul_s3",
+      "family": "xor_mul",
+      "seed": 3,
+      "oracle": "eval/out/xor_mul_s3/oracle",
+      "model": "eval/out/xor_mul_s3/model",
+      "oracle_sha256": "07217fa2f49123c0687248e0bbcfd15aa577af4e7f10c9a29e92abd02b335691",
+      "model_sha256": "81b147bf73f1aa80f9d95fb7cd8a3ca2552fad22dd8ea33aed798d504bf0e765",
+      "function_ea": "0x29b0f0",
+      "gate_ea": "0x29b164",
+      "callers": [
+        "0x29b190",
+        "0x29b1d0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x29b16b",
+          "call_site_ea": "0x29b26c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x29b164",
+          "witness_hex": "0168217bfbe54860"
+        }
+      },
+      "casrep": "eval/out/xor_mul_s3/crash.casrep"
+    },
+    {
+      "id": "xor_mul_s4",
+      "family": "xor_mul",
+      "seed": 4,
+      "oracle": "eval/out/xor_mul_s4/oracle",
+      "model": "eval/out/xor_mul_s4/model",
+      "oracle_sha256": "3777aed12a6e4a5e50510c868536c5739b21eeb0ff1a79215622034f34492491",
+      "model_sha256": "f732e401a7d53d662337e2f9ec068170953a97f042b6d3b73c5152296b45217f",
+      "function_ea": "0x1230f0",
+      "gate_ea": "0x123164",
+      "callers": [
+        "0x123190",
+        "0x1231d0"
+      ],
+      "is_call": true,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x12316b",
+          "call_site_ea": "0x12326c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x123164",
+          "witness_hex": "490f63a7383689a7"
+        }
+      },
+      "casrep": "eval/out/xor_mul_s4/crash.casrep"
+    }
+  ]
+}

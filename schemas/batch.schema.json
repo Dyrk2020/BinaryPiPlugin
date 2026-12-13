@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.batch/1",
+  "title": "pi.batch/1 - multi-operation pipeline execution over an open IDA session",
+  "description": "Executes up to 16 analysis operations in a single MCP round-trip, optionally persisting each sub-artifact directly to .pi/artifacts/ with 0% LLM retyping corruption.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "total_ops",
+    "succeeded_ops",
+    "failed_ops",
+    "total_ms",
+    "results",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.batch/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "total_ops": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "succeeded_ops": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_ops": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "op",
+          "ok",
+          "ms"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "op": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "schema": {
+            "type": "string"
+          },
+          "out_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          },
+          "persisted_path": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "object"
+          },
+          "artifact": {
+            "type": "object"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binary_sha256", "idb", "ir"],
+      "properties": {
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "idb": {"type": "string", "minLength": 1},
+        "ir": {"type": "string", "minLength": 1},
+        "idb_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "func_epoch": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "ea": {"$ref": "#/definitions/address"},
+        "ida_imagebase": {"$ref": "#/definitions/address"},
+        "pie": {"type": "boolean"}
+      }
+    }
+  }
+}

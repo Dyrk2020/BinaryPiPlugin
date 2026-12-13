@@ -1,0 +1,66 @@
+# Byte-compiled / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Pytest / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDA unpacked & scratch artifacts
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.i64
+.pi/artifacts/
+
+# Runtime logs & raw evaluation outputs (only written results & corpus definitions are tracked)
+var/*.jsonl
+var/*.txt
+var/pilot_report.json
+!var/.gitkeep
+eval/out/.arm0-cache/
+eval/out/manifest.json
+eval/out/results.json
+eval/out/table.md
+eval/out/**/*.jsonl
+eval/out/**/logs/
+eval/out/**/runs/
+eval/out/**/artifacts/
+eval/out/controlled/**/plan.json
+eval/out/v*runs/
+eval/out/v[0-9]*/
+!eval/out/v13/
+eval/out/v13/*
+!eval/out/v13/continuation_k1/
+eval/out/v13/continuation_k1/*
+!eval/out/v13/continuation_k1/corpus_v13.json
+!eval/out/v14_cpp_vtable/
+eval/out/v14_cpp_vtable/*
+!eval/out/v14_cpp_vtable/corpus_v14_cpp.json
+!eval/out/v14b_real_cpp/
+eval/out/v14b_real_cpp/*
+!eval/out/v14b_real_cpp/corpus_v14b_real_cpp.json
+eval/out/rot*
+eval/out/word_mul*
+eval/out/xor_mul*
+
+# Large evaluation binaries & local caches
+eval/targets_v8plus/*.stripped
+eval/targets_v8plus/unstripped/
+
+# Local scratch & legacy draft notes
+archive/
+demo/
+PLAN.md
+STATUS.md
+ITERATIONS.md
+BENCHMARK.md

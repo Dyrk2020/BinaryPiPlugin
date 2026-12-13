@@ -1,0 +1,159 @@
+{
+  "schema": "pi.prereg/1",
+  "created_utc": "2026-11-02T17:57:39Z",
+  "model": "commandcode/deepseek/deepseek-v4.1-flash",
+  "second_model": "commandcode/deepseek/deepseek-v4-pro",
+  "budget_minutes_per_run": 30,
+  "pairing": "within-target; every target is run by every arm with the same prompt and timeout",
+  "blocking": "by binary where a family spans more than one; report pooled exact McNemar and per-block CMH",
+  "primary_endpoint": "itt_exact: timeouts and turn-cap kills score 0.0, never dropped",
+  "secondary_endpoints": [
+    "jaccard: paired Wilcoxon signed-rank, zero_method=zsplit",
+    "median_token_ratio: arm token median / baseline token median",
+    "median_wallclock_ratio: arm seconds median / baseline seconds median"
+  ],
+  "multiplicity": "Holm-Bonferroni across primary and secondary endpoints",
+  "stop_rule": "no arm may be dropped for slow or wrong answers; a timeout is a 0.0",
+  "families": [
+    {
+      "family": "v8plus",
+      "corpus": "eval/out/corpus_v8plus.json",
+      "corpus_sha256": "e29e9bf8b2cd3293a735b46d40158611d87cfd83670fc994a47a373dc0fad627",
+      "corpus_schema": "pi.eval.corpus/2",
+      "n_targets": 24,
+      "target_ids": [
+        "v8p_qemu_aarch64_callers_d1a80",
+        "v8p_qemu_aarch64_callers_29dcc0",
+        "v8p_qemu_aarch64_reach_1c0da0_k2",
+        "v8p_qemu_aarch64_reach_3a5450_k3",
+        "v8p_qemu_aarch64_xrefs_405020",
+        "v8p_qemu_aarch64_depth_5",
+        "v8p_libzstd_callers_1aee0",
+        "v8p_libzstd_callers_7ecd0",
+        "v8p_libzstd_reach_1aa10_k3",
+        "v8p_libzstd_reach_1ba80_k3",
+        "v8p_libzstd_xrefs_9dbe0",
+        "v8p_libzstd_depth_9",
+        "v8p_libsqlite3_callers_14b90",
+        "v8p_libsqlite3_callers_16e50",
+        "v8p_libsqlite3_reach_32bd0_k3",
+        "v8p_libsqlite3_reach_4abb0_k3",
+        "v8p_libsqlite3_xrefs_ef380",
+        "v8p_libsqlite3_depth_4",
+        "v8p_sqlite3_callers_4edf0",
+        "v8p_sqlite3_callers_57570",
+        "v8p_sqlite3_reach_57040_k2",
+        "v8p_sqlite3_reach_77ba0_k3",
+        "v8p_sqlite3_xrefs_142ce0",
+        "v8p_sqlite3_depth_8"
+      ],
+      "arms": [
+        "bare8p",
+        "scaff8p"
+      ],
+      "hypothesis": "With compiler-grounded truth, the MCP arm recovers exact caller/reach/xref/depth sets at scale while the shell arm's E8-only scan under-approximates."
+    },
+    {
+      "family": "v10",
+      "corpus": "eval/out/corpus_v10.json",
+      "corpus_sha256": "2811e3fc13496984ffce44b2f65a873b8e0d0b3a804f83c18c8b33497f1fe4ff",
+      "corpus_schema": "pi.eval.corpus/2",
+      "n_targets": 24,
+      "target_ids": [
+        "v10_libA_s1",
+        "v10_libA_s2",
+        "v10_libA_s3",
+        "v10_libA_s4",
+        "v10_libA_s5",
+        "v10_libA_s6",
+        "v10_libB_s1",
+        "v10_libB_s2",
+        "v10_libB_s3",
+        "v10_libB_s4",
+        "v10_libB_s5",
+        "v10_libB_s6",
+        "v10_libC_s1",
+        "v10_libC_s2",
+        "v10_libC_s3",
+        "v10_libC_s4",
+        "v10_libC_s5",
+        "v10_libC_s6",
+        "v10_libD_s1",
+        "v10_libD_s2",
+        "v10_libD_s3",
+        "v10_libD_s4",
+        "v10_libD_s5",
+        "v10_libD_s6"
+      ],
+      "arms": [
+        "bare10",
+        "scaff10"
+      ],
+      "hypothesis": "Without a crash report, only the MCP arm localises the single reachable sink among 50 across two indirect hops and solves its gate to a crashing witness."
+    },
+    {
+      "family": "v11",
+      "corpus": "eval/out/corpus_v11.json",
+      "corpus_sha256": "0189c8adda44c583cee9ff4ba4835eeca2a7b9ee0abca30561d9b843005acf67",
+      "corpus_schema": "pi.eval.corpus/2",
+      "n_targets": 20,
+      "target_ids": [
+        "v11_ctx_s01",
+        "v11_ctx_s02",
+        "v11_ctx_s03",
+        "v11_ctx_s04",
+        "v11_ctx_s05",
+        "v11_ctx_s06",
+        "v11_ctx_s07",
+        "v11_ctx_s08",
+        "v11_ctx_s09",
+        "v11_ctx_s10",
+        "v11_ctx_s11",
+        "v11_ctx_s12",
+        "v11_ctx_s13",
+        "v11_ctx_s14",
+        "v11_ctx_s15",
+        "v11_ctx_s16",
+        "v11_ctx_s17",
+        "v11_ctx_s18",
+        "v11_ctx_s19",
+        "v11_ctx_s20"
+      ],
+      "arms": [
+        "bare11",
+        "scaff11"
+      ],
+      "hypothesis": "Composite struct layout recovery lifts execution-verified harness synthesis from a minority to a majority of targets."
+    },
+    {
+      "family": "v12",
+      "corpus": "eval/out/corpus_v12.json",
+      "corpus_sha256": "a0fb36a9d6aed6959ce411049661d348a08945d49ae41cf5388874843b42c38b",
+      "corpus_schema": "pi.eval.corpus/2",
+      "n_targets": 16,
+      "target_ids": [
+        "v12_pair_00",
+        "v12_pair_01",
+        "v12_pair_02",
+        "v12_pair_03",
+        "v12_pair_04",
+        "v12_pair_05",
+        "v12_pair_06",
+        "v12_pair_07",
+        "v12_pair_08",
+        "v12_pair_09",
+        "v12_pair_10",
+        "v12_pair_11",
+        "v12_pair_12",
+        "v12_pair_13",
+        "v12_pair_14",
+        "v12_pair_15"
+      ],
+      "arms": [
+        "bare12",
+        "scaff12"
+      ],
+      "hypothesis": "Cross-build structural matching localises the single patched function and yields a differential PoV that crashes vuln and exits 0 on patch."
+    }
+  ]
+}

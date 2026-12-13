@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.mutation/1",
+  "title": "pi.mutation/1 - speculative/transactional IDB annotation & type write-back record",
+  "description": "Applies proposed function renames, C prototypes, or comments on a snapshot-backed IDA database, verifies Hex-Rays decompiler and caller microcode integrity, and commits or atomically rolls back.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "mode",
+    "status",
+    "before_idb_sha256",
+    "after_idb_sha256",
+    "mutations",
+    "verification",
+    "rollback_spec",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.mutation/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "mode": {
+      "enum": ["dry_run", "commit"]
+    },
+    "status": {
+      "enum": ["dry_run_valid", "committed", "rolled_back"]
+    },
+    "before_idb_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "after_idb_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mutations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "op",
+          "ea",
+          "applied",
+          "before_epoch",
+          "after_epoch"
+        ],
+        "properties": {
+          "op": {
+            "enum": ["rename_func", "set_prototype", "set_comment"]
+          },
+          "ea": {
+            "$ref": "#/definitions/address"
+          },
+          "applied": {
+            "type": "boolean"
+          },
+          "before_value": {
+            "type": "string"
+          },
+          "after_value": {
+            "type": "string"
+          },
+          "before_epoch": {
+            "type": ["string", "null"]
+          },
+          "after_epoch": {
+            "type": ["string", "null"]
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_gates_passed",
+        "functions_decompiled",
+        "caller_sites_checked",
+        "gate_errors"
+      ],
+      "properties": {
+        "all_gates_passed": {
+          "type": "boolean"
+        },
+        "functions_decompiled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "caller_sites_checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "claim_replay_verified": {
+          "type": ["boolean", "null"]
+        },
+        "gate_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rollback_spec": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "ea", "restore_value"],
+        "properties": {
+          "op": {"enum": ["rename_func", "set_prototype", "set_comment"]},
+          "ea": {"$ref": "#/definitions/address"},
+          "restore_value": {"type": "string"}
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binary_sha256", "idb", "ir"],
+      "properties": {
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "idb": {"type": "string", "minLength": 1},
+        "ir": {"type": "string", "minLength": 1},
+        "idb_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "func_epoch": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "ea": {"$ref": "#/definitions/address"},
+        "ida_imagebase": {"$ref": "#/definitions/address"},
+        "pie": {"type": "boolean"}
+      }
+    }
+  }
+}

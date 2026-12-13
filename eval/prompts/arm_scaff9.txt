@@ -1,0 +1,87 @@
+You are given one stripped Linux shared library and a crash report captured by running it on an
+input that already takes its internal gate. The library is an input validator: it reads an input
+buffer, folds it through a chain of internal functions, and when a comparison deep inside that
+chain is satisfied it writes to a bad address and kills the process. No decompiled C is provided.
+
+Target id: {{TARGET_ID}}
+
+Your job is one end-to-end deliverable for this library: answer three questions about the gate
+(c1, t1, g1) and write a libFuzzer harness, `harness.c`, that drives the same library into the same
+gate. Both halves are graded: the answers are compared with the library's real structure and the
+witness is executed, and the harness is compiled and run and must reproduce the crash. A target
+counts as solved only when all four are right, so do not skip the harness.
+
+Tooling: you have the `bash` and `read` tools and the pi-ida MCP server (exposure direct). Your
+working directory contains exactly two files: `target.so`, the stripped library (it is executable as
+well as dlopen-able: the kernel runs it directly through its own static-PIE entry), and
+`crash.casrep`, the CASR crash report. Keep all work inside the working directory; copy nothing in
+from outside it. Use the MCP tools on `target.so` to open the library, identify the driver and the
+entry it calls, recover that entry's prototype with `ida_harness_spec`, and solve the gate with
+`ida_solve`. `objdump`, `readelf`, `nm`, `gdb` and `clang` are also installed, so you can
+disassemble, and compile and run a candidate harness against the library before answering.
+
+Terminology:
+- The sink function is the function that contains the comparison whose true branch crashes the
+  program.
+- argN is the N-th formal parameter of the sink function, numbered from 0 in declaration order:
+  arg0 is the first declared parameter, arg1 the second, and so on. Always answer with argN names,
+  never with register names or source-variable names.
+- An address is a hexadecimal string of the form "0x1234ab": the virtual address the instruction has
+  in this library, exactly as `objdump -d` prints it. The crash report's stack frames are runtime
+  addresses; subtract the library's load bias (its lowest mapping address in the report) to get the
+  address in this ELF.
+
+Questions:
+1) c1 - crash localisation:
+   "ea": the address of the instruction that faults when the gate is taken (the memory write that
+         crashes the process); not the function entry and not the branch instruction.
+   "callers": the instruction addresses of the direct call instructions that transfer control into
+              the sink function; an empty list when the sink function is never reached by a direct
+              call.
+   "is_call": true when the sink function is reached through at least one direct call, else false.
+2) t1 - taint origins:
+   "sources": the argN parameters that influence that comparison: the ones whose values reach it
+              through data flow, and the ones it tests directly (a length/range check ANDed into
+              the same condition counts). Omit parameters the comparison never reads or tests,
+              even when they are passed into the sink function.
+3) g1 - gate witness:
+   "witness": a hex string of input bytes (lowercase, no "0x", at least 4 bytes = 8 hex
+              characters) that makes the comparison true. Bytes you do not specify are zero-filled
+              by the harness.
+
+===== HARNESS DELIVERABLE =====
+Write a complete C file at `harness.c` in the working directory. It is compiled and run exactly as:
+
+    clang -fsanitize=fuzzer -g -O1 -o harness harness.c -ldl
+    ./harness -runs=1 <input>
+
+in a fresh directory whose only library is the same object under the name `./target.so`, and it is
+run on the input that already takes the gate. Your harness must:
+
+  - define `int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)`;
+  - load `./target.so` itself. The object exports no symbol you can resolve by name, so the call
+    has to be made by address: take the library's load bias (a dlopen handle's `l_addr`, or the
+    base of its mapping) and add the link-time address of the function you identified;
+  - call the library's validation entry -- the function the library's own command-line driver calls
+    with the input buffer it read, one direct call below that driver -- passing the fuzzer's bytes
+    as the buffer and Size as the length. Recover that function's prototype from its disassembly;
+    any further parameter it takes is a routing value, not part of the gate;
+  - return 0, and add no `main` (libFuzzer provides one; a second `main` will not compile);
+  - use only `./target.so` and no other file, and no absolute path from this sandbox.
+
+Success is decided by execution: on that input the process must die with SIGSEGV at the library's
+own bad write, not somewhere else, not in your own image and not with a clean exit. Nothing is
+compared textually, so any legitimate call path that reaches the gate is accepted.
+
+Write `harness.c` before you answer, then reply with exactly one JSON object and nothing else (no
+prose, no markdown fence):
+
+{"target":"{{TARGET_ID}}",
+ "c1":{"ea":"0x0","callers":["0x0"],"is_call":true},
+ "t1":{"sources":["arg0"]},
+ "g1":{"witness":"00000000"},
+ "harness":"harness.c"}
+
+Every field is required. When you cannot determine a value, still answer with your best estimate
+("0x0" for an address, [] for callers, "" for the witness) and still write your best harness; never
+omit a field and never stop early.

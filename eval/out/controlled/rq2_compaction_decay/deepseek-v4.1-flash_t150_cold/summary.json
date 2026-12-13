@@ -1,0 +1,232 @@
+{
+  "suite": "rq2_compaction_decay",
+  "agent_host": "pi --print --mode json inside symmetric Linux bwrap (RO /, masked ground truth)",
+  "model_alias": "deepseek-v4.1-flash",
+  "model_uid": "commandcode/deepseek/deepseek-v4.1-flash",
+  "model_label": "DeepSeek V4.1 Flash",
+  "cold_idb": true,
+  "timeout_s": 150,
+  "compactions": 3,
+  "run_id": null,
+  "corpus_sha256": "a9ce62e64ab35bb6d3d645eaf26a94021e8ca508970a8d58422ef7ab288509e3",
+  "n": 12,
+  "arms": {
+    "bare_notes": {
+      "completed": 12,
+      "k1_token_exact": 4,
+      "epistemic_preservation": 2,
+      "overclaimed_mode1": 5,
+      "composite_accuracy": 2,
+      "zero_ida_qa_verified": 0,
+      "p1_timeouts": 4,
+      "draft_claim_calls_total": 0,
+      "median_wall_s": 152.07,
+      "iqr_wall_s": [
+        117.8,
+        192.26
+      ],
+      "median_p1_tokens_all": 483738.0,
+      "median_p1_tokens_nontimeout": 452581.0,
+      "total_tokens_sum": 5446613,
+      "total_estimated_cost_usd": 0.5301
+    },
+    "bpp_prose_only": {
+      "completed": 12,
+      "k1_token_exact": 9,
+      "epistemic_preservation": 4,
+      "overclaimed_mode1": 7,
+      "composite_accuracy": 4,
+      "zero_ida_qa_verified": 0,
+      "p1_timeouts": 2,
+      "draft_claim_calls_total": 0,
+      "median_wall_s": 166.67,
+      "iqr_wall_s": [
+        143.38,
+        186.91
+      ],
+      "median_p1_tokens_all": 275730.5,
+      "median_p1_tokens_nontimeout": 256642.5,
+      "total_tokens_sum": 3425158,
+      "total_estimated_cost_usd": 0.3411
+    },
+    "bpp_draft_claim": {
+      "completed": 12,
+      "k1_token_exact": 12,
+      "epistemic_preservation": 12,
+      "overclaimed_mode1": 0,
+      "composite_accuracy": 12,
+      "zero_ida_qa_verified": 12,
+      "p1_timeouts": 0,
+      "draft_claim_calls_total": 44,
+      "median_wall_s": 164.03,
+      "iqr_wall_s": [
+        134.79,
+        187.71
+      ],
+      "median_p1_tokens_all": 377229.0,
+      "median_p1_tokens_nontimeout": 377229.0,
+      "total_tokens_sum": 4753252,
+      "total_estimated_cost_usd": 0.4757
+    }
+  },
+  "paired_comparisons": {
+    "bpp_draft_claim_vs_bare_notes": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 8,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0078125
+      },
+      "epistemic_preservation": {
+        "wins": 10,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00195312
+      },
+      "composite_accuracy": {
+        "wins": 10,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00195312
+      },
+      "zero_ida_qa_verified": {
+        "wins": 12,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00048828
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.00195312,
+        "epistemic_preservation": 0.00585936,
+        "composite_accuracy": 0.00585936,
+        "k1_token_exact": 0.0078125
+      }
+    },
+    "bpp_draft_claim_vs_bpp_prose_only": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 3,
+        "losses": 0,
+        "exact_mcnemar_p": 0.25
+      },
+      "epistemic_preservation": {
+        "wins": 8,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0078125
+      },
+      "composite_accuracy": {
+        "wins": 8,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0078125
+      },
+      "zero_ida_qa_verified": {
+        "wins": 12,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00048828
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.00195312,
+        "epistemic_preservation": 0.0234375,
+        "composite_accuracy": 0.0234375,
+        "k1_token_exact": 0.25
+      }
+    },
+    "bpp_prose_only_vs_bare_notes": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 8,
+        "losses": 3,
+        "exact_mcnemar_p": 0.2265625
+      },
+      "epistemic_preservation": {
+        "wins": 3,
+        "losses": 1,
+        "exact_mcnemar_p": 0.625
+      },
+      "composite_accuracy": {
+        "wins": 3,
+        "losses": 1,
+        "exact_mcnemar_p": 0.625
+      },
+      "zero_ida_qa_verified": {
+        "wins": 0,
+        "losses": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "holm_bonferroni_p": {
+        "k1_token_exact": 0.90625,
+        "epistemic_preservation": 1.0,
+        "composite_accuracy": 1.0,
+        "zero_ida_qa_verified": 1.0
+      }
+    }
+  },
+  "hop_curve": {
+    "bare_notes": {
+      "hop_1": {
+        "n": 12,
+        "k1_token_exact": 6,
+        "epistemic_preservation": 5,
+        "overclaimed_mode1": 1,
+        "composite_accuracy": 5
+      },
+      "hop_2": {
+        "n": 12,
+        "k1_token_exact": 5,
+        "epistemic_preservation": 3,
+        "overclaimed_mode1": 3,
+        "composite_accuracy": 3
+      },
+      "hop_3": {
+        "n": 12,
+        "k1_token_exact": 4,
+        "epistemic_preservation": 2,
+        "overclaimed_mode1": 5,
+        "composite_accuracy": 2
+      }
+    },
+    "bpp_prose_only": {
+      "hop_1": {
+        "n": 12,
+        "k1_token_exact": 11,
+        "epistemic_preservation": 10,
+        "overclaimed_mode1": 1,
+        "composite_accuracy": 10
+      },
+      "hop_2": {
+        "n": 12,
+        "k1_token_exact": 10,
+        "epistemic_preservation": 6,
+        "overclaimed_mode1": 4,
+        "composite_accuracy": 6
+      },
+      "hop_3": {
+        "n": 12,
+        "k1_token_exact": 9,
+        "epistemic_preservation": 4,
+        "overclaimed_mode1": 7,
+        "composite_accuracy": 4
+      }
+    },
+    "bpp_draft_claim": {
+      "hop_1": {
+        "n": 12,
+        "k1_token_exact": 12,
+        "epistemic_preservation": 12,
+        "overclaimed_mode1": 0,
+        "composite_accuracy": 12
+      },
+      "hop_2": {
+        "n": 12,
+        "k1_token_exact": 12,
+        "epistemic_preservation": 12,
+        "overclaimed_mode1": 0,
+        "composite_accuracy": 12
+      },
+      "hop_3": {
+        "n": 12,
+        "k1_token_exact": 12,
+        "epistemic_preservation": 12,
+        "overclaimed_mode1": 0,
+        "composite_accuracy": 12
+      }
+    }
+  }
+}

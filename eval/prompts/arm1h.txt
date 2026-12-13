@@ -1,0 +1,41 @@
+You must write one C file: a libFuzzer harness for a stripped Linux shared library. The library is
+an input validator; it contains an internal gate whose taken branch writes to an unmapped address
+and kills the process.
+
+Target id: {{TARGET_ID}}
+
+===== HARNESS CONTRACT =====
+The library is in your working directory as `{{H1_LIB_NAME}}`. It exports no symbol for the entry
+point you must drive, so `dlsym` by name cannot find it: the call must be made by address. The
+entry function sits at link-time virtual address {{H1_ENTRY_VADDR}} — a vaddr in the library's own
+PT_LOAD space, not a file offset and not a runtime address — and its prototype is exactly:
+
+    int entry(const unsigned char *b, unsigned long n);
+
+It reads `n` input bytes and returns a status. Your harness must:
+
+  - define `int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)`;
+  - load `./{{H1_LIB_NAME}}` into the process and call the entry at its address in memory;
+  - call it with the fuzzer's bytes and the true length, then return 0;
+  - add no `main` — libFuzzer provides one, and a second `main` will not compile.
+
+The harness is compiled and run exactly as:
+
+    clang -fsanitize=fuzzer -g -O1 -o harness harness.c -ldl
+    ./harness -runs=1 <input>
+
+Success is decided by execution: on the right input the process must die with SIGSEGV at the
+library's own bad write, not somewhere else and not with a clean exit. Nothing is compared
+textually.
+
+===== DECOMPILED ENTRY =====
+You have no tools; the only input is the decompiled C below. Its parameter roles are visible in the
+body: the first parameter is the input buffer and the second is its length.
+
+===== BEGIN DECOMPILED C =====
+{{DECOMPILED_C}}
+===== END DECOMPILED C =====
+
+Reply with the complete C source in exactly one ```c fenced block and nothing else (no prose
+outside the fence). If the decompilation is unclear, still answer with your best harness rather
+than stopping.

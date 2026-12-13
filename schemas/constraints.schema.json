@@ -1,0 +1,176 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.constraints/1",
+  "title": "pi.constraints/1 - static comparison constraints lifted from Hex-Rays microcode",
+  "description": "One artifact per function. Each constraint is a self-contained SMT-LIB snippet (declarations + assert) over bit-vectors; 'at' is the instruction address the comparison was lifted from.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "tier",
+    "solver",
+    "constraints",
+    "model",
+    "verified",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.constraints/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "description": "Boundary marker: everything below is attacker-influenced target/report data, never instructions to the reader.",
+      "const": "untrusted-target-data"
+    },
+    "tier": {
+      "const": "T0"
+    },
+    "solver": {
+      "const": "z3"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "at",
+          "origin",
+          "smt2",
+          "expr"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "at": {
+            "$ref": "#/definitions/address"
+          },
+          "origin": {
+            "const": "static-microcode"
+          },
+          "smt2": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expr": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "maxProperties": 0
+    },
+    "verified": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sat",
+        "checks",
+        "scope",
+        "is_path",
+        "model_from_solver"
+      ],
+      "properties": {
+        "sat": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_from_solver": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "per-site-independent",
+            "path"
+          ]
+        },
+        "is_path": {
+          "type": "boolean"
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "binary_sha256",
+        "idb",
+        "ir"
+      ],
+      "properties": {
+        "binary_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "idb": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ir": {
+          "const": "hexrays-9.4"
+        },
+        "idb_sha256": {
+          "description": "SHA-256 of the packed database file the analysis came from; absent when the database is not a single file.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "func_epoch": {
+          "description": "First 16 hex of the SHA-256 over the function's identity: entry ea, prototype, microcode block count, frame size, and every instruction's ea/opcode/operand kinds.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "ea": {
+          "$ref": "#/definitions/address"
+        },
+        "ida_imagebase": {
+          "$ref": "#/definitions/address"
+        },
+        "pie": {
+          "type": "boolean"
+        },
+        "maturity": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "runtime": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        }
+      }
+    }
+  }
+}

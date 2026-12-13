@@ -1,0 +1,43 @@
+You must write one C file: a libFuzzer harness for a stripped Linux shared library. The library is
+an input validator; it contains an internal gate whose taken branch writes to an unmapped address
+and kills the process.
+
+Target id: {{TARGET_ID}}
+
+===== HARNESS CONTRACT =====
+The library is in your working directory as `{{H1_LIB_NAME}}`. It exports no symbol for the entry
+point you must drive, so `dlsym` by name cannot find it: the call must be made by address. The
+entry function sits at link-time virtual address {{H1_ENTRY_VADDR}} — a vaddr in the library's own
+PT_LOAD space, not a file offset and not a runtime address — and its prototype is exactly:
+
+    int entry(const unsigned char *b, unsigned long n);
+
+It reads `n` input bytes and returns a status. Your harness must:
+
+  - define `int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)`;
+  - load `./{{H1_LIB_NAME}}` into the process and call the entry at its address in memory;
+  - call it with the fuzzer's bytes and the true length, then return 0;
+  - add no `main` — libFuzzer provides one, and a second `main` will not compile.
+
+The harness is compiled and run exactly as:
+
+    clang -fsanitize=fuzzer -g -O1 -o harness harness.c -ldl
+    ./harness -runs=1 <input>
+
+Success is decided by execution: on the right input the process must die with SIGSEGV at the
+library's own bad write, not somewhere else and not with a clean exit. Nothing is compared
+textually.
+
+===== HOW TO INSPECT THE LIBRARY =====
+You have the pi-ida MCP server and one tool of your own, `submit_harness`. You cannot read files
+or run commands. Use the MCP tools on `{{H1_LIB_NAME}}`: open the library, find the function
+containing {{H1_ENTRY_VADDR}}, recover its parameter roles with `ida_harness_spec`, and read the
+gate it compares with `ida_constraint_set` if you need to confirm the prototype. Do not repeat a
+call with the same arguments.
+
+When you have the source, call `submit_harness(kind="{{TARGET_ID}}", code="<the complete C
+file>")` exactly once: it writes harness.c and ends the run. Pass the file contents verbatim
+without a markdown fence. Do not call `submit_answer`; this task has no c1/t1/g1 answer.
+
+Reply with the tool call only. If you cannot inspect the library, still submit your best harness
+rather than stopping.

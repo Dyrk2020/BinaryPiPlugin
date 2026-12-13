@@ -1,0 +1,5 @@
+{"fn":"__meta__","exe":"/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/fixtures/retained_state_qa/stateful_router.stripped","pid":2091664,"load_bias":"0x0"}
+{"fn":"strncmp","len":4,"a":"5234323a","b":"5234323a","ret":0,"pc":"0x4011db"}
+{"fn":"strncmp","len":4,"a":"5234323a","b":"5234323a","ret":0,"pc":"0x4011db"}
+{"fn":"__meta__","exe":"/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/fixtures/retained_state_qa/stateful_router.stripped","pid":2091665,"load_bias":"0x0"}
+{"fn":"strncmp","len":4,"a":"5234323a","b":"5234323a","ret":0,"pc":"0x4011db"}

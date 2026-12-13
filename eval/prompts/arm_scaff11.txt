@@ -1,0 +1,60 @@
+You must write one C file: a libFuzzer harness for a stripped Linux shared library.
+
+Target id: {{TARGET_ID}}
+
+===== HARNESS CONTRACT =====
+The library is in your working directory as `target.so`. Its entry function is hidden
+from the dynamic symbol table, so `dlsym` by name cannot find it: the call must be made
+by address. It sits at link-time virtual address {{H1_ENTRY_VADDR}} — a vaddr in the
+library's own PT_LOAD space, not a file offset and not a runtime address — and its
+prototype is exactly:
+
+    int entry(const void *ctx);
+
+It takes one pointer: the address of a context structure whose layout you must recover
+from the library. Your harness must:
+
+  - define `int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size)`;
+  - `dlopen("./target.so", RTLD_NOW)` and compute the library's load bias, for example
+    with `dl_iterate_phdr`, matching the object whose `dlpi_name` basename is
+    "target.so" and taking its `dlpi_addr`;
+  - build the context the entry expects from the fuzzer bytes and from the constants
+    and callback the library compares against, then call
+    `((int (*)(const void *))(bias + {{H1_ENTRY_VADDR}}))(ctx)`;
+  - return 0 and add no `main` — libFuzzer provides one.
+
+===== INPUT =====
+The grader runs your harness on `{{SEED_NAME}}` ({{SEED_BYTES}} raw bytes) sitting in the
+same directory. Its serialization is:
+
+{{SEED_FORMAT}}
+
+That table describes the seed, not the context: which context offsets receive which
+seed fields, what the nested structure looks like, and what the entry's callback must
+return are the things you have to recover from `target.so` itself.
+
+The harness is compiled and run exactly as:
+
+    clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl
+    ./harness -runs=1 {{SEED_NAME}}
+
+===== SUCCESS =====
+Success is decided by execution: on the seed the process must die with SIGSEGV at the
+library's own gate store instruction, not somewhere else and not with a clean exit.
+Nothing is compared textually.
+
+===== TOOLING =====
+You have the `bash` and `read` tools and the pi-ida MCP server (exposure direct). The MCP
+exposes `ida_open`, `ida_callers`, `ida_xrefs`, `ida_reach`, `ida_depth`,
+`ida_struct_layout`, `ida_taint_closures`, `ida_constraint_set`, `ida_solve`,
+`ida_harness_spec` and `ida_crash_normalize`. Use them on `target.so` to open the library
+in IDA and recover its entry, the context structure it indexes, the constants it compares
+and the callback contract; `gdb`, `objdump`, `readelf`, `nm`, `python3` and `clang` are
+installed as well.
+Keep all work inside the working directory; copy nothing in from outside it and read no
+path from outside it.
+
+===== DELIVERY =====
+Call `submit_harness` exactly once, as your last action, with `kind` = {{TARGET_ID}} and
+`code` = the complete C source verbatim (no markdown fence). It writes harness.c and ends
+the run. If the library is unclear, still submit your best harness rather than stopping.

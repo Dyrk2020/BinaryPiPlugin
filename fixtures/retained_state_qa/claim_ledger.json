@@ -1,0 +1,162 @@
+{
+  "schema": "pi.claim/1",
+  "prov": {
+    "binary_sha256": "40832daa5a7d3bd8fb67f160fdd2765cd216440a830a411122bf5905bb11b897",
+    "idb": "40832daa5a7d3bd8fb67f160fdd2765cd216440a830a411122bf5905bb11b897.i64",
+    "ir": "traceledger-1.0"
+  },
+  "claim_id": "TL-QA-STATEFUL-ROUTER-01",
+  "question": "Why do identical 8-byte frames produce different outputs across calls, what header prefix gates frame acceptance, and is the payload mask 8-bit or wider?",
+  "claims": [
+    {
+      "id": "CLM-01-RETAINED-ACCUMULATOR",
+      "statement": "Function 0x4011f0 updates static global 0x404050 across requests within a single process; restarting the process resets the accumulator to 0.",
+      "status": "witnessed",
+      "scope": {
+        "state_retention": "process_retained",
+        "object_lifetime": "static_storage",
+        "tested_inputs_only": true,
+        "note": "Verified by static data xref to .bss and paired retained-vs-restart replay."
+      },
+      "evidence_refs": [
+        {
+          "artifact_path": ".pi/artifacts/graph/34efa0036ffe2cf6.json",
+          "artifact_sha256": "736acb7ca393ca78",
+          "schema": "pi.graph/1",
+          "ea": "0x404050",
+          "note": "Data xrefs to static accumulator in .bss"
+        },
+        {
+          "artifact_path": ".pi/artifacts/graph/8515bd879e96a987.json",
+          "artifact_sha256": "95e5b670f81f773a",
+          "schema": "pi.graph/1",
+          "ea": "0x4011f0",
+          "note": "Caller attribution from main request loop"
+        }
+      ],
+      "hypotheses": {
+        "supported": [
+          "process-retained static accumulator resets on process restart"
+        ],
+        "unresolved_alternatives": [],
+        "discriminates": [
+          "process_retained vs request_ephemeral"
+        ],
+        "does_not_discriminate": []
+      }
+    },
+    {
+      "id": "CLM-02-RUNTIME-HEADER-PREFIX",
+      "statement": "Runtime strncmp interposition witnesses the 4-byte ASCII header gate 'R42:' assembled on the stack prior to payload accumulation.",
+      "status": "witnessed",
+      "scope": {
+        "state_retention": "request_ephemeral",
+        "object_lifetime": "stack_frame",
+        "tested_inputs_only": true
+      },
+      "evidence_refs": [
+        {
+          "artifact_path": ".pi/artifacts/cmp/2a7920ff62d690a2.json",
+          "artifact_sha256": "fface13cd8c2763e",
+          "schema": "pi.cmp/1",
+          "note": "Captured 4-byte strncmp operand 'R42:' across 2 runs"
+        }
+      ],
+      "hypotheses": {
+        "supported": [
+          "4-byte prefix 'R42:' accepted on tested frames"
+        ],
+        "unresolved_alternatives": [],
+        "discriminates": [
+          "valid 'R42:' prefix vs malformed prefix"
+        ],
+        "does_not_discriminate": []
+      }
+    },
+    {
+      "id": "CLM-03-PAYLOAD-WIDTH-BOUNDARY",
+      "statement": "Permitted compatibility probes 0x00000040 and 0x00000080 do NOT establish whether the payload word is truncated to 8 unsigned bits (& 0xff) or masked to a wider bit-width (e.g. & 0x3ff in handle_frame_disasm.txt); pi.constraints/1 only lifts the check_header branch guard, so width above bit 7 remains unresolved until a probe >= 0x100 is executed.",
+      "status": "unresolved",
+      "scope": {
+        "state_retention": "process_retained",
+        "object_lifetime": "static_storage",
+        "tested_inputs_only": true,
+        "note": "Requires probe 0x00000180 (`R42:\\x00\\x00\\x01\\x80`) to separate 8-bit from >=9-bit; see handle_frame_disasm.txt for the zero-IDA objdump disassembly."
+      },
+      "evidence_refs": [
+        {
+          "artifact_path": ".pi/artifacts/constraints/3aaa8f90059266b3.json",
+          "artifact_sha256": "ad92b92f1ca505e3",
+          "schema": "pi.constraints/1",
+          "ea": "0x4011f0"
+        }
+      ],
+      "hypotheses": {
+        "supported": [
+          "low 8 bits [7:0] contribute to accumulator"
+        ],
+        "unresolved_alternatives": [
+          "H_8bit: 8-bit unsigned truncation (word & 0xff)",
+          "H_wide: wider mask (word & 0x3ff or full 32-bit)"
+        ],
+        "discriminates": [],
+        "does_not_discriminate": [
+          "0x00000040 and 0x00000080 produce identical 0x40 / 0xc0 / 0x80 outputs under both H_8bit and H_wide"
+        ]
+      }
+    }
+  ],
+  "replay_matrix": [
+    {
+      "case_id": "RPL-01-ONE-PROCESS-RETAINED",
+      "mode": "single_process_retained",
+      "inputs_hex": [
+        "5234323a00000040",
+        "5234323a00000080"
+      ],
+      "expected_outputs_hex": [
+        "3030303030303430",
+        "3030303030306330"
+      ],
+      "separates_hypotheses": true,
+      "purpose": "Same process retains g_accum: 0x40 followed by 0x80 yields 0x000000c0."
+    },
+    {
+      "case_id": "RPL-02-TWO-PROCESS-RESTART",
+      "mode": "fresh_process_per_input",
+      "inputs_hex": [
+        "5234323a00000040",
+        "5234323a00000080"
+      ],
+      "expected_outputs_hex": [
+        "3030303030303430",
+        "3030303030303830"
+      ],
+      "separates_hypotheses": true,
+      "purpose": "Process restart resets g_accum: second frame yields 0x00000080 instead of 0x000000c0."
+    },
+    {
+      "case_id": "RPL-03-BAD-HEADER-REJECT",
+      "mode": "fresh_process_per_input",
+      "inputs_hex": [
+        "4241443a00000040"
+      ],
+      "expected_outputs_hex": [
+        "6666666666666666"
+      ],
+      "separates_hypotheses": true,
+      "purpose": "Invalid header prefix returns sentinel 0xffffffff without mutating accumulator."
+    }
+  ],
+  "warnings": [],
+  "trust": "untrusted-target-data",
+  "verification": {
+    "verified": true,
+    "artifacts_checked": 4,
+    "replays_passed": 3,
+    "replays_total": 3,
+    "unresolved_preserved": true,
+    "sandbox_backend": "bwrap",
+    "overclaim_errors": []
+  }
+}

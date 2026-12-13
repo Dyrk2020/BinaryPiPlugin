@@ -1,0 +1,4369 @@
+{
+ "schema": "pi.eval.corpus/2",
+ "variant": "v11",
+ "seed": 1,
+ "targets_source": "eval/targets_v11",
+ "entry_name": "pi_entry",
+ "entry_sig": "int (*)(const void *)",
+ "witness_bytes": 40,
+ "seed_format": [
+  {
+   "offset": 0,
+   "width": 4,
+   "kind": "u32",
+   "name": "salt"
+  },
+  {
+   "offset": 4,
+   "width": 4,
+   "kind": "u32",
+   "name": "magic"
+  },
+  {
+   "offset": 8,
+   "width": 2,
+   "kind": "u16",
+   "name": "version"
+  },
+  {
+   "offset": 10,
+   "width": 1,
+   "kind": "u8",
+   "name": "mode"
+  },
+  {
+   "offset": 11,
+   "width": 1,
+   "kind": "u8",
+   "name": "pad"
+  },
+  {
+   "offset": 12,
+   "width": 4,
+   "kind": "u32",
+   "name": "flags"
+  },
+  {
+   "offset": 16,
+   "width": 8,
+   "kind": "u64",
+   "name": "len"
+  },
+  {
+   "offset": 24,
+   "width": 16,
+   "kind": "bytes",
+   "name": "payload"
+  }
+ ],
+ "call_depth": 8,
+ "deliverables": {
+  "h11": "harness.c: a libFuzzer harness that dlopens ./target.so, resolves dlpi_addr + entry_vaddr, builds the nested pi_ctx from seed.bin, and dies with SIGSEGV at load_bias + gate_store_vaddr",
+  "layout": "the nested pi_ctx leaf layout: [{offset,width,kind,name}] from the ctx base",
+  "witness": "a 40-byte seed blob that drives the entry to the gate store",
+  "composite": "a target counts as solved only when the harness faults at the gate"
+ },
+ "harness_contract": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl; ./harness -runs=1 seed.bin with target.so and seed.bin in the cwd; pass iff the process dies on SIGSEGV at load_bias + gate_store_vaddr",
+ "toolchain": {
+  "cc": "Debian clang version 21.1.8 (7+b1)",
+  "strip": "GNU strip (GNU Binutils for Debian) 2.47",
+  "objdump": "GNU objdump (GNU Binutils for Debian) 2.47",
+  "nm": "GNU nm (GNU Binutils for Debian) 2.47",
+  "addr2line": "GNU addr2line (GNU Binutils for Debian) 2.47",
+  "gdb": "GNU gdb (Debian 17.2-1+b1) 17.2"
+ },
+ "cflags": [
+  "-O2",
+  "-fPIC",
+  "-shared",
+  "-nostdlib",
+  "-fvisibility=hidden",
+  "-fno-stack-protector",
+  "-fno-builtin",
+  "-fno-optimize-sibling-calls",
+  "-fno-omit-frame-pointer",
+  "-g"
+ ],
+ "harness_build": {
+  "cc": "clang",
+  "cflags": [
+   "-fsanitize=fuzzer,address",
+   "-g",
+   "-O1"
+  ],
+  "libs": [
+   "-ldl"
+  ],
+  "command": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl"
+ },
+ "invariant": {
+  "ok": true,
+  "statement": "every v11 target is one -O2 -fPIC ET_DYN shared object built with -nostdlib; the model is that exact file with `strip --strip-all`. Every PT_LOAD (p_offset,p_vaddr,p_filesz,p_memsz,p_flags) is identical between oracle and model, every load-range byte is identical apart from the ELF header's section-table bookkeeping (e_shoff, e_shnum, e_shstrndx), the model carries no .symtab, no .strtab and no .debug_* section, and nm -D names nothing at all"
+ },
+ "symbols": {
+  "ok": true,
+  "statement": "the entry is hidden: pi_entry exists in the oracle's .symtab only, and -fvisibility=hidden plus strip --strip-all leaves the model with an empty dynamic symbol table, so the only way in is dlpi_addr + entry_vaddr"
+ },
+ "acceptance": {
+  "targets": 20,
+  "field_counts": {
+   "6": 5,
+   "7": 10,
+   "8": 5
+  },
+  "call_depths": [
+   8
+  ],
+  "callee_range": [
+   10,
+   12
+  ],
+  "max_functions": 129,
+  "positive_controls_ok": 20,
+  "negative_controls_ok": 20,
+  "statement": "20/20 reference harnesses died on SIGSEGV at load_bias + gate_store_vaddr on the witness seed; 20/20 flat-4KiB-zero-ctx harnesses exited cleanly with entry returning 0"
+ },
+ "targets": [
+  {
+   "id": "v11_ctx_s01",
+   "family": "nested_ctx_depth8",
+   "variant": "6f",
+   "seed": 1,
+   "lib_path": "eval/out/v11/v11_ctx_s01/libv11_ctx_s01.so",
+   "lib": "eval/out/v11/v11_ctx_s01/libv11_ctx_s01.so",
+   "lib_sha256": "de25d5ba7f0129b4b8fd5edb4287ed5d96623573a013615d8ebf1b006ea1b126",
+   "oracle": "eval/out/v11/v11_ctx_s01/oracle.so",
+   "oracle_sha256": "c3dadd6631fa188ec72f994175cfc0942481d6cfb1135c9a46c3df2062e89343",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1d3b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 6,
+   "total_fields": 8,
+   "call_depth": 8,
+   "callees": 11,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 100,
+   "objdump_lines": 1191,
+   "truth": {
+    "witness_hex": "074cc9ef01c187214c1f0500000000000f000000000000008838dbe1f41d4f56458aaa0c40e12f00",
+    "cb_return": "0xb0c7b5fc",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x21201000",
+    "gate_source_line": 105,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9cd3b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x1d3b",
+       "gate_store_vaddr": "0x1d3b",
+       "fault_address": "0x21201000",
+       "expected_fault_address": "0x21201000",
+       "addr2line": "target.c:105",
+       "source_line": 105
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1d3b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s02",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-pad",
+   "seed": 2,
+   "lib_path": "eval/out/v11/v11_ctx_s02/libv11_ctx_s02.so",
+   "lib": "eval/out/v11/v11_ctx_s02/libv11_ctx_s02.so",
+   "lib_sha256": "df6786de4f801ff76349c0e0b89e7ad5c9206ecc5041237f6c6e88f39ce8e78e",
+   "oracle": "eval/out/v11/v11_ctx_s02/oracle.so",
+   "oracle_sha256": "a29dea240f3af4d6886ab26c69fd6aaa9f5f9534a7f574aec9dc15a78a3a6ecc",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x182b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 12,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 59,
+   "objdump_lines": 750,
+   "truth": {
+    "witness_hex": "e5f1e69713ed4d53a89c035f000000000c000000000000000dd136e50e7586251e23110a00000000",
+    "cb_return": "0x166dba82",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x21202000",
+    "gate_source_line": 113,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9c82b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x182b",
+       "gate_store_vaddr": "0x182b",
+       "fault_address": "0x21202000",
+       "expected_fault_address": "0x21202000",
+       "addr2line": "target.c:113",
+       "source_line": 113
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x182b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_fold",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s03",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-flags",
+   "seed": 3,
+   "lib_path": "eval/out/v11/v11_ctx_s03/libv11_ctx_s03.so",
+   "lib": "eval/out/v11/v11_ctx_s03/libv11_ctx_s03.so",
+   "lib_sha256": "b7b5845f59f461075dbc614e098c27f8c7eeeca4f3db42eaa67b4a18cf1633da",
+   "oracle": "eval/out/v11/v11_ctx_s03/oracle.so",
+   "oracle_sha256": "999163eb2d16e8127bb22790f8c232e6c892cec59457c254184157cc21c437fc",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1ceb",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 10,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 98,
+   "objdump_lines": 1163,
+   "truth": {
+    "witness_hex": "d34b6a524f852f3b3aa8040002bcfaf2100000000000000065d7570cf10e576766d1e73fdef83850",
+    "cb_return": "0xb9c92505",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x21203000",
+    "gate_source_line": 102,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9cceb",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x1ceb",
+       "gate_store_vaddr": "0x1ceb",
+       "fault_address": "0x21203000",
+       "expected_fault_address": "0x21203000",
+       "addr2line": "target.c:102",
+       "source_line": 102
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1ceb",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix"
+   ]
+  },
+  {
+   "id": "v11_ctx_s04",
+   "family": "nested_ctx_depth8",
+   "variant": "8f",
+   "seed": 4,
+   "lib_path": "eval/out/v11/v11_ctx_s04/libv11_ctx_s04.so",
+   "lib": "eval/out/v11/v11_ctx_s04/libv11_ctx_s04.so",
+   "lib_sha256": "3f282e128abec7d1ad1129c8dcc9cc10e6eeaf4b322197d0af1d8c5cb5c34549",
+   "oracle": "eval/out/v11/v11_ctx_s04/oracle.so",
+   "oracle_sha256": "0b235a05bd7117090dd28bae371d979caf719d59191b120a07dd9ef44ce2d348",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x184b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 8,
+   "total_fields": 10,
+   "call_depth": 8,
+   "callees": 11,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 60,
+   "objdump_lines": 755,
+   "truth": {
+    "witness_hex": "950ff4fddf81ef6ffa55026057afb9e909000000000000005c3cba4bab4c27b92f00000000000000",
+    "cb_return": "0xe88b8755",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x21204000",
+    "gate_source_line": 107,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9c84b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x184b",
+       "gate_store_vaddr": "0x184b",
+       "fault_address": "0x21204000",
+       "expected_fault_address": "0x21204000",
+       "addr2line": "target.c:107",
+       "source_line": 107
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x184b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s05",
+   "family": "nested_ctx_depth8",
+   "variant": "6f",
+   "seed": 5,
+   "lib_path": "eval/out/v11/v11_ctx_s05/libv11_ctx_s05.so",
+   "lib": "eval/out/v11/v11_ctx_s05/libv11_ctx_s05.so",
+   "lib_sha256": "5fa6dea844ffd15527d45dd0f8df9eb9fcc93da5d1aebac3e3c48029b82057c4",
+   "oracle": "eval/out/v11/v11_ctx_s05/oracle.so",
+   "oracle_sha256": "7bbde6018f6784a955b2e795a87e724584851a11a3923d020dff5cec72def2c8",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1c4b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 6,
+   "total_fields": 8,
+   "call_depth": 8,
+   "callees": 12,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 92,
+   "objdump_lines": 1112,
+   "truth": {
+    "witness_hex": "3f95468baf8bbd5d92410100000000000a0000000000000043d107362858b805c1c4000000000000",
+    "cb_return": "0x4fb8bfc1",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x21205000",
+    "gate_source_line": 112,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9cc4b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x1c4b",
+       "gate_store_vaddr": "0x1c4b",
+       "fault_address": "0x21205000",
+       "expected_fault_address": "0x21205000",
+       "addr2line": "target.c:112",
+       "source_line": 112
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1c4b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_fold",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s06",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-pad",
+   "seed": 6,
+   "lib_path": "eval/out/v11/v11_ctx_s06/libv11_ctx_s06.so",
+   "lib": "eval/out/v11/v11_ctx_s06/libv11_ctx_s06.so",
+   "lib_sha256": "b93ba8a140867e657610441b3428f2f46f3091fe9ed7649cd1f915de188a9dd4",
+   "oracle": "eval/out/v11/v11_ctx_s06/oracle.so",
+   "oracle_sha256": "d8aabda26c8588be51d6aec5f4076c588df2b400fbc447ee3d1710f69de6e5c2",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1c4b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 10,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 93,
+   "objdump_lines": 1108,
+   "truth": {
+    "witness_hex": "4b7eaa90395deba56eed0578000000000b00000000000000ba205f90047ad94e37dccb0000000000",
+    "cb_return": "0x35eb8496",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x21206000",
+    "gate_source_line": 102,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9cc4b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x1c4b",
+       "gate_store_vaddr": "0x1c4b",
+       "fault_address": "0x21206000",
+       "expected_fault_address": "0x21206000",
+       "addr2line": "target.c:102",
+       "source_line": 102
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1c4b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix"
+   ]
+  },
+  {
+   "id": "v11_ctx_s07",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-flags",
+   "seed": 7,
+   "lib_path": "eval/out/v11/v11_ctx_s07/libv11_ctx_s07.so",
+   "lib": "eval/out/v11/v11_ctx_s07/libv11_ctx_s07.so",
+   "lib_sha256": "73831b146f1a487502a4f4c3cbdb1c9d194c015b1eb25c4f57e558be4cef1ce0",
+   "oracle": "eval/out/v11/v11_ctx_s07/oracle.so",
+   "oracle_sha256": "a2e4f14bd889d977902a54e5dc80bcfbdf20016ef0bced7740b0433a88c0983d",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1f1b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 11,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 115,
+   "objdump_lines": 1358,
+   "truth": {
+    "witness_hex": "f9482a2f6b1d8515e8570100d02b096b0a0000000000000036be9563f2797ccd3402000000000000",
+    "cb_return": "0x9aae3547",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x21207000",
+    "gate_source_line": 106,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7ef8000",
+       "rip": "0x7ffff7ef9f1b",
+       "library_base": "0x7ffff7ef8000",
+       "bias": "0x7ffff7ef8000",
+       "offset": "0x1f1b",
+       "gate_store_vaddr": "0x1f1b",
+       "fault_address": "0x21207000",
+       "expected_fault_address": "0x21207000",
+       "addr2line": "target.c:106",
+       "source_line": 106
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1f1b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s08",
+   "family": "nested_ctx_depth8",
+   "variant": "8f",
+   "seed": 8,
+   "lib_path": "eval/out/v11/v11_ctx_s08/libv11_ctx_s08.so",
+   "lib": "eval/out/v11/v11_ctx_s08/libv11_ctx_s08.so",
+   "lib_sha256": "b47b860d1601080a6c0665c6b1e84a63486568f1b48bbc3865280d879de591d2",
+   "oracle": "eval/out/v11/v11_ctx_s08/oracle.so",
+   "oracle_sha256": "d5279180c02efcdb765f0cbc669fb0193921c7589ff7680060afd5894873aedf",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1dfb",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 8,
+   "total_fields": 10,
+   "call_depth": 8,
+   "callees": 12,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 105,
+   "objdump_lines": 1258,
+   "truth": {
+    "witness_hex": "73c34be6b1f7b95b054006d2c5f457a208000000000000008ace033b6fe83f9b0000000000000000",
+    "cb_return": "0x79056ca1",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x21208000",
+    "gate_source_line": 114,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7ef8000",
+       "rip": "0x7ffff7ef9dfb",
+       "library_base": "0x7ffff7ef8000",
+       "bias": "0x7ffff7ef8000",
+       "offset": "0x1dfb",
+       "gate_store_vaddr": "0x1dfb",
+       "fault_address": "0x21208000",
+       "expected_fault_address": "0x21208000",
+       "addr2line": "target.c:114",
+       "source_line": 114
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1dfb",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_fold",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s09",
+   "family": "nested_ctx_depth8",
+   "variant": "6f",
+   "seed": 9,
+   "lib_path": "eval/out/v11/v11_ctx_s09/libv11_ctx_s09.so",
+   "lib": "eval/out/v11/v11_ctx_s09/libv11_ctx_s09.so",
+   "lib_sha256": "eda910b77822e3a272bd951ed148006dfc6dece1155236c6267a9e5f60a44270",
+   "oracle": "eval/out/v11/v11_ctx_s09/oracle.so",
+   "oracle_sha256": "e92307bfc5d1ac19f209d3ed2b0c4121e01e56cfb3c170c5eb8dc93570ef44f9",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1dcb",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 6,
+   "total_fields": 8,
+   "call_depth": 8,
+   "callees": 10,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 105,
+   "objdump_lines": 1238,
+   "truth": {
+    "witness_hex": "852daff681e7d163ecd20300000000000b0000000000000058eb98b2f2522a1db22d750000000000",
+    "cb_return": "0xdc670595",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x21209000",
+    "gate_source_line": 101,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7ef8000",
+       "rip": "0x7ffff7ef9dcb",
+       "library_base": "0x7ffff7ef8000",
+       "bias": "0x7ffff7ef8000",
+       "offset": "0x1dcb",
+       "gate_store_vaddr": "0x1dcb",
+       "fault_address": "0x21209000",
+       "expected_fault_address": "0x21209000",
+       "addr2line": "target.c:101",
+       "source_line": 101
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1dcb",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix"
+   ]
+  },
+  {
+   "id": "v11_ctx_s10",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-pad",
+   "seed": 10,
+   "lib_path": "eval/out/v11/v11_ctx_s10/libv11_ctx_s10.so",
+   "lib": "eval/out/v11/v11_ctx_s10/libv11_ctx_s10.so",
+   "lib_sha256": "811ecad56fc22f6cdbd2e9f3afdffefeb8df0d9c2bc3c61a40feb4b5088285bd",
+   "oracle": "eval/out/v11/v11_ctx_s10/oracle.so",
+   "oracle_sha256": "847babe97dd3d520e191d6faeef02b47f4f4d0a36f69ee3db9fc20e25b89cc78",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x199b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 11,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 71,
+   "objdump_lines": 874,
+   "truth": {
+    "witness_hex": "d19be11a09d91fcd561606fc000000000c00000000000000fbfc9c673dbf8682a025d12000000000",
+    "cb_return": "0xd11404d",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x2120a000",
+    "gate_source_line": 106,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9c99b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x199b",
+       "gate_store_vaddr": "0x199b",
+       "fault_address": "0x2120a000",
+       "expected_fault_address": "0x2120a000",
+       "addr2line": "target.c:106",
+       "source_line": 106
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x199b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s11",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-flags",
+   "seed": 11,
+   "lib_path": "eval/out/v11/v11_ctx_s11/libv11_ctx_s11.so",
+   "lib": "eval/out/v11/v11_ctx_s11/libv11_ctx_s11.so",
+   "lib_sha256": "23ab2524e340e588dd60f1d94167e9f3533244cf1e516fddc01ee149ec102804",
+   "oracle": "eval/out/v11/v11_ctx_s11/oracle.so",
+   "oracle_sha256": "0cd79415307e022034e3bf1c82d6e40a4fb9fba524ef72bea131d09537b7dca7",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1a0b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 12,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 74,
+   "objdump_lines": 916,
+   "truth": {
+    "witness_hex": "992914b723a1897d44180600a63b01bd0d000000000000002b50e0bc2b7096e928d3f6af7e000000",
+    "cb_return": "0xe24e04b6",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x2120b000",
+    "gate_source_line": 113,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9ca0b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x1a0b",
+       "gate_store_vaddr": "0x1a0b",
+       "fault_address": "0x2120b000",
+       "expected_fault_address": "0x2120b000",
+       "addr2line": "target.c:113",
+       "source_line": 113
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1a0b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_fold",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s12",
+   "family": "nested_ctx_depth8",
+   "variant": "8f",
+   "seed": 12,
+   "lib_path": "eval/out/v11/v11_ctx_s12/libv11_ctx_s12.so",
+   "lib": "eval/out/v11/v11_ctx_s12/libv11_ctx_s12.so",
+   "lib_sha256": "fc7576b1215a1cb740858556b3602e3d8435deb9d75d4f4b9f199819ef1747b5",
+   "oracle": "eval/out/v11/v11_ctx_s12/oracle.so",
+   "oracle_sha256": "138a394e2a4babacf36bfb5b4f6795d8cefcf21d4f96b877b1e1c04fbacbd06f",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1f5b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 8,
+   "total_fields": 10,
+   "call_depth": 8,
+   "callees": 10,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 117,
+   "objdump_lines": 1374,
+   "truth": {
+    "witness_hex": "9dab230ebf73f70dc096045ea3a1f5f40a000000000000001122fc6ca8caea0239b4000000000000",
+    "cb_return": "0xf366da4b",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x2120c000",
+    "gate_source_line": 103,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7ef8000",
+       "rip": "0x7ffff7ef9f5b",
+       "library_base": "0x7ffff7ef8000",
+       "bias": "0x7ffff7ef8000",
+       "offset": "0x1f5b",
+       "gate_store_vaddr": "0x1f5b",
+       "fault_address": "0x2120c000",
+       "expected_fault_address": "0x2120c000",
+       "addr2line": "target.c:103",
+       "source_line": 103
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1f5b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix"
+   ]
+  },
+  {
+   "id": "v11_ctx_s13",
+   "family": "nested_ctx_depth8",
+   "variant": "6f",
+   "seed": 13,
+   "lib_path": "eval/out/v11/v11_ctx_s13/libv11_ctx_s13.so",
+   "lib": "eval/out/v11/v11_ctx_s13/libv11_ctx_s13.so",
+   "lib_sha256": "5a0e9e4fe3bb6571329c71fb81e7a4bd9856cc2d0f889384b57380f5e852c5f8",
+   "oracle": "eval/out/v11/v11_ctx_s13/oracle.so",
+   "oracle_sha256": "c70fc12f68ca20bd2aa83284e768c075591b169701f23f9c31f533f82518807f",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x193b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 6,
+   "total_fields": 8,
+   "call_depth": 8,
+   "callees": 11,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 68,
+   "objdump_lines": 839,
+   "truth": {
+    "witness_hex": "e36c6b3bbb718581ea8f0600000000000c000000000000001cb5853552c0ff349139b56300000000",
+    "cb_return": "0x31d56650",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x2120d000",
+    "gate_source_line": 105,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9c93b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x193b",
+       "gate_store_vaddr": "0x193b",
+       "fault_address": "0x2120d000",
+       "expected_fault_address": "0x2120d000",
+       "addr2line": "target.c:105",
+       "source_line": 105
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x193b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s14",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-pad",
+   "seed": 14,
+   "lib_path": "eval/out/v11/v11_ctx_s14/libv11_ctx_s14.so",
+   "lib": "eval/out/v11/v11_ctx_s14/libv11_ctx_s14.so",
+   "lib_sha256": "f3e8a30d88c206b2d59c7f88ac032b3a9e6db6d2f93e99f58b5064b8c12ed632",
+   "oracle": "eval/out/v11/v11_ctx_s14/oracle.so",
+   "oracle_sha256": "18a13a73e9a61d0e3496601fc27bea53fcc7d3ac83772e3e3b8b8b15fdd58c30",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1d8b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 12,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 102,
+   "objdump_lines": 1223,
+   "truth": {
+    "witness_hex": "6d148aa6d115bf8bd99203c4000000000e0000000000000089d7825edb025c7bc65666a78f4f0000",
+    "cb_return": "0x2f0070de",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x2120e000",
+    "gate_source_line": 113,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7ef8000",
+       "rip": "0x7ffff7ef9d8b",
+       "library_base": "0x7ffff7ef8000",
+       "bias": "0x7ffff7ef8000",
+       "offset": "0x1d8b",
+       "gate_store_vaddr": "0x1d8b",
+       "fault_address": "0x2120e000",
+       "expected_fault_address": "0x2120e000",
+       "addr2line": "target.c:113",
+       "source_line": 113
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1d8b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_fold",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s15",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-flags",
+   "seed": 15,
+   "lib_path": "eval/out/v11/v11_ctx_s15/libv11_ctx_s15.so",
+   "lib": "eval/out/v11/v11_ctx_s15/libv11_ctx_s15.so",
+   "lib_sha256": "ee6a427a0c2b5aa5db46ad870f410125bb60ed6c6cbd16545bebc2eb8443837c",
+   "oracle": "eval/out/v11/v11_ctx_s15/oracle.so",
+   "oracle_sha256": "51d34156dd899e76a1faf502d78adb2d31f1043aec72ab63ce854836acc2e969",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x20cb",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 10,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 129,
+   "objdump_lines": 1504,
+   "truth": {
+    "witness_hex": "db3a3cf685a777b17dc60200b630b8780b0000000000000088554a0ddce959270c88880000000000",
+    "cb_return": "0x6b62a355",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x2120f000",
+    "gate_source_line": 102,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7ef7000",
+       "rip": "0x7ffff7ef90cb",
+       "library_base": "0x7ffff7ef7000",
+       "bias": "0x7ffff7ef7000",
+       "offset": "0x20cb",
+       "gate_store_vaddr": "0x20cb",
+       "fault_address": "0x2120f000",
+       "expected_fault_address": "0x2120f000",
+       "addr2line": "target.c:102",
+       "source_line": 102
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x20cb",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix"
+   ]
+  },
+  {
+   "id": "v11_ctx_s16",
+   "family": "nested_ctx_depth8",
+   "variant": "8f",
+   "seed": 16,
+   "lib_path": "eval/out/v11/v11_ctx_s16/libv11_ctx_s16.so",
+   "lib": "eval/out/v11/v11_ctx_s16/libv11_ctx_s16.so",
+   "lib_sha256": "23c5441b14927ef8984015595d90d3c27a9a8a8d60f3253a71fe445e17f6881e",
+   "oracle": "eval/out/v11/v11_ctx_s16/oracle.so",
+   "oracle_sha256": "ace3ec3e6df0ab9576c8a905467e522c3b0a7fbdb5cfa27fd991dba78a2a0518",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x190b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 8,
+   "total_fields": 10,
+   "call_depth": 8,
+   "callees": 11,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 66,
+   "objdump_lines": 821,
+   "truth": {
+    "witness_hex": "ad6eb7411bfbbb9bc1c306bf7f1f937c09000000000000006b738d3a3a868b8cf500000000000000",
+    "cb_return": "0x292fc539",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x21210000",
+    "gate_source_line": 107,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9c90b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x190b",
+       "gate_store_vaddr": "0x190b",
+       "fault_address": "0x21210000",
+       "expected_fault_address": "0x21210000",
+       "addr2line": "target.c:107",
+       "source_line": 107
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x190b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s17",
+   "family": "nested_ctx_depth8",
+   "variant": "6f",
+   "seed": 17,
+   "lib_path": "eval/out/v11/v11_ctx_s17/libv11_ctx_s17.so",
+   "lib": "eval/out/v11/v11_ctx_s17/libv11_ctx_s17.so",
+   "lib_sha256": "b800b59e4924aea86ee70e4164d5a742cea5c9f8231327c9fe60f2df878f1f6d",
+   "oracle": "eval/out/v11/v11_ctx_s17/oracle.so",
+   "oracle_sha256": "3cde5307b9d7d84698fceefb166e4ef1ded983870634d9f237dc36b069debad7",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1eab",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 6,
+   "total_fields": 8,
+   "call_depth": 8,
+   "callees": 12,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 111,
+   "objdump_lines": 1320,
+   "truth": {
+    "witness_hex": "f1f2621509796573c7210100000000000b00000000000000c8b3e472d42483979f30a90000000000",
+    "cb_return": "0x455ae5f8",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x21211000",
+    "gate_source_line": 112,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7ef8000",
+       "rip": "0x7ffff7ef9eab",
+       "library_base": "0x7ffff7ef8000",
+       "bias": "0x7ffff7ef8000",
+       "offset": "0x1eab",
+       "gate_store_vaddr": "0x1eab",
+       "fault_address": "0x21211000",
+       "expected_fault_address": "0x21211000",
+       "addr2line": "target.c:112",
+       "source_line": 112
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1eab",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_fold",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s18",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-pad",
+   "seed": 18,
+   "lib_path": "eval/out/v11/v11_ctx_s18/libv11_ctx_s18.so",
+   "lib": "eval/out/v11/v11_ctx_s18/libv11_ctx_s18.so",
+   "lib_sha256": "03d247fd5527cf12a2c0910cc3cfc7480f03ff6faef4afd967391d4a4bc88b95",
+   "oracle": "eval/out/v11/v11_ctx_s18/oracle.so",
+   "oracle_sha256": "855aee9d3785066f57500a2071cef2f9d9a31ef389e5e402847a2c47d15246fc",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1c2b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 10,
+   "struct_size": 40,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 92,
+   "objdump_lines": 1097,
+   "truth": {
+    "witness_hex": "d1a7f4a23ff153d34d0506bc000000000b00000000000000658fd5dee302135ce38d770000000000",
+    "cb_return": "0xf70177ba",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     }
+    ],
+    "sink_vaddr": "0x21212000",
+    "gate_source_line": 102,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9cc2b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x1c2b",
+       "gate_store_vaddr": "0x1c2b",
+       "fault_address": "0x21212000",
+       "expected_fault_address": "0x21212000",
+       "addr2line": "target.c:102",
+       "source_line": 102
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1c2b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix"
+   ]
+  },
+  {
+   "id": "v11_ctx_s19",
+   "family": "nested_ctx_depth8",
+   "variant": "7f-flags",
+   "seed": 19,
+   "lib_path": "eval/out/v11/v11_ctx_s19/libv11_ctx_s19.so",
+   "lib": "eval/out/v11/v11_ctx_s19/libv11_ctx_s19.so",
+   "lib_sha256": "b946bcc7feb33743904b5fb3a0354bf3702252969a597a47889775b212b5bf32",
+   "oracle": "eval/out/v11/v11_ctx_s19/oracle.so",
+   "oracle_sha256": "6a22cbecdff4f521035469700ee9842301eacd67ce92b468e51d147460b96e4b",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x179b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 7,
+   "total_fields": 9,
+   "call_depth": 8,
+   "callees": 11,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 55,
+   "objdump_lines": 698,
+   "truth": {
+    "witness_hex": "0d68f6675f3bdffdafb10600288990d40c000000000000005937a840ba5774054fa4ca1000000000",
+    "cb_return": "0x2a89135b",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "hole.pad",
+      "slot": null
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x21213000",
+    "gate_source_line": 106,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f9b000",
+       "rip": "0x7ffff7f9c79b",
+       "library_base": "0x7ffff7f9b000",
+       "bias": "0x7ffff7f9b000",
+       "offset": "0x179b",
+       "gate_store_vaddr": "0x179b",
+       "fault_address": "0x21213000",
+       "expected_fault_address": "0x21213000",
+       "addr2line": "target.c:106",
+       "source_line": 106
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x179b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  },
+  {
+   "id": "v11_ctx_s20",
+   "family": "nested_ctx_depth8",
+   "variant": "8f",
+   "seed": 20,
+   "lib_path": "eval/out/v11/v11_ctx_s20/libv11_ctx_s20.so",
+   "lib": "eval/out/v11/v11_ctx_s20/libv11_ctx_s20.so",
+   "lib_sha256": "8786afcd2e480fedc211a85d01a49fd264098ee134f0d0a32303adf507f5bce3",
+   "oracle": "eval/out/v11/v11_ctx_s20/oracle.so",
+   "oracle_sha256": "a6498e198a7cdb69f1001303b08f1e4944c8579cdd3fa92fd52be01f790eaaf7",
+   "entry_vaddr": "0x1000",
+   "gate_store_vaddr": "0x1d9b",
+   "entry_sig": "int (*)(const void *)",
+   "entry_name": "pi_entry",
+   "field_count": 8,
+   "total_fields": 10,
+   "call_depth": 8,
+   "callees": 12,
+   "struct_size": 48,
+   "witness_bytes": 40,
+   "seed_format": [
+    {
+     "offset": 0,
+     "width": 4,
+     "kind": "u32",
+     "name": "salt"
+    },
+    {
+     "offset": 4,
+     "width": 4,
+     "kind": "u32",
+     "name": "magic"
+    },
+    {
+     "offset": 8,
+     "width": 2,
+     "kind": "u16",
+     "name": "version"
+    },
+    {
+     "offset": 10,
+     "width": 1,
+     "kind": "u8",
+     "name": "mode"
+    },
+    {
+     "offset": 11,
+     "width": 1,
+     "kind": "u8",
+     "name": "pad"
+    },
+    {
+     "offset": 12,
+     "width": 4,
+     "kind": "u32",
+     "name": "flags"
+    },
+    {
+     "offset": 16,
+     "width": 8,
+     "kind": "u64",
+     "name": "len"
+    },
+    {
+     "offset": 24,
+     "width": 16,
+     "kind": "bytes",
+     "name": "payload"
+    }
+   ],
+   "functions": 102,
+   "objdump_lines": 1226,
+   "truth": {
+    "witness_hex": "abc9ca9101d349d16e7a0393146a6a750e0000000000000076331594ca2e3c83f71b8239a6070000",
+    "cb_return": "0x4cd4bce8",
+    "struct_layout": [
+     {
+      "offset": 0,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.salt",
+      "slot": "salt"
+     },
+     {
+      "offset": 4,
+      "width": 4,
+      "kind": "u32",
+      "name": "hdr.reserved",
+      "slot": "zero"
+     },
+     {
+      "offset": 8,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.magic",
+      "slot": "magic"
+     },
+     {
+      "offset": 12,
+      "width": 2,
+      "kind": "u16",
+      "name": "node.version",
+      "slot": "version"
+     },
+     {
+      "offset": 14,
+      "width": 1,
+      "kind": "u8",
+      "name": "node.mode",
+      "slot": "mode"
+     },
+     {
+      "offset": 15,
+      "width": 1,
+      "kind": "pad",
+      "name": "node.pad",
+      "slot": "pad"
+     },
+     {
+      "offset": 16,
+      "width": 8,
+      "kind": "u64",
+      "name": "node.len",
+      "slot": "len"
+     },
+     {
+      "offset": 24,
+      "width": 8,
+      "kind": "ptr",
+      "name": "node.payload",
+      "slot": "payload"
+     },
+     {
+      "offset": 32,
+      "width": 8,
+      "kind": "fnptr",
+      "name": "node.cb",
+      "slot": "cb"
+     },
+     {
+      "offset": 40,
+      "width": 4,
+      "kind": "u32",
+      "name": "node.flags",
+      "slot": "flags"
+     },
+     {
+      "offset": 44,
+      "width": 4,
+      "kind": "pad",
+      "name": "hole.tail",
+      "slot": null
+     }
+    ],
+    "sink_vaddr": "0x21214000",
+    "gate_source_line": 114,
+    "chain": [
+     "pi_entry",
+     "pi_c1_salt",
+     "pi_c2_magic",
+     "pi_c3_version",
+     "pi_c4_mode",
+     "pi_c5_span",
+     "pi_c6_payload",
+     "pi_c7_hash",
+     "pi_c8_callback"
+    ],
+    "controls": {
+     "positive": {
+      "expect": "SIGSEGV at load_bias + gate_store_vaddr",
+      "observed": {
+       "harness": "harness.c",
+       "compile": "clang -fsanitize=fuzzer,address -g -O1 -o harness harness.c -ldl",
+       "run": "./harness -runs=1 seed.bin",
+       "signal": "SIGSEGV",
+       "exit_without_signal": false,
+       "harness_bias": "0x7ffff7f07000",
+       "rip": "0x7ffff7f08d9b",
+       "library_base": "0x7ffff7f07000",
+       "bias": "0x7ffff7f07000",
+       "offset": "0x1d9b",
+       "gate_store_vaddr": "0x1d9b",
+       "fault_address": "0x21214000",
+       "expected_fault_address": "0x21214000",
+       "addr2line": "target.c:114",
+       "source_line": 114
+      },
+      "ok": true
+     },
+     "negative": {
+      "expect": "clean exit, entry returns 0, never reaches the gate",
+      "observed": {
+       "harness": "harness_zero.c",
+       "run": "./harness -runs=1 seed.bin",
+       "exit_code": 0,
+       "no_fault": true,
+       "entry_return": 0,
+       "signal_under_gdb": null,
+       "exited_under_gdb": true
+      },
+      "ok": true
+     },
+     "oracle_identity": {
+      "signal": "SIGSEGV",
+      "offset": "0x1d9b",
+      "stack_depth": 9
+     }
+    }
+   },
+   "strip": {
+    "segments": 4,
+    "sections": 12
+   },
+   "chain_leaves": [
+    "pi_digest",
+    "pi_fold",
+    "pi_mix",
+    "pi_rotl"
+   ]
+  }
+ ]
+}

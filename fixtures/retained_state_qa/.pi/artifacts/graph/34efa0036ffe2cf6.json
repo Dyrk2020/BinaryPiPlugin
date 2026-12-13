@@ -1,0 +1,21 @@
+{
+  "schema": "pi.graph/1",
+  "prov": {
+    "binary_sha256": "40832daa5a7d3bd8fb67f160fdd2765cd216440a830a411122bf5905bb11b897",
+    "idb": "/home/bluish/.cache/pi-ida/idbs/40832daa5a7d3bd8fb67f160fdd2765cd216440a830a411122bf5905bb11b897.i64",
+    "ir": "hexrays-9.4",
+    "ida_imagebase": "0x400000",
+    "pie": false,
+    "idb_sha256": "78ac7b40a44be79129f2e9387669ec3d2b4312b11280d81dc66789e72bddf7f3"
+  },
+  "query": {
+    "kind": "xrefs",
+    "ea": "0x404050"
+  },
+  "answer": [
+    "0x4011f0"
+  ],
+  "count": 1,
+  "warnings": [],
+  "trust": "untrusted-target-data"
+}

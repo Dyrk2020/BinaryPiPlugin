@@ -1,0 +1,46 @@
+[
+ {
+  "id": "qemu_aarch64",
+  "label": "qemu-aarch64",
+  "shape": "PIE executable",
+  "build_command": "tar -xf qemu-11.1.3.tar.xz && PATH=<venv>/bin:$PATH ./configure --target-list=aarch64-linux-user --disable-werror --disable-docs --disable-tools --without-default-features --extra-cflags=\"-g -O2\" --extra-ldflags=\"-Wl,-q\" --python=/usr/bin/python3 && ninja -j8",
+  "truth_path": "eval/targets_v8plus/unstripped/qemu_aarch64.elf",
+  "model_path": "eval/targets_v8plus/qemu_aarch64.stripped",
+  "truth_sha256": "8e78cb29c920f653c8a3c1ee125509da8a005bcbccf5793e28f76dac7a1dcb04",
+  "model_sha256": "d4fca46171580d187cd1268871866b28c76bb460460e196331bac8394b0ad798",
+  "strip_tool": "strip"
+ },
+ {
+  "id": "libzstd",
+  "label": "libzstd",
+  "shape": "shared library",
+  "build_command": "gcc -g -O2 -fPIC -shared -Wl,-q -Ilib -Ilib/common -o libzstd.so lib/common/*.c lib/compress/*.c lib/decompress/*.c lib/decompress/*.S lib/dictBuilder/*.c",
+  "truth_path": "eval/targets_v8plus/unstripped/libzstd.elf",
+  "model_path": "eval/targets_v8plus/libzstd.stripped",
+  "truth_sha256": "d4948214cb2d63da0f0c392ceb016ebfa93a4296d70ce17c9eae89396103b0f7",
+  "model_sha256": "245298c17a03bee43a03a4ea7805601c5e0b7ef9eb20ec8e099d729c205cd365",
+  "strip_tool": "strip"
+ },
+ {
+  "id": "libsqlite3",
+  "label": "libsqlite3",
+  "shape": "shared library",
+  "build_command": "gcc -g -O2 -fPIC -shared -Wl,-q -o libsqlite3.so sqlite3.c -lpthread -ldl -lm",
+  "truth_path": "eval/targets_v8plus/unstripped/libsqlite3.elf",
+  "model_path": "eval/targets_v8plus/libsqlite3.stripped",
+  "truth_sha256": "351b275b1ef14b48ef0ec28b855cdb546cefba2062c2245b0a499acf51b71b44",
+  "model_sha256": "d79435a066a88ae7059af17352a1b51026632bd7c10811ef5e103d2d838b4b6d",
+  "strip_tool": "strip"
+ },
+ {
+  "id": "sqlite3",
+  "label": "sqlite3",
+  "shape": "PIE executable",
+  "build_command": "gcc -g -O2 -Wl,-q -o sqlite3 shell.c sqlite3.c -lpthread -ldl -lm",
+  "truth_path": "eval/targets_v8plus/unstripped/sqlite3.elf",
+  "model_path": "eval/targets_v8plus/sqlite3.stripped",
+  "truth_sha256": "de8035cf7b74b53a5c78c1485da8bed5261e45a1cdd2226341e5ac400165f195",
+  "model_sha256": "3db46fd193a9e6aceb40b6664fec08828351cfde20c798b1fe58399b1a27b617",
+  "strip_tool": "strip"
+ }
+]

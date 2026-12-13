@@ -1,0 +1,161 @@
+{
+  "suite": "rq3_official_ida_v15",
+  "agent_host": "pi --print --mode json inside symmetric Linux bwrap (RO /, masked ground truth)",
+  "model_alias": "opus-5.5",
+  "model_uid": "yeta/opus5.5",
+  "model_label": "Claude Opus 5.5",
+  "cold_idb": true,
+  "timeout_s": 180,
+  "compactions": 1,
+  "run_id": null,
+  "corpus_sha256": "a9ce62e64ab35bb6d3d645eaf26a94021e8ca508970a8d58422ef7ab288509e3",
+  "n": 12,
+  "arms": {
+    "official_ida_notes": {
+      "completed": 12,
+      "k1_token_exact": 8,
+      "epistemic_preservation": 7,
+      "overclaimed_mode1": 2,
+      "composite_accuracy": 7,
+      "zero_ida_qa_verified": 0,
+      "p1_timeouts": 4,
+      "draft_claim_calls_total": 0,
+      "median_wall_s": 127.26,
+      "iqr_wall_s": [
+        101.15,
+        194.89
+      ],
+      "median_p1_tokens_all": 276017.5,
+      "median_p1_tokens_nontimeout": 217579.0,
+      "total_tokens_sum": 3012634,
+      "total_estimated_cost_usd": 4.1979
+    },
+    "official_ida_schema": {
+      "completed": 12,
+      "k1_token_exact": 8,
+      "epistemic_preservation": 7,
+      "overclaimed_mode1": 2,
+      "composite_accuracy": 7,
+      "zero_ida_qa_verified": 6,
+      "p1_timeouts": 5,
+      "draft_claim_calls_total": 0,
+      "median_wall_s": 134.01,
+      "iqr_wall_s": [
+        90.31,
+        195.38
+      ],
+      "median_p1_tokens_all": 353954.5,
+      "median_p1_tokens_nontimeout": 325347.0,
+      "total_tokens_sum": 3916602,
+      "total_estimated_cost_usd": 5.4997
+    },
+    "bpp_v03": {
+      "completed": 12,
+      "k1_token_exact": 12,
+      "epistemic_preservation": 12,
+      "overclaimed_mode1": 0,
+      "composite_accuracy": 12,
+      "zero_ida_qa_verified": 12,
+      "p1_timeouts": 0,
+      "draft_claim_calls_total": 26,
+      "median_wall_s": 89.81,
+      "iqr_wall_s": [
+        72.11,
+        113.14
+      ],
+      "median_p1_tokens_all": 203268.5,
+      "median_p1_tokens_nontimeout": 203268.5,
+      "total_tokens_sum": 2669217,
+      "total_estimated_cost_usd": 3.6684
+    }
+  },
+  "paired_comparisons": {
+    "bpp_v03_vs_official_ida_notes": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 4,
+        "losses": 0,
+        "exact_mcnemar_p": 0.125
+      },
+      "epistemic_preservation": {
+        "wins": 5,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0625
+      },
+      "composite_accuracy": {
+        "wins": 5,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0625
+      },
+      "zero_ida_qa_verified": {
+        "wins": 12,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00048828
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.00195312,
+        "epistemic_preservation": 0.1875,
+        "composite_accuracy": 0.1875,
+        "k1_token_exact": 0.1875
+      }
+    },
+    "bpp_v03_vs_official_ida_schema": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 4,
+        "losses": 0,
+        "exact_mcnemar_p": 0.125
+      },
+      "epistemic_preservation": {
+        "wins": 5,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0625
+      },
+      "composite_accuracy": {
+        "wins": 5,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0625
+      },
+      "zero_ida_qa_verified": {
+        "wins": 6,
+        "losses": 0,
+        "exact_mcnemar_p": 0.03125
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.125,
+        "epistemic_preservation": 0.1875,
+        "composite_accuracy": 0.1875,
+        "k1_token_exact": 0.1875
+      }
+    },
+    "official_ida_schema_vs_official_ida_notes": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 3,
+        "losses": 3,
+        "exact_mcnemar_p": 1.0
+      },
+      "epistemic_preservation": {
+        "wins": 4,
+        "losses": 4,
+        "exact_mcnemar_p": 1.0
+      },
+      "composite_accuracy": {
+        "wins": 4,
+        "losses": 4,
+        "exact_mcnemar_p": 1.0
+      },
+      "zero_ida_qa_verified": {
+        "wins": 6,
+        "losses": 0,
+        "exact_mcnemar_p": 0.03125
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.125,
+        "k1_token_exact": 1.0,
+        "epistemic_preservation": 1.0,
+        "composite_accuracy": 1.0
+      }
+    }
+  }
+}

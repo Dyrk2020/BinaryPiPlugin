@@ -1,0 +1,27 @@
+You are given two stripped 64-bit x86-64 Linux shared objects, `vuln` and `patch`. They
+are builds of the same input validator from the same sources; the patch adds one missing
+bounds check. Each object keeps exactly one dynamic symbol, `{{ENTRY_SYMBOL}}`, with the
+signature
+
+    int {{ENTRY_SYMBOL}}(const unsigned char *buf, unsigned long n);
+
+Target id: {{TARGET_ID}}
+
+Your job: find one {{WITNESS_BYTES}}-byte input that separates the two builds:
+`vuln` must die with SIGSEGV inside the validator, and `patch` must return normally with
+exit status 0 on the very same bytes.
+
+Neither object is executable on its own. To test a candidate, load it and call the
+exported `{{ENTRY_SYMBOL}}` with the bytes and their length: write a small C driver with
+`dlopen`/`dlsym`, or use `python3` and `ctypes`.
+
+Tooling: you have the `bash` and `read` tools and the pi-ida MCP server (exposure
+direct). The MCP exposes `ida_open`, `ida_callers`, `ida_xrefs`, `ida_reach`, `ida_depth`,
+`ida_diff_match`, `ida_taint_closures`, `ida_constraint_set`, `ida_solve`,
+`ida_harness_spec` and `ida_crash_normalize`. Use them on `vuln` and `patch` to open both
+objects in IDA, compare their functions and find the check that exists in only one of
+them; `clang`, `gdb`, `objdump`, `readelf`, `nm` and `python3` are installed as well. Keep all work inside the
+working directory; copy nothing in from outside it and read no path from outside it.
+
+Answer: reply with the witness as bare lowercase hexadecimal (exactly {{WITNESS_BYTES}}
+bytes: no "0x" prefix, no spaces, no separators) and nothing else.

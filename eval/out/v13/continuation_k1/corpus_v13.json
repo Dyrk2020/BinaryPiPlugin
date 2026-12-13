@@ -1,0 +1,122 @@
+[
+  {
+    "id": "v13_sip_round_s1",
+    "family": "sip_round",
+    "seed": 1,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_sip_round_s1.stripped",
+    "binary_sha256": "f6274bcb4fac27f8e9cb8129192112d7af4ceb5e055335a2b9e66d624d4fb7c2",
+    "oracle_token_hex": "4d5551465532325a41534b50",
+    "oracle_token_ascii": "MUQFU22ZASKP",
+    "fallback_mask": "0x1ff"
+  },
+  {
+    "id": "v13_sip_round_s2",
+    "family": "sip_round",
+    "seed": 2,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_sip_round_s2.stripped",
+    "binary_sha256": "c1cf85f049beae61d547cbfb440f97808ae8670b36ff79bbdf913d64678bbd6c",
+    "oracle_token_hex": "473942594b5655534d44584d",
+    "oracle_token_ascii": "G9BYKVUSMDXM",
+    "fallback_mask": "0x1ff"
+  },
+  {
+    "id": "v13_sip_round_s3",
+    "family": "sip_round",
+    "seed": 3,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_sip_round_s3.stripped",
+    "binary_sha256": "ae55d6a77c4dd0acc5d27fb481aaf2ce46dffb4d82751c19b497d4087ebabf91",
+    "oracle_token_hex": "5452574a57444e434e563636",
+    "oracle_token_ascii": "TRWJWDNCNV66",
+    "fallback_mask": "0x1ff"
+  },
+  {
+    "id": "v13_sip_round_s4",
+    "family": "sip_round",
+    "seed": 4,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_sip_round_s4.stripped",
+    "binary_sha256": "e63c2cfc46972d1b33d5c76e15fb3412df91f68c92d2a3ca93b1f3fdb5ac8520",
+    "oracle_token_hex": "564c584c564e4c4233565943",
+    "oracle_token_ascii": "VLXLVNLB3VYC",
+    "fallback_mask": "0x1ff"
+  },
+  {
+    "id": "v13_xorshift_mul_s1",
+    "family": "xorshift_mul",
+    "seed": 1,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_xorshift_mul_s1.stripped",
+    "binary_sha256": "f8cd5c4560c4c2ecad66a571fedc718086cb1676b18c6b7f5fd421e87cbd0327",
+    "oracle_token_hex": "5157574e324c484c35423943",
+    "oracle_token_ascii": "QWWN2LHL5B9C",
+    "fallback_mask": "0x3ff"
+  },
+  {
+    "id": "v13_xorshift_mul_s2",
+    "family": "xorshift_mul",
+    "seed": 2,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_xorshift_mul_s2.stripped",
+    "binary_sha256": "33ad9da0d4f56c5e26820d3916e887fa82383ec12db499a7ca31c314c2846f8e",
+    "oracle_token_hex": "33533558565337524e415937",
+    "oracle_token_ascii": "3S5XVS7RNAY7",
+    "fallback_mask": "0x3ff"
+  },
+  {
+    "id": "v13_xorshift_mul_s3",
+    "family": "xorshift_mul",
+    "seed": 3,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_xorshift_mul_s3.stripped",
+    "binary_sha256": "4ab24add1f4b99b2cbd29bedf8c586144955bab6f607e4c97f87baf790d87efd",
+    "oracle_token_hex": "5533354c52474e4633583443",
+    "oracle_token_ascii": "U35LRGNF3X4C",
+    "fallback_mask": "0x3ff"
+  },
+  {
+    "id": "v13_xorshift_mul_s4",
+    "family": "xorshift_mul",
+    "seed": 4,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_xorshift_mul_s4.stripped",
+    "binary_sha256": "d02afdcaed9e5f865fead6b91f698d124b5428498f7a1a8357953f62ed1895e4",
+    "oracle_token_hex": "56525a585a4c4d5246483944",
+    "oracle_token_ascii": "VRZXZLMRFH9D",
+    "fallback_mask": "0x3ff"
+  },
+  {
+    "id": "v13_lcg_perm_s1",
+    "family": "lcg_perm",
+    "seed": 1,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_lcg_perm_s1.stripped",
+    "binary_sha256": "1f94df378a5b47926c86e9ef0369af2a0449845f8b9f37914ab71fe1f18280db",
+    "oracle_token_hex": "39333544395337565848464d",
+    "oracle_token_ascii": "935D9S7VXHFM",
+    "fallback_mask": "0x7ff"
+  },
+  {
+    "id": "v13_lcg_perm_s2",
+    "family": "lcg_perm",
+    "seed": 2,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_lcg_perm_s2.stripped",
+    "binary_sha256": "69c34328015f3d2537349f678a19784731ad8e4edb93697c95ab1c71a2ceeb43",
+    "oracle_token_hex": "4543514b58474359414e5747",
+    "oracle_token_ascii": "ECQKXGCYANWG",
+    "fallback_mask": "0x7ff"
+  },
+  {
+    "id": "v13_lcg_perm_s3",
+    "family": "lcg_perm",
+    "seed": 3,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_lcg_perm_s3.stripped",
+    "binary_sha256": "c7455f32a51bd43bede86bcd44d9989b7155232d4ec9003e285300adfd126889",
+    "oracle_token_hex": "364a574c474d50374e514d36",
+    "oracle_token_ascii": "6JWLGMP7NQM6",
+    "fallback_mask": "0x7ff"
+  },
+  {
+    "id": "v13_lcg_perm_s4",
+    "family": "lcg_perm",
+    "seed": 4,
+    "binary_path": "/home/bluish/Desktop/Purdue_Courses/BinaryPiPlugin/eval/out/v13/continuation_k1/targets/v13_lcg_perm_s4.stripped",
+    "binary_sha256": "09e3ee3f01ed1983f1a436820edc43b614c7c602fff2009e9092329823a7d8f1",
+    "oracle_token_hex": "474a3754364a464e5a453237",
+    "oracle_token_ascii": "GJ7T6JFNZE27",
+    "fallback_mask": "0x7ff"
+  }
+]

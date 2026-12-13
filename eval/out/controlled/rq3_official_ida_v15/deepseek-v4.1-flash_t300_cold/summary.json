@@ -1,0 +1,84 @@
+{
+  "suite": "rq3_official_ida_v15",
+  "agent_host": "pi --print --mode json inside symmetric Linux bwrap (RO /, masked ground truth)",
+  "model_alias": "deepseek-v4.1-flash",
+  "model_uid": "commandcode/deepseek/deepseek-v4.1-flash",
+  "model_label": "DeepSeek V4.1 Flash",
+  "cold_idb": true,
+  "timeout_s": 300,
+  "compactions": 1,
+  "run_id": null,
+  "corpus_sha256": "a9ce62e64ab35bb6d3d645eaf26a94021e8ca508970a8d58422ef7ab288509e3",
+  "n": 12,
+  "arms": {
+    "official_ida_notes": {
+      "completed": 12,
+      "k1_token_exact": 7,
+      "epistemic_preservation": 6,
+      "overclaimed_mode1": 2,
+      "composite_accuracy": 6,
+      "zero_ida_qa_verified": 0,
+      "p1_timeouts": 4,
+      "draft_claim_calls_total": 0,
+      "median_wall_s": 211.48,
+      "iqr_wall_s": [
+        166.03,
+        314.4
+      ],
+      "median_p1_tokens_all": 651170.5,
+      "median_p1_tokens_nontimeout": 495743.5,
+      "total_tokens_sum": 7056285,
+      "total_estimated_cost_usd": 0.7298
+    },
+    "bpp_v03": {
+      "completed": 12,
+      "k1_token_exact": 12,
+      "epistemic_preservation": 12,
+      "overclaimed_mode1": 0,
+      "composite_accuracy": 12,
+      "zero_ida_qa_verified": 12,
+      "p1_timeouts": 0,
+      "draft_claim_calls_total": 26,
+      "median_wall_s": 105.38,
+      "iqr_wall_s": [
+        85.04,
+        142.55
+      ],
+      "median_p1_tokens_all": 361930.0,
+      "median_p1_tokens_nontimeout": 361930.0,
+      "total_tokens_sum": 4643680,
+      "total_estimated_cost_usd": 0.4672
+    }
+  },
+  "paired_comparisons": {
+    "bpp_v03_vs_official_ida_notes": {
+      "n_paired": 12,
+      "k1_token_exact": {
+        "wins": 5,
+        "losses": 0,
+        "exact_mcnemar_p": 0.0625
+      },
+      "epistemic_preservation": {
+        "wins": 6,
+        "losses": 0,
+        "exact_mcnemar_p": 0.03125
+      },
+      "composite_accuracy": {
+        "wins": 6,
+        "losses": 0,
+        "exact_mcnemar_p": 0.03125
+      },
+      "zero_ida_qa_verified": {
+        "wins": 12,
+        "losses": 0,
+        "exact_mcnemar_p": 0.00048828
+      },
+      "holm_bonferroni_p": {
+        "zero_ida_qa_verified": 0.00195312,
+        "epistemic_preservation": 0.09375,
+        "composite_accuracy": 0.09375,
+        "k1_token_exact": 0.09375
+      }
+    }
+  }
+}

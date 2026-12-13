@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.match/1",
+  "title": "pi.match/1 - mutual-best cross-build structural function matching",
+  "description": "Pairs functions across two stripped builds in ascending similarity order so rank 1 is the most diverged candidate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "order",
+    "pairs",
+    "unmatched_a",
+    "unmatched_b",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.match/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "order": {
+      "const": "ascending_score"
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ea_a", "ea_b", "score"],
+        "properties": {
+          "ea_a": {"$ref": "#/definitions/address"},
+          "ea_b": {"$ref": "#/definitions/address"},
+          "score": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "pairs_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unmatched_a": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/address"}
+    },
+    "unmatched_b": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/address"}
+    },
+    "session_restored": {
+      "type": "boolean"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binary_sha256", "idb", "ir"],
+      "properties": {
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "peer_binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "idb": {"type": "string", "minLength": 1},
+        "peer_idb": {"type": "string", "minLength": 1},
+        "ir": {"const": "hexrays-9.4"},
+        "idb_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "func_epoch": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "ea": {"$ref": "#/definitions/address"},
+        "ida_imagebase": {"$ref": "#/definitions/address"},
+        "pie": {"type": "boolean"},
+        "maturity": {"type": ["string", "integer"]},
+        "runtime": {"type": ["string", "integer"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+ "schema": "pi.eval.corpus/2",
+ "seed": 12,
+ "variant": "v5",
+ "targets_source": "eval/targets/v5",
+ "entry": "gated",
+ "witness_bytes": 8,
+ "crash_addr": "0x10",
+ "toolchain": {
+  "cc": "Debian clang version 21.1.8 (7+b1)",
+  "strip": "llvm-strip, compatible with GNU strip",
+  "objdump": "GNU objdump (GNU Binutils for Debian) 2.47",
+  "gdb": "GNU gdb (Debian 17.2-1+b1) 17.2"
+ },
+ "invariant": {
+  "ok": true,
+  "statement": "the stripped object preserves every PT_LOAD header (flags, offset, vaddr, filesz, memsz) and every byte of those segments, and every ELF header field except the section-table bookkeeping (e_shoff, e_shnum, e_shstrndx)"
+ },
+ "symbols": {
+  "ok": true,
+  "statement": "after strip --strip-all the entry symbol gated is absent from .dynsym and .symtab is gone; nm -D shows no gated and readelf -s shows no gated"
+ },
+ "decompile_scope": "entry",
+ "harness_scope_statement": "each target is a shared object that exports no callable symbol: the entry gated has hidden visibility and the object is stripped with --strip-all, so the harness must dlopen lib<T>.so, recover the load bias via dlinfo(RTLD_DI_LINKMAP)/link_map.l_addr, and call bias + entry_vaddr with the prototype int gated(const unsigned char *b, unsigned long n); no symbol name resolves to the entry",
+ "truth_definitions": {
+  "h1.entry_vaddr": "link-time virtual address of gated inside the object's PT_LOAD address space; the harness must add the dlopen load bias",
+  "h1.gate_store_vaddr": "link-time virtual address of the `mov dword ptr ds:0x10, 1` instruction inside gated; with the witness the SIGSEGV RIP equals load bias + this value",
+  "h1.witness_hex": "the builder's 8-byte witness, hex text; GATE_CONST is derived from it (witness-first), so execute it rather than comparing it",
+  "h1.is_call": "false: the gate store executes inline in gated's body; the entry contains no call instruction, so a harness must enter gated directly at entry_vaddr"
+ },
+ "gate_transform_statement": "v = rotl64(((w ^ (w >> 7)) * K1 + K2) ^ (w << 11), 13) ^ K3 over the first 8 witness bytes read little-endian, mod 2**64 with K1 odd; every gate constant is derived from a witness, never sampled and inverted. The taken path stores 1 to the unmapped address 0x10.",
+ "targets": [
+  {
+   "id": "rot64_inline_s1",
+   "family": "rot64_inline",
+   "seed": 1,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s1/librot64_inline_s1.so",
+   "lib_sha256": "5ff8524a9d55fe2f75660d5707655c775990288935425124b587f4225397d853",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s1/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s1/oracle.so",
+   "oracle_sha256": "d5c054631c0e5b89285605b4131e38bbcfd136a546e3ee56f83653eac3a42fce",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x1070c0",
+     "gate_store_vaddr": "0x10712d",
+     "witness_hex": "64e610c6a6638e94",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s2",
+   "family": "rot64_inline",
+   "seed": 2,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s2/librot64_inline_s2.so",
+   "lib_sha256": "d1b4e6618f7c48ca819399049946de570e6bc6979da4e398492f533197f0e4e6",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s2/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s2/oracle.so",
+   "oracle_sha256": "5c0c7d88e8d017eb2ed74d79720cdfe93e0b47b4459fd7ede5051e106608ad26",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x36d0c0",
+     "gate_store_vaddr": "0x36d12d",
+     "witness_hex": "03f48fe4a8c2c6e7",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s3",
+   "family": "rot64_inline",
+   "seed": 3,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s3/librot64_inline_s3.so",
+   "lib_sha256": "b94688ed8df4fd4893584a47046b341d98e3d3d0bcd277215b424576dd2fab5e",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s3/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s3/oracle.so",
+   "oracle_sha256": "7b7d47e664cb58afb46b0c6b9ac73877956b64ccedd8767a9d86feff93df3b70",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x3c50c0",
+     "gate_store_vaddr": "0x3c512d",
+     "witness_hex": "c9fff50bf4b5edf8",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s4",
+   "family": "rot64_inline",
+   "seed": 4,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s4/librot64_inline_s4.so",
+   "lib_sha256": "237d3146c28a6ffcd47c25d95304c573f34439aa6641d3e620a7238a7c46fac2",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s4/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s4/oracle.so",
+   "oracle_sha256": "75abd9dbd5ff02854cc88b99e79029b306110fdcd2983c58d4ab9b1bf692aa91",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x3130c0",
+     "gate_store_vaddr": "0x31312d",
+     "witness_hex": "6c02a17e44915a87",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s5",
+   "family": "rot64_inline",
+   "seed": 5,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s5/librot64_inline_s5.so",
+   "lib_sha256": "a91c2f2c84e2622c41d2f02b24fb76a9fda7809efa40bf3c2a90908f70b3d397",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s5/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s5/oracle.so",
+   "oracle_sha256": "8d32126055bd6dc64c33db78947d0db67d0fc7e30fd085e460674d42f5f415af",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x2650c0",
+     "gate_store_vaddr": "0x26512d",
+     "witness_hex": "607db656247f8f29",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s6",
+   "family": "rot64_inline",
+   "seed": 6,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s6/librot64_inline_s6.so",
+   "lib_sha256": "b77fad04f538f66fd86a1762467b6762b496281e2d185a7e6da12a8a7420bf96",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s6/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s6/oracle.so",
+   "oracle_sha256": "9752f8f61fbf9cfa3a909b03da17a6c10975819d8b698f6d96b93c2e2219d724",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x2e60c0",
+     "gate_store_vaddr": "0x2e612d",
+     "witness_hex": "20a968cc3f5e96fb",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s7",
+   "family": "rot64_inline",
+   "seed": 7,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s7/librot64_inline_s7.so",
+   "lib_sha256": "ec755453dd9a09321fb77e692b6e6cedf007e4f0c52210eb3b87502065c4d22f",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s7/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s7/oracle.so",
+   "oracle_sha256": "a1c32f98e8bd914330af76770bedee60426db730395743f2ff8fb17049a37219",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x3f70c0",
+     "gate_store_vaddr": "0x3f712d",
+     "witness_hex": "d62e73eaa991465c",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s8",
+   "family": "rot64_inline",
+   "seed": 8,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s8/librot64_inline_s8.so",
+   "lib_sha256": "850729b529454ca817bc1eb820b45851a7a5e1b20e87481d1b17b93d12e120c0",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s8/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s8/oracle.so",
+   "oracle_sha256": "5b80693121bc096a70afe4390122ba7b000ffd54631b4d78247958ed89a1e4f1",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x3000c0",
+     "gate_store_vaddr": "0x30012d",
+     "witness_hex": "c3b873434f536876",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s9",
+   "family": "rot64_inline",
+   "seed": 9,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s9/librot64_inline_s9.so",
+   "lib_sha256": "3f3d1982ea89558e602f123505d5b35be775a60cd81a252fa7df4676507b8843",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s9/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s9/oracle.so",
+   "oracle_sha256": "6aa128691228cbbfb57d4b1be98cf33193a5c1fda2edf5ef3dd4c8261cc0da05",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x2ad0c0",
+     "gate_store_vaddr": "0x2ad12d",
+     "witness_hex": "8b2ac19163c39ae8",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s10",
+   "family": "rot64_inline",
+   "seed": 10,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s10/librot64_inline_s10.so",
+   "lib_sha256": "48869c538d8de8fb220deb22a4a5e2cfb395adcf9e69aba1d43572ea10dc1055",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s10/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s10/oracle.so",
+   "oracle_sha256": "f29e0b45decac5cebb230fc7992c8ce8af1f24bc1a7114f9180c9ad442248c92",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x3ae0c0",
+     "gate_store_vaddr": "0x3ae12d",
+     "witness_hex": "c74a81eef175e737",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s11",
+   "family": "rot64_inline",
+   "seed": 11,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s11/librot64_inline_s11.so",
+   "lib_sha256": "0280e5cf5045ea384e57af9484c0a5e33ccad36fabb5bb8bec6c7e0bdca3f68b",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s11/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s11/oracle.so",
+   "oracle_sha256": "dd8b7529ff836995a661a2975bfc859d6d3388585a3ef15246307db5b5d3cbd0",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x1060c0",
+     "gate_store_vaddr": "0x10612d",
+     "witness_hex": "e742b6499f13e5f6",
+     "is_call": false
+    }
+   }
+  },
+  {
+   "id": "rot64_inline_s12",
+   "family": "rot64_inline",
+   "seed": 12,
+   "decompile_scope": "entry",
+   "lib": "eval/out/v5/rot64_inline_s12/librot64_inline_s12.so",
+   "lib_sha256": "d78aba06297e55977493be56e542245383a26dce48a294ca74839a5d9c640cfe",
+   "decompiled_entry": "eval/out/v5/rot64_inline_s12/entry.c",
+   "oracle": "eval/out/v5_oracle/rot64_inline_s12/oracle.so",
+   "oracle_sha256": "0bc230d0c41cd6a7874ad62b6e27c095a4f14196651552edfba6064393e94cec",
+   "entry_size": 126,
+   "truth": {
+    "h1": {
+     "entry_vaddr": "0x28d0c0",
+     "gate_store_vaddr": "0x28d12d",
+     "witness_hex": "840ee00d95b45994",
+     "is_call": false
+    }
+   }
+  }
+ ]
+}

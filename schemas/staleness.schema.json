@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.staleness/1",
+  "title": "pi.staleness/1 - artifact staleness and audit-log integrity check",
+  "description": "Reports whether stored artifacts match the active binary, imagebase, IDB digest, function microcode epoch, and append-only audit log.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "checked_count",
+    "fresh_count",
+    "stale_count",
+    "audit_verified_count",
+    "items",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.staleness/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "checked_count": {"type": "integer", "minimum": 0},
+    "fresh_count": {"type": "integer", "minimum": 0},
+    "stale_count": {"type": "integer", "minimum": 0},
+    "audit_verified_count": {"type": "integer", "minimum": 0},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "artifact_schema",
+          "stale",
+          "reason",
+          "audit_verified"
+        ],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "artifact_schema": {"type": "string", "minLength": 1},
+          "ea": {
+            "anyOf": [
+              {"$ref": "#/definitions/address"},
+              {"type": "null"}
+            ]
+          },
+          "stale": {"type": "boolean"},
+          "reason": {
+            "enum": [
+              null,
+              "different_binary",
+              "different_imagebase",
+              "different_idb",
+              "stale_analysis_epoch",
+              "invalid_artifact"
+            ]
+          },
+          "audit_verified": {"type": "boolean"}
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binary_sha256", "idb", "ir"],
+      "properties": {
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "idb": {"type": "string", "minLength": 1},
+        "ir": {"type": "string", "minLength": 1},
+        "idb_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "func_epoch": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "ea": {"$ref": "#/definitions/address"},
+        "ida_imagebase": {"$ref": "#/definitions/address"},
+        "pie": {"type": "boolean"},
+        "maturity": {"type": ["string", "integer"]},
+        "runtime": {"type": ["string", "integer"]}
+      }
+    }
+  }
+}

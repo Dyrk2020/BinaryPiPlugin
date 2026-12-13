@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.session/1",
+  "title": "pi.session/1 - open IDA headless analysis session",
+  "description": "Session identity returned by ida_open: canonical binary SHA-256, imagebase, PIE flag, and cached IDB identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "path",
+    "sha256",
+    "idb",
+    "idb_sha256",
+    "imagebase",
+    "pie",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.session/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "idb": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idb_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "imagebase": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pie": {
+      "type": "boolean"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "binary_sha256",
+        "idb",
+        "ir"
+      ],
+      "properties": {
+        "binary_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "idb": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ir": {
+          "const": "hexrays-9.4"
+        },
+        "idb_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "func_epoch": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "ea": {
+          "$ref": "#/definitions/address"
+        },
+        "ida_imagebase": {
+          "$ref": "#/definitions/address"
+        },
+        "pie": {
+          "type": "boolean"
+        },
+        "maturity": {
+          "type": ["string", "integer"]
+        },
+        "runtime": {
+          "type": ["string", "integer"]
+        }
+      }
+    }
+  }
+}

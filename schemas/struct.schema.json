@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.struct/1",
+  "title": "pi.struct/1 - composite struct/ABI layout recovered across callee cone",
+  "description": "Interprocedural Hex-Rays microcode layout recovery from an entry function across its resolved callee cone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "entry_ea",
+    "params",
+    "fields",
+    "callees_visited",
+    "confidence",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.struct/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "entry_ea": {
+      "$ref": "#/definitions/address"
+    },
+    "params": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "width"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 0},
+          "width": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["offset", "width", "kind", "evidence"],
+        "properties": {
+          "offset": {"type": "integer"},
+          "width": {"type": "integer", "minimum": 1},
+          "kind": {"enum": ["int", "ptr", "buffer", "callback"]},
+          "evidence": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "callees_visited": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binary_sha256", "idb", "ir"],
+      "properties": {
+        "binary_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "idb": {"type": "string", "minLength": 1},
+        "ir": {"const": "hexrays-9.4"},
+        "idb_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "func_epoch": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "ea": {"$ref": "#/definitions/address"},
+        "ida_imagebase": {"$ref": "#/definitions/address"},
+        "pie": {"type": "boolean"},
+        "maturity": {"type": ["string", "integer"]},
+        "runtime": {"type": ["string", "integer"]}
+      }
+    }
+  }
+}

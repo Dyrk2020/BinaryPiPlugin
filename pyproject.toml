@@ -1,0 +1,38 @@
+[project]
+name = "pi-ida"
+version = "0.3.0"
+description = "TraceLedger (pi-ida): Provenance-aware IDA Pro 9.4 MCP server, C++ vtable & ptrace instruction analyzer, and zero-IDA evidence ledger"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.22",
+    "jsonschema>=4.18",
+    "capstone>=5.0",
+]
+
+[project.optional-dependencies]
+constraints = ["z3-solver>=4.13"]
+dev = [
+    "pytest>=8.0",
+    "z3-solver>=4.13",
+]
+
+[project.scripts]
+pi-ida = "pi_ida.cli:main"
+traceledger = "pi_ida.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore:builtin type SwigPyPacked has no __module__ attribute:DeprecationWarning",
+    "ignore:builtin type SwigPyObject has no __module__ attribute:DeprecationWarning",
+    "ignore:builtin type swigvarlink has no __module__ attribute:DeprecationWarning",
+    "ignore:func_tail_iterator_t is deprecated:DeprecationWarning",
+]

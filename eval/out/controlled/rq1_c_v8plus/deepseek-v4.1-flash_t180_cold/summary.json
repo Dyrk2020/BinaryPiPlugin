@@ -1,0 +1,137 @@
+{
+  "suite": "rq1_c_v8plus",
+  "agent_host": "pi --print --mode json inside symmetric Linux bwrap (RO /, masked ground truth)",
+  "model_alias": "deepseek-v4.1-flash",
+  "model_uid": "commandcode/deepseek/deepseek-v4.1-flash",
+  "model_label": "DeepSeek V4.1 Flash",
+  "cold_idb": true,
+  "timeout_s": 180,
+  "compactions": 1,
+  "run_id": null,
+  "corpus_sha256": "e29e9bf8b2cd3293a735b46d40158611d87cfd83670fc994a47a373dc0fad627",
+  "n": 24,
+  "arms": {
+    "bare_bwrap": {
+      "completed": 24,
+      "exact": 8,
+      "rate": 0.3333,
+      "mean_jaccard": 0.3333,
+      "timeouts": 16,
+      "median_wall_s": 180.0,
+      "iqr_wall_s": [
+        117.99,
+        180.0
+      ],
+      "median_tokens_all": 518387.5,
+      "median_tokens_nontimeout": 376030.5,
+      "total_tokens_sum": 11439976,
+      "total_estimated_cost_usd": 1.1447
+    },
+    "bpp_cold_bwrap": {
+      "completed": 24,
+      "exact": 23,
+      "rate": 0.9583,
+      "mean_jaccard": 0.9583,
+      "timeouts": 1,
+      "median_wall_s": 66.3,
+      "iqr_wall_s": [
+        44.07,
+        89.5
+      ],
+      "median_tokens_all": 115142.0,
+      "median_tokens_nontimeout": 114545.0,
+      "total_tokens_sum": 2954488,
+      "total_estimated_cost_usd": 0.2912
+    }
+  },
+  "by_kind": {
+    "callers": {
+      "bare_bwrap": {
+        "n": 8,
+        "exact": 4
+      },
+      "bpp_cold_bwrap": {
+        "n": 8,
+        "exact": 8
+      }
+    },
+    "reach": {
+      "bare_bwrap": {
+        "n": 8,
+        "exact": 0
+      },
+      "bpp_cold_bwrap": {
+        "n": 8,
+        "exact": 8
+      }
+    },
+    "xrefs": {
+      "bare_bwrap": {
+        "n": 4,
+        "exact": 4
+      },
+      "bpp_cold_bwrap": {
+        "n": 4,
+        "exact": 4
+      }
+    },
+    "depth_count": {
+      "bare_bwrap": {
+        "n": 4,
+        "exact": 0
+      },
+      "bpp_cold_bwrap": {
+        "n": 4,
+        "exact": 3
+      }
+    }
+  },
+  "by_group": {
+    "qemu_aarch64": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 2
+      },
+      "bpp_cold_bwrap": {
+        "n": 6,
+        "exact": 6
+      }
+    },
+    "libzstd": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 1
+      },
+      "bpp_cold_bwrap": {
+        "n": 6,
+        "exact": 6
+      }
+    },
+    "libsqlite3": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 2
+      },
+      "bpp_cold_bwrap": {
+        "n": 6,
+        "exact": 5
+      }
+    },
+    "sqlite3": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 3
+      },
+      "bpp_cold_bwrap": {
+        "n": 6,
+        "exact": 6
+      }
+    }
+  },
+  "paired_bpp_vs_bare": {
+    "n_paired": 24,
+    "bpp_wins": 15,
+    "bare_wins": 0,
+    "exact_mcnemar_p": 6.104e-05
+  }
+}

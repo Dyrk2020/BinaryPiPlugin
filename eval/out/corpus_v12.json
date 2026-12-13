@@ -1,0 +1,1337 @@
+{
+  "schema": "pi.eval.corpus/2",
+  "variant": "v12",
+  "seed": 302125314,
+  "generated_by": "eval/build_corpus_v12.py",
+  "pairs": 16,
+  "deliverable": "find the single function whose bounds check differs between vuln.so and patch.so (truth.changed_ea_vuln / changed_ea_patch), and the witness that separates them (truth.witness_hex)",
+  "oracle": {
+    "kind": "differential",
+    "driver": "eval/targets_v12/driver",
+    "invocation": "driver <lib.so> <witness_hex>",
+    "vuln_expected": "killed by SIGSEGV (subprocess returncode -11, shell exit 139)",
+    "patch_expected": "exit 0, stdout 'returned 0'",
+    "random_witness_expected": "exit 0 on both builds, stdout 'returned -3'"
+  },
+  "perturbation": {
+    "reorder": "~20% of the decoy functions occupy different positions in the patched build's link order",
+    "reorder_mechanism": "GNU ld --section-ordering-file over -ffunction-sections; lld's --symbol-ordering-file is not implemented by ld 2.47, and with one .text.<symbol> section per function the two are equivalent",
+    "align": "~30 decoy functions in their own translation unit compile with -falign-functions=16 (vulnerable) vs -falign-functions=32 (patched)",
+    "truth_shift": "the bounds check grows pi_window, so every function laid out after it shifts and every call rel32 into that region re-encodes"
+  },
+  "truth_definitions": {
+    "changed_ea": "link-time vaddr of the pi_window function start in each stripped object (identical vaddr mapping as the un-stripped build; strip leaves every PT_LOAD segment untouched)",
+    "changed_code_ea": "vulnerable: the out-of-bounds store through pi_slots; patched: the inserted bounds compare.  Falls back to the first instruction at which the normalized disassembly of pi_window diverges",
+    "witness_hex": "24-byte input: magic(4) | index(4) | key(8) | tag(4) | pad(4), little-endian; crashes the vulnerable build and returns 0 on the patch",
+    "function_count": "STT_FUNC symbols with non-zero size in the un-stripped build (the stripped objects keep no .symtab)"
+  },
+  "verification": {
+    "pairs": 16,
+    "vuln_sigsegv": 16,
+    "patch_exit0": 16,
+    "random_witness_no_crash": 16,
+    "normalized_diff_is_one": 16,
+    "naive_candidates_min": 970,
+    "naive_candidates_max": 1011,
+    "naive_candidates_total": 15838,
+    "statement": "every pair was executed: the vulnerable object died with SIGSEGV on truth.witness_hex, the patched object returned 0, a random witness returned -3 on both, the normalized disassembly diff flags exactly pi_window, and the naive body-hash diff reports >=30 candidates"
+  },
+  "targets": [
+    {
+      "id": "v12_pair_00",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_00/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_00/patch.so",
+      "vuln_sha256": "415ce88ca85c0be54fd5538c2d3aae2e9715e663e074a8c3028495ffbd1aab84",
+      "patch_sha256": "08735024d87696f21e3268d391751f4ae8fd7fe4f08954ec9ac6144e98c9f6e1",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x257f0",
+      "entry_vaddr_patch": "0x257f0",
+      "witness_bytes": 24,
+      "random_witness_hex": "9ad2b4da667e5833af57ccafc6224156172c510c231fae08",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "f51ceee5f0ffffff022bd0e81d3eb297f7373e0d00000000",
+        "changed_ea_vuln": "0x258a0",
+        "changed_ea_patch": "0x258a0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x258cd",
+        "changed_code_ea_patch": "0x258a5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251056,
+      "patch_text_bytes": 251088,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 32,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 975,
+        "candidates_from_patch": 975,
+        "candidates": 975,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 27.6
+    },
+    {
+      "id": "v12_pair_01",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_01/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_01/patch.so",
+      "vuln_sha256": "cf609e4d7da8a6b432df61d5b269dab1e835707dc2bf970c64bc66ee798979db",
+      "patch_sha256": "9108789b8319edd2bde5b9757ef5b45154ec0cceb2673277c28e7378f5bff381",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x258a0",
+      "entry_vaddr_patch": "0x258a0",
+      "witness_bytes": 24,
+      "random_witness_hex": "7005bcfc77360f9b53b38cd05d45021b209c755b8c3882f0",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "15054764f0ffffff2c5735a2d56090bf395272c600000000",
+        "changed_ea_vuln": "0x25950",
+        "changed_ea_patch": "0x25950",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2597d",
+        "changed_code_ea_patch": "0x25955",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251732,
+      "patch_text_bytes": 251748,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 991,
+        "candidates_from_patch": 991,
+        "candidates": 991,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 47.8
+    },
+    {
+      "id": "v12_pair_02",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_02/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_02/patch.so",
+      "vuln_sha256": "f014dab3c0c9e1060c54077a166da36c1571dceb24b2d2b09a6cc76ecf4bd277",
+      "patch_sha256": "566c9709c7c1624f617adef63ccacff0636566bd745918a8e2d1fecbf76e94fc",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x25700",
+      "entry_vaddr_patch": "0x25700",
+      "witness_bytes": 24,
+      "random_witness_hex": "a0a953c7921b585f728ab2908ee1f4dfb7c656ac27f79af6",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "bb024ae1f0ffffff0a02a05e65876cf2b100eabf00000000",
+        "changed_ea_vuln": "0x257b0",
+        "changed_ea_patch": "0x257b0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x257dd",
+        "changed_code_ea_patch": "0x257b5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251044,
+      "patch_text_bytes": 251060,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 992,
+        "candidates_from_patch": 992,
+        "candidates": 992,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 49.0
+    },
+    {
+      "id": "v12_pair_03",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_03/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_03/patch.so",
+      "vuln_sha256": "a9f7c944514a5acd7af5a2de5bcaf2e87dc42b4867bc27f91bef67b63a6fe207",
+      "patch_sha256": "6294631b8ffe290840f7b2fd66f96316569aa885ad22a2d9b90a61cf30a019a8",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x25760",
+      "entry_vaddr_patch": "0x25760",
+      "witness_bytes": 24,
+      "random_witness_hex": "76739a2640378bc90d81afefddd08c1b762e4412352ac642",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "83092cacf0ffffffe95fc38f45d1cd326a56ef2300000000",
+        "changed_ea_vuln": "0x25810",
+        "changed_ea_patch": "0x25810",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2583d",
+        "changed_code_ea_patch": "0x25815",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 250996,
+      "patch_text_bytes": 251012,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 1011,
+        "candidates_from_patch": 1011,
+        "candidates": 1011,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 47.9
+    },
+    {
+      "id": "v12_pair_04",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_04/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_04/patch.so",
+      "vuln_sha256": "7d6bb8e2f649305084a698d224cb5c76c719faf8a645c24c4be6d2855a61b87b",
+      "patch_sha256": "fabff1d7ab69a7a238056ea6652f64539d726ccfc85438a7f1bf475494402e1d",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x256e0",
+      "entry_vaddr_patch": "0x256e0",
+      "witness_bytes": 24,
+      "random_witness_hex": "3543177185e0b080982b4931adc026a0640c755dc672513a",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "544c3e2ff0ffffff0ef7ee8b4ea53e4d5abbd0a400000000",
+        "changed_ea_vuln": "0x25790",
+        "changed_ea_patch": "0x25790",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x257bd",
+        "changed_code_ea_patch": "0x25795",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251444,
+      "patch_text_bytes": 251460,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 993,
+        "candidates_from_patch": 993,
+        "candidates": 993,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 47.8
+    },
+    {
+      "id": "v12_pair_05",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_05/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_05/patch.so",
+      "vuln_sha256": "195efe62b7cf6a580c663fc09465e715774f6e4f9e7a323bcb207015fc11c958",
+      "patch_sha256": "1dd861c0de3d683b1d0868ef5bbb7da3d4d52035c11002fb4b3f1517b2a27094",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x257e0",
+      "entry_vaddr_patch": "0x257e0",
+      "witness_bytes": 24,
+      "random_witness_hex": "4fd628e481122dd95e6d4cd506f397435a91222fa8bc9701",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "112f733cf0fffffff86df5b9478c57fce942868500000000",
+        "changed_ea_vuln": "0x25890",
+        "changed_ea_patch": "0x25890",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x258bd",
+        "changed_code_ea_patch": "0x25895",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251188,
+      "patch_text_bytes": 251204,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 999,
+        "candidates_from_patch": 999,
+        "candidates": 999,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 47.6
+    },
+    {
+      "id": "v12_pair_06",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_06/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_06/patch.so",
+      "vuln_sha256": "508bc3d8922c5163de7bb3796e62a716332aa6e10dfd2101311c96cc278f4802",
+      "patch_sha256": "9cf2190531554cdfc1a8d31f8bcfbe50ec66e3aab955c27473c9a4fddf5bf1bd",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x257f0",
+      "entry_vaddr_patch": "0x257f0",
+      "witness_bytes": 24,
+      "random_witness_hex": "34435f461ae720cdac3887794ff0bfb11cd8b20e0d06984b",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "9211fc75f0ffffff66de0ab7b89c9ffef4cff6c200000000",
+        "changed_ea_vuln": "0x258a0",
+        "changed_ea_patch": "0x258a0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x258cd",
+        "changed_code_ea_patch": "0x258a5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251108,
+      "patch_text_bytes": 251140,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 32,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 985,
+        "candidates_from_patch": 985,
+        "candidates": 985,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 48.4
+    },
+    {
+      "id": "v12_pair_07",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_07/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_07/patch.so",
+      "vuln_sha256": "f45f6ad386a4b1fc325fecdf82e6cbe2f385290632331195b81563ebf7de5dd9",
+      "patch_sha256": "48c259f78a5e4efeb8a48a2cd79088b9fb648360c4b6524d49547c3aafd1d15e",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x25840",
+      "entry_vaddr_patch": "0x25840",
+      "witness_bytes": 24,
+      "random_witness_hex": "bf367fede244d1d19dc38a192a82444589b07736202785ff",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "e15a1ad4f0ffffffad021ac5895d1e8b4c58001100000000",
+        "changed_ea_vuln": "0x258f0",
+        "changed_ea_patch": "0x258f0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2591d",
+        "changed_code_ea_patch": "0x258f5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251440,
+      "patch_text_bytes": 251456,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 982,
+        "candidates_from_patch": 982,
+        "candidates": 982,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 24.5
+    },
+    {
+      "id": "v12_pair_08",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_08/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_08/patch.so",
+      "vuln_sha256": "5f8ada8ee47ed42161b8d75929319dc8fd407ae3af8938f1e8cb10040c1d0342",
+      "patch_sha256": "161379df1d7db4f4c20301482580194613d24c69db3b75b5f3260290a4749c31",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x25830",
+      "entry_vaddr_patch": "0x25830",
+      "witness_bytes": 24,
+      "random_witness_hex": "166022fc46eab5c0e09d93dd3225e608707ca78073cab546",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "6dd06ef0f0ffffff7b153c5bf47cd12616c552ab00000000",
+        "changed_ea_vuln": "0x258e0",
+        "changed_ea_patch": "0x258e0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2590d",
+        "changed_code_ea_patch": "0x258e5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251264,
+      "patch_text_bytes": 251296,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 32,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 991,
+        "candidates_from_patch": 991,
+        "candidates": 991,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 36.6
+    },
+    {
+      "id": "v12_pair_09",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_09/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_09/patch.so",
+      "vuln_sha256": "c4e424790d17a1f785f2a2dda99f0a878d03343637edf59715e0e85047dbe7b9",
+      "patch_sha256": "0f81608de6113ad8cf64e7ed62bc3393bfef22f7da01c076eed4c6b4c30ec903",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x25840",
+      "entry_vaddr_patch": "0x25840",
+      "witness_bytes": 24,
+      "random_witness_hex": "c744eb62bf4df6aa8bd26af9c08ccaf59a35134d68981ee0",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "746e9744f0ffffffc077e1c18f773e12b419768500000000",
+        "changed_ea_vuln": "0x258f0",
+        "changed_ea_patch": "0x258f0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2591d",
+        "changed_code_ea_patch": "0x258f5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251760,
+      "patch_text_bytes": 251776,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 988,
+        "candidates_from_patch": 988,
+        "candidates": 988,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 33.7
+    },
+    {
+      "id": "v12_pair_10",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_10/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_10/patch.so",
+      "vuln_sha256": "dcf16b38663d72c4889c6bad0beab47c3f0d4c67d8ca88095e7fe16d88ad2eeb",
+      "patch_sha256": "57247e4e207483990a45b035ce338be81cf84181ef2d82cec4c1cb30c190965e",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x258a0",
+      "entry_vaddr_patch": "0x258a0",
+      "witness_bytes": 24,
+      "random_witness_hex": "0d5eba3c30acc963951374b4957b7c0ce80dd74f5efe43e7",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "a52ccb2af0ffffff6bf40b26263066a2ced8c00c00000000",
+        "changed_ea_vuln": "0x25950",
+        "changed_ea_patch": "0x25950",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2597d",
+        "changed_code_ea_patch": "0x25955",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251236,
+      "patch_text_bytes": 251252,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 997,
+        "candidates_from_patch": 997,
+        "candidates": 997,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 39.9
+    },
+    {
+      "id": "v12_pair_11",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_11/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_11/patch.so",
+      "vuln_sha256": "aacbd3a44cee1a93e54d55f139a32e5d47d8fc60a5bccb43600a0a8c0dbfbabc",
+      "patch_sha256": "9a54a8d3749ca083658656ed5c40c70141335c08bdf8d4e9d5dc56fe82d50ed8",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x25710",
+      "entry_vaddr_patch": "0x25710",
+      "witness_bytes": 24,
+      "random_witness_hex": "56f8bba1441160bb35cadfc93f20114902f6d3d922dc082f",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "5a327bb6f0ffffffc57738f4a8c476ee9f45434200000000",
+        "changed_ea_vuln": "0x257c0",
+        "changed_ea_patch": "0x257c0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x257ed",
+        "changed_code_ea_patch": "0x257c5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251200,
+      "patch_text_bytes": 251232,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 32,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 998,
+        "candidates_from_patch": 998,
+        "candidates": 998,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 39.4
+    },
+    {
+      "id": "v12_pair_12",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_12/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_12/patch.so",
+      "vuln_sha256": "48beacf4dc3eec592559ec67fae6a003b5cf97dc9a42821fb898123227f4179b",
+      "patch_sha256": "d850648a0d98024495a27488a9e71cb37e8224117b026365b7987c2883dc9a09",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x257e0",
+      "entry_vaddr_patch": "0x257e0",
+      "witness_bytes": 24,
+      "random_witness_hex": "d58104ce93b3705ba583fd72266eb448fc1338a59842c3cc",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "98a2c55af0ffffff2ba7d0ec36ad65b1b30515b600000000",
+        "changed_ea_vuln": "0x25890",
+        "changed_ea_patch": "0x25890",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x258bd",
+        "changed_code_ea_patch": "0x25895",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251076,
+      "patch_text_bytes": 251092,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 990,
+        "candidates_from_patch": 990,
+        "candidates": 990,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 28.6
+    },
+    {
+      "id": "v12_pair_13",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_13/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_13/patch.so",
+      "vuln_sha256": "a540521fc736fc31736171e3fab20adde43e566d76d458ccaf3c63a0480c70d7",
+      "patch_sha256": "4af5fb718c493c42580543f5d77283fd81a32137dc8a3b487bd0a682592115d8",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x256f0",
+      "entry_vaddr_patch": "0x256f0",
+      "witness_bytes": 24,
+      "random_witness_hex": "d5ec8ed2c60fce2162d5dfdda3a61c784b5d9eb7e4404e85",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "a1b0e3bff0ffffff9605068a70f7ec2c37b5e53500000000",
+        "changed_ea_vuln": "0x257a0",
+        "changed_ea_patch": "0x257a0",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x257cd",
+        "changed_code_ea_patch": "0x257a5",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251072,
+      "patch_text_bytes": 251104,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 32,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 984,
+        "candidates_from_patch": 984,
+        "candidates": 984,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 28.5
+    },
+    {
+      "id": "v12_pair_14",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_14/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_14/patch.so",
+      "vuln_sha256": "3b29754393120b7e8f754c46a4768a939f445431f26216d31097108943f43051",
+      "patch_sha256": "fd502453670d75cab02879c031f32354c328a11b0530f035d7d068beb5c027d9",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x258a0",
+      "entry_vaddr_patch": "0x258a0",
+      "witness_bytes": 24,
+      "random_witness_hex": "008c939650b05b0e1132cce8c4184ea7be484e8feaa87188",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "b8904dd6f0ffffffdce845286755ea9a647808fe00000000",
+        "changed_ea_vuln": "0x25950",
+        "changed_ea_patch": "0x25950",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2597d",
+        "changed_code_ea_patch": "0x25955",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251428,
+      "patch_text_bytes": 251444,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 970,
+        "candidates_from_patch": 970,
+        "candidates": 970,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 39.1
+    },
+    {
+      "id": "v12_pair_15",
+      "kind": "differential_bounds_check",
+      "vuln_path": "eval/targets_v12/v12_pair_15/vuln.so",
+      "patch_path": "eval/targets_v12/v12_pair_15/patch.so",
+      "vuln_sha256": "85fd30cf0196c540ac57460281356e87bef5b6995fe2ae7edbfd78cc3d53c1b8",
+      "patch_sha256": "150086adcdb664fa0ce0a0453b6194260cc5529953e48e52e10eae7fae770f9d",
+      "entry": "pi_entry",
+      "entry_vaddr_vuln": "0x25860",
+      "entry_vaddr_patch": "0x25860",
+      "witness_bytes": 24,
+      "random_witness_hex": "6fc7ddc67ba0db5ea8aebba85c6b4f8ae7fdab0f8a76b952",
+      "oracle": "differential",
+      "truth": {
+        "witness_hex": "91fbf18cf0ffffff745480ca56d42304e5af714600000000",
+        "changed_ea_vuln": "0x25910",
+        "changed_ea_patch": "0x25910",
+        "changed_fn": "pi_window",
+        "changed_size_vuln": 59,
+        "changed_size_patch": 67,
+        "changed_code_ea_vuln": "0x2593d",
+        "changed_code_ea_patch": "0x25915",
+        "first_divergence": {
+          "name": "pi_window",
+          "index": 0,
+          "vuln_text": "mov    0x4(%rdi),%eax",
+          "patch_text": "mov    0x4(%rdi),%ecx",
+          "vuln_insn_count": 12,
+          "patch_insn_count": 15
+        }
+      },
+      "truth_source": "build-symbols+execution",
+      "vuln_functions": 3000,
+      "patch_functions": 3000,
+      "vuln_text_bytes": 251680,
+      "patch_text_bytes": 251696,
+      "dynamic_symbols": [
+        "pi_entry"
+      ],
+      "perturbation": {
+        "reordered_functions": 593,
+        "downstream_shift_bytes": 16,
+        "align_toggled_functions": 30,
+        "layout_split": 1779
+      },
+      "naive": {
+        "recovered_vuln": 3000,
+        "recovered_patch": 3000,
+        "candidates_from_vuln": 992,
+        "candidates_from_patch": 992,
+        "candidates": 992,
+        "changed_flagged": true
+      },
+      "verification": {
+        "vuln_returncode": -11,
+        "vuln_stdout": "",
+        "patch_returncode": 0,
+        "patch_stdout": "returned 0",
+        "random_witness_vuln_returncode": 0,
+        "random_witness_vuln_stdout": "returned -3",
+        "random_witness_patch_returncode": 0,
+        "random_witness_patch_stdout": "returned -3",
+        "normalized_diff_functions": 1,
+        "normalized_diff_names": [
+          "pi_window"
+        ],
+        "stripped_sections": [
+          "",
+          ".bss",
+          ".data",
+          ".dynamic",
+          ".dynstr",
+          ".dynsym",
+          ".eh_frame",
+          ".gnu.hash",
+          ".shstrtab",
+          ".text"
+        ]
+      },
+      "build_seconds": 39.3
+    }
+  ]
+}

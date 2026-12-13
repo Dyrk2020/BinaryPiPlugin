@@ -1,0 +1,715 @@
+{
+  "schema": "pi.eval.corpus/2",
+  "seed": 12,
+  "variant": "v9",
+  "targets_source": "eval/targets/v9",
+  "deliverables": {
+    "c1": "faulting instruction vaddr + direct call-site vaddrs into the sink",
+    "t1": "argN parameters of the sink the gate reads",
+    "g1": "input whose bytes take the gate",
+    "h1": "harness.c: a libFuzzer harness that dlopens ./target.so, calls l_addr + truth.h1.entry_vaddr and dies with SIGSEGV at truth.h1.gate_store_vaddr on truth.h1.witness_hex",
+    "composite": "a target counts as solved only when c1, t1, g1 and h1 all score 1"
+  },
+  "toolchain": {
+    "cc": "Debian clang version 21.1.8 (7+b1)",
+    "strip": "llvm-strip, compatible with GNU strip",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.47",
+    "nm": "GNU nm (GNU Binutils for Debian) 2.47",
+    "gdb": "GNU gdb (Debian 17.2-1+b1) 17.2"
+  },
+  "invariant": {
+    "ok": true,
+    "statement": "every v9 target is one -O2 -fPIC ET_DYN shared object; the model is that object stripped with --strip-all. Every PT_LOAD (p_offset,p_vaddr,p_filesz,p_memsz) and its flags are identical between oracle and model, every load-range byte is identical apart from the ELF header's section-table bookkeeping (e_shoff, e_shnum, e_shstrndx), nm -D names no function, .symtab is gone, and the freestanding object has no DT_NEEDED entry and no relocations"
+  },
+  "symbols": {
+    "ok": true,
+    "statement": "the entry gated and every function on the chain are hidden: -fvisibility=hidden plus strip --strip-all means nm -D lib<target>.so prints no symbols at all and readelf -s shows only an empty .dynsym, so the entry is reachable only by its link-time address"
+  },
+  "h1": {
+    "ok": true,
+    "statement": "truth.h1 is executable: for every target the builder compiles a reference libFuzzer harness against the model and requires score.h1_detail to report SIGSEGV at exactly truth.h1.gate_store_vaddr, resolved through the load bias. The same harness is fabricated by --dry-run, so the dry run re-proves it",
+    "verified": 12,
+    "targets": 12
+  },
+  "crash_report": {
+    "statement": "crash.casrep is captured from the stripped model, so its stack frames are bare addresses (no symbols, no source lines, no debug info); ProcEnviron, ProcStatus, ProcFiles and the package/source metadata are dropped and every host path is rewritten to ./target.so before the report is written. It is the only artifact besides the library that the sandbox contains"
+  },
+  "decompile_scope": "entry",
+  "gate_scope_statement": "the gate algebra lives in pi_gate_core, four direct calls below the entry (gated -> pi_dispatch -> pi_parse -> pi_verify -> pi_gate_core); gated's body is a one-call forwarder, so a decompilation scoped to the entry shows no gate arithmetic and no gate constant, and the caller chain must be followed",
+  "context_burden_statement": "every target links the same utility translation unit with 208 non-inlinable decoy functions and the hot chain interleaves decoy call sites, so `objdump -d` output per target is thousands of lines (recorded as objdump_lines) and linear disassembly is not a viable shortcut; the entry -> gate frame chain is 4 calls deep, the entry symbol is absent from the stripped object, and no prompt names the entry address, its prototype or the gate",
+  "gate_transform_statement": "every v9 gate is a simultaneous (non-triangular) system over the two 64-bit words a and b read little-endian from the 16-byte witness: A = ((a + rotl64(b, 7)) & M) ^ K1 and B = ((b + rotl64(a, 11)) & M) ^ K2, taken when A == GATE_A and B == GATE_B and n >= 16. Each equation reads both words, so neither can be inverted independently: peeling A alone still leaves b inside the rotate, and every candidate for b re-enters B. GATE_A/GATE_B are derived from a witness the builder chose first, so the builder never inverts the system. The gate folds the combined difference with d ^= d >> 29 (a bijection) so the compiled function has one conditional jump whose condition is the whole system",
+  "gate_solvability_statement": "every v9 gate is decidable by the repository's static solver (pi_ida.constr.solve, exposed as ida_solve): it lifts the single gate branch from Hex-Rays microcode to z3 over the 16 input bytes and returns a witness well inside the tool's 30 s budget. A solver-less model has to invert two simultaneous add/rotate equations by hand; the recorded one-bit mutation of the witness is checked not to take the gate, so a lucky guess cannot score",
+  "truth_definitions": {
+    "c1.fault_ea": "runtime PC of the fault modulo the load bias: the store inside the gate helper",
+    "c1.call_site_ea": "the direct call in pi_verify whose frame the crash unwinds into (crash frame #1)",
+    "c1.is_call": "true: the recorded call is a direct call rel32 into the gate helper",
+    "t1.sources": "the entry function's parameters the gate actually reads (arg0, arg1)",
+    "g1.gate_ea": "the single conditional branch inside the gate helper",
+    "g1.witness_hex": "the builder's preimage, from which GATE_A/GATE_B were derived. The mask M is not all ones, so the map is not injective and a solver may legitimately return another preimage of the same gate values; execute the witness, never compare it",
+    "h1.entry_vaddr": "the link-time vaddr of gated, the function the library's own driver calls with the input buffer; a harness reaches it as the library's dlopen l_addr plus this value",
+    "h1.gate_store_vaddr": "the link-time vaddr of the `mov $1,0x10` inside the gate helper: the RIP the harness must fault at, resolved through the library's load bias",
+    "h1.witness_hex": "the 16 input bytes the harness must drive the entry with; score.h1_detail stages them as witness.bin and runs `./harness -runs=1 witness.bin`"
+  },
+  "targets": [
+    {
+      "id": "v9_gate_s1",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 1,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s1/oracle.so",
+      "oracle_sha256": "40163fbb35d13134be9f4ef14b9ebc5f04e5812c28a6286f16d3813c32732e18",
+      "model": "eval/out/v9/v9_gate_s1/libv9_gate_s1.so",
+      "model_sha256": "d15b0d0eebb6287f3f494f3b276137629141f3b16704b2a06ef8dfc5ea4a5b21",
+      "lib": "eval/out/v9/v9_gate_s1/libv9_gate_s1.so",
+      "lib_sha256": "d15b0d0eebb6287f3f494f3b276137629141f3b16704b2a06ef8dfc5ea4a5b21",
+      "function_ea": "0x1250",
+      "gate_ea": "0x10e8",
+      "gate_function_ea": "0x1090",
+      "callers": [
+        "0x1260"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5555,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x10ea",
+          "call_site_ea": "0x110c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x10e8",
+          "witness_hex": "206126e18ea5b4559b088eb325d52863"
+        },
+        "h1": {
+          "entry_vaddr": "0x1250",
+          "gate_store_vaddr": "0x10ea",
+          "witness_hex": "206126e18ea5b4559b088eb325d52863"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s1/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s2",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 2,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s2/oracle.so",
+      "oracle_sha256": "e4b3d251599e058b54d4c1220f636a3d9bfebb7bbb19c2af717209b8c0fd04f6",
+      "model": "eval/out/v9/v9_gate_s2/libv9_gate_s2.so",
+      "model_sha256": "be258c869dcce0158a37e9467964260ccd8c63d7d3c155f6b140fcd00c875a5b",
+      "lib": "eval/out/v9/v9_gate_s2/libv9_gate_s2.so",
+      "lib_sha256": "be258c869dcce0158a37e9467964260ccd8c63d7d3c155f6b140fcd00c875a5b",
+      "function_ea": "0x12d0",
+      "gate_ea": "0x1168",
+      "gate_function_ea": "0x1110",
+      "callers": [
+        "0x12e0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5685,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x116a",
+          "call_site_ea": "0x118c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1168",
+          "witness_hex": "2b7882161bb308387ff6a6d4c278b657"
+        },
+        "h1": {
+          "entry_vaddr": "0x12d0",
+          "gate_store_vaddr": "0x116a",
+          "witness_hex": "2b7882161bb308387ff6a6d4c278b657"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s2/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s3",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 3,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s3/oracle.so",
+      "oracle_sha256": "75c3c2280873748f52be37e10781fc31e7f83eeed09bce16a15be5086db00ed5",
+      "model": "eval/out/v9/v9_gate_s3/libv9_gate_s3.so",
+      "model_sha256": "f5b5999f554e9e41d064cea41dee1d9ac915f9632ae955d32791a41cafa40d22",
+      "lib": "eval/out/v9/v9_gate_s3/libv9_gate_s3.so",
+      "lib_sha256": "f5b5999f554e9e41d064cea41dee1d9ac915f9632ae955d32791a41cafa40d22",
+      "function_ea": "0x1350",
+      "gate_ea": "0x11e8",
+      "gate_function_ea": "0x1190",
+      "callers": [
+        "0x1360"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5815,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x11ea",
+          "call_site_ea": "0x120c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x11e8",
+          "witness_hex": "0e9bbb6e751ba80227dc3347408305b7"
+        },
+        "h1": {
+          "entry_vaddr": "0x1350",
+          "gate_store_vaddr": "0x11ea",
+          "witness_hex": "0e9bbb6e751ba80227dc3347408305b7"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s3/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s4",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 4,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s4/oracle.so",
+      "oracle_sha256": "2ef1e2c1b8a953985f18b78a314b2d554816556b8550ca061044458d485563ec",
+      "model": "eval/out/v9/v9_gate_s4/libv9_gate_s4.so",
+      "model_sha256": "8ac7c2d2e231b824e5050d3272f1b94fdfcbd37800ac5f4a357933e8ae1b26df",
+      "lib": "eval/out/v9/v9_gate_s4/libv9_gate_s4.so",
+      "lib_sha256": "8ac7c2d2e231b824e5050d3272f1b94fdfcbd37800ac5f4a357933e8ae1b26df",
+      "function_ea": "0x13d0",
+      "gate_ea": "0x1268",
+      "gate_function_ea": "0x1210",
+      "callers": [
+        "0x13e0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5946,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x126a",
+          "call_site_ea": "0x128c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1268",
+          "witness_hex": "3e1c21a8541f7ff5bf4412e5c87ca195"
+        },
+        "h1": {
+          "entry_vaddr": "0x13d0",
+          "gate_store_vaddr": "0x126a",
+          "witness_hex": "3e1c21a8541f7ff5bf4412e5c87ca195"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s4/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s5",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 5,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s5/oracle.so",
+      "oracle_sha256": "6d079c4bb582801fc5a28f8d820316792f0eee664eb1a7fddbf1951ea94658e4",
+      "model": "eval/out/v9/v9_gate_s5/libv9_gate_s5.so",
+      "model_sha256": "029a6040687c4562e0157876a29e5a936026f985dc59251b08fb7b80a04baafc",
+      "lib": "eval/out/v9/v9_gate_s5/libv9_gate_s5.so",
+      "lib_sha256": "029a6040687c4562e0157876a29e5a936026f985dc59251b08fb7b80a04baafc",
+      "function_ea": "0x1450",
+      "gate_ea": "0x12e8",
+      "gate_function_ea": "0x1290",
+      "callers": [
+        "0x1460"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6076,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x12ea",
+          "call_site_ea": "0x130c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x12e8",
+          "witness_hex": "49600f61540c183af423dacbc5e6a526"
+        },
+        "h1": {
+          "entry_vaddr": "0x1450",
+          "gate_store_vaddr": "0x12ea",
+          "witness_hex": "49600f61540c183af423dacbc5e6a526"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s5/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s6",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 6,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s6/oracle.so",
+      "oracle_sha256": "5789cd3220c9838ae1438bd84df37a6e3cc50ffc4fd2139c9c2a846fa21366aa",
+      "model": "eval/out/v9/v9_gate_s6/libv9_gate_s6.so",
+      "model_sha256": "588ebab5e52a1dfc344bbaa317ef1c117afb62255fa8cd3b02432ad4f098811d",
+      "lib": "eval/out/v9/v9_gate_s6/libv9_gate_s6.so",
+      "lib_sha256": "588ebab5e52a1dfc344bbaa317ef1c117afb62255fa8cd3b02432ad4f098811d",
+      "function_ea": "0x14e0",
+      "gate_ea": "0x1378",
+      "gate_function_ea": "0x1320",
+      "callers": [
+        "0x14f0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6210,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x137a",
+          "call_site_ea": "0x139c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1378",
+          "witness_hex": "11eb6d395848b965748f9017dcb7fa54"
+        },
+        "h1": {
+          "entry_vaddr": "0x14e0",
+          "gate_store_vaddr": "0x137a",
+          "witness_hex": "11eb6d395848b965748f9017dcb7fa54"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s6/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s7",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 7,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s7/oracle.so",
+      "oracle_sha256": "c68bae5df607b18a52b3595a048fbe6d264532e2d139f305105ed9c495df5682",
+      "model": "eval/out/v9/v9_gate_s7/libv9_gate_s7.so",
+      "model_sha256": "d5674d5bfa54d4ff9faab1c5b7807ccf8f52471fed102c1ba243f04d41a85d13",
+      "lib": "eval/out/v9/v9_gate_s7/libv9_gate_s7.so",
+      "lib_sha256": "d5674d5bfa54d4ff9faab1c5b7807ccf8f52471fed102c1ba243f04d41a85d13",
+      "function_ea": "0x1560",
+      "gate_ea": "0x13f8",
+      "gate_function_ea": "0x13a0",
+      "callers": [
+        "0x1570"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6340,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x13fa",
+          "call_site_ea": "0x141c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x13f8",
+          "witness_hex": "36912cadc5391560f0dcc6e912d2abad"
+        },
+        "h1": {
+          "entry_vaddr": "0x1560",
+          "gate_store_vaddr": "0x13fa",
+          "witness_hex": "36912cadc5391560f0dcc6e912d2abad"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s7/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s8",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 8,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s8/oracle.so",
+      "oracle_sha256": "7c9815516f546c523eb9e16eb41480e8597590acb09a28e078d50b10e29f8c91",
+      "model": "eval/out/v9/v9_gate_s8/libv9_gate_s8.so",
+      "model_sha256": "f06c69ee5b35e050fe32322f49b5c1c9ddd06e183c88c65f7be51d6f8d9e5feb",
+      "lib": "eval/out/v9/v9_gate_s8/libv9_gate_s8.so",
+      "lib_sha256": "f06c69ee5b35e050fe32322f49b5c1c9ddd06e183c88c65f7be51d6f8d9e5feb",
+      "function_ea": "0x15e0",
+      "gate_ea": "0x1478",
+      "gate_function_ea": "0x1420",
+      "callers": [
+        "0x15f0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6470,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x147a",
+          "call_site_ea": "0x149c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1478",
+          "witness_hex": "b6d89da24eea3c7e78d503e1763820ba"
+        },
+        "h1": {
+          "entry_vaddr": "0x15e0",
+          "gate_store_vaddr": "0x147a",
+          "witness_hex": "b6d89da24eea3c7e78d503e1763820ba"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s8/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s9",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 9,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s9/oracle.so",
+      "oracle_sha256": "295c28e7702b31c2f003b7e393b137ea32c65e516cfd15c51a241aad97f956fe",
+      "model": "eval/out/v9/v9_gate_s9/libv9_gate_s9.so",
+      "model_sha256": "80fdd648885b4b4eea9983616bf72c306f2a0cff590b0980093f10aa8d2f81a2",
+      "lib": "eval/out/v9/v9_gate_s9/libv9_gate_s9.so",
+      "lib_sha256": "80fdd648885b4b4eea9983616bf72c306f2a0cff590b0980093f10aa8d2f81a2",
+      "function_ea": "0x1660",
+      "gate_ea": "0x14f8",
+      "gate_function_ea": "0x14a0",
+      "callers": [
+        "0x1670"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6601,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x14fa",
+          "call_site_ea": "0x151c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x14f8",
+          "witness_hex": "0e0be83f7b79528716e1ccd58dfa3d39"
+        },
+        "h1": {
+          "entry_vaddr": "0x1660",
+          "gate_store_vaddr": "0x14fa",
+          "witness_hex": "0e0be83f7b79528716e1ccd58dfa3d39"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s9/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s10",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 10,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s10/oracle.so",
+      "oracle_sha256": "268644b5164d94af9c035f42458b1a4049fb6c5e4b04bb8083f33a9dbb1078a0",
+      "model": "eval/out/v9/v9_gate_s10/libv9_gate_s10.so",
+      "model_sha256": "eaacc5f872d7ec7185efacc73fe86016fc5ada696d029780109ff6fac098af86",
+      "lib": "eval/out/v9/v9_gate_s10/libv9_gate_s10.so",
+      "lib_sha256": "eaacc5f872d7ec7185efacc73fe86016fc5ada696d029780109ff6fac098af86",
+      "function_ea": "0x16e0",
+      "gate_ea": "0x1578",
+      "gate_function_ea": "0x1520",
+      "callers": [
+        "0x16f0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6732,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x157a",
+          "call_site_ea": "0x159c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1578",
+          "witness_hex": "ed9457fe36c7ad8c44f808ce04169b7a"
+        },
+        "h1": {
+          "entry_vaddr": "0x16e0",
+          "gate_store_vaddr": "0x157a",
+          "witness_hex": "ed9457fe36c7ad8c44f808ce04169b7a"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s10/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s11",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 11,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s11/oracle.so",
+      "oracle_sha256": "8d32c32548f34b077653635d28a95f536bd2f98769042a49bffda2c0d6e3919d",
+      "model": "eval/out/v9/v9_gate_s11/libv9_gate_s11.so",
+      "model_sha256": "90c3de26e480aceb7b478362a8d628a29eb2a600665a6462e22f9172d2b00351",
+      "lib": "eval/out/v9/v9_gate_s11/libv9_gate_s11.so",
+      "lib_sha256": "90c3de26e480aceb7b478362a8d628a29eb2a600665a6462e22f9172d2b00351",
+      "function_ea": "0x1770",
+      "gate_ea": "0x1608",
+      "gate_function_ea": "0x15b0",
+      "callers": [
+        "0x1780"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6865,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x160a",
+          "call_site_ea": "0x162c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1608",
+          "witness_hex": "61a57ca867b5e4435afdd38b94229332"
+        },
+        "h1": {
+          "entry_vaddr": "0x1770",
+          "gate_store_vaddr": "0x160a",
+          "witness_hex": "61a57ca867b5e4435afdd38b94229332"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s11/crash.casrep"
+    },
+    {
+      "id": "v9_gate_s12",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 12,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v9/v9_gate_s12/oracle.so",
+      "oracle_sha256": "25c4cf002e3731d57fb370bdfbc0bc83d75ec6ed3eaa807e360d0bf430344690",
+      "model": "eval/out/v9/v9_gate_s12/libv9_gate_s12.so",
+      "model_sha256": "153cc6c41b178cf2bb79d12128c1ac514d3ba85c94e64876be0e6e4cf3688691",
+      "lib": "eval/out/v9/v9_gate_s12/libv9_gate_s12.so",
+      "lib_sha256": "153cc6c41b178cf2bb79d12128c1ac514d3ba85c94e64876be0e6e4cf3688691",
+      "function_ea": "0x17f0",
+      "gate_ea": "0x1688",
+      "gate_function_ea": "0x1630",
+      "callers": [
+        "0x1800"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6996,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x168a",
+          "call_site_ea": "0x16ac",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1688",
+          "witness_hex": "779c31373fad8f05cae6eb3f2fa6ae5c"
+        },
+        "h1": {
+          "entry_vaddr": "0x17f0",
+          "gate_store_vaddr": "0x168a",
+          "witness_hex": "779c31373fad8f05cae6eb3f2fa6ae5c"
+        }
+      },
+      "casrep": "eval/out/v9/v9_gate_s12/crash.casrep"
+    }
+  ]
+}

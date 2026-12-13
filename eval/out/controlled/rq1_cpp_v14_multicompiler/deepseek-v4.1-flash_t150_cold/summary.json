@@ -1,0 +1,97 @@
+{
+  "suite": "rq1_cpp_v14_multicompiler",
+  "agent_host": "pi --print --mode json inside symmetric Linux bwrap (RO /, masked ground truth)",
+  "model_alias": "deepseek-v4.1-flash",
+  "model_uid": "commandcode/deepseek/deepseek-v4.1-flash",
+  "model_label": "DeepSeek V4.1 Flash",
+  "cold_idb": true,
+  "timeout_s": 150,
+  "compactions": 1,
+  "run_id": null,
+  "corpus_sha256": "1861cb94a51e584ec813fdfbd2ab96c458deb12e8a5a0aab31d6d9730a3721fc",
+  "n": 12,
+  "arms": {
+    "bare_bwrap": {
+      "completed": 12,
+      "exact": 3,
+      "rate": 0.25,
+      "mean_jaccard": 0.2944,
+      "timeouts": 7,
+      "median_wall_s": 150.0,
+      "iqr_wall_s": [
+        107.79,
+        150.0
+      ],
+      "median_tokens_all": 448340.5,
+      "median_tokens_nontimeout": 326124.0,
+      "total_tokens_sum": 4975593,
+      "total_estimated_cost_usd": 0.4909
+    },
+    "bpp_cold_bwrap": {
+      "completed": 12,
+      "exact": 12,
+      "rate": 1.0,
+      "mean_jaccard": 1.0,
+      "timeouts": 0,
+      "median_wall_s": 15.99,
+      "iqr_wall_s": [
+        10.5,
+        21.59
+      ],
+      "median_tokens_all": 78226.0,
+      "median_tokens_nontimeout": 78226.0,
+      "total_tokens_sum": 998958,
+      "total_estimated_cost_usd": 0.1058
+    }
+  },
+  "by_kind": {
+    "callers": {
+      "bare_bwrap": {
+        "n": 4,
+        "exact": 2
+      },
+      "bpp_cold_bwrap": {
+        "n": 4,
+        "exact": 4
+      }
+    },
+    "reach": {
+      "bare_bwrap": {
+        "n": 8,
+        "exact": 1
+      },
+      "bpp_cold_bwrap": {
+        "n": 8,
+        "exact": 8
+      }
+    }
+  },
+  "by_group": {
+    "g++": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 1
+      },
+      "bpp_cold_bwrap": {
+        "n": 6,
+        "exact": 6
+      }
+    },
+    "clang++": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 2
+      },
+      "bpp_cold_bwrap": {
+        "n": 6,
+        "exact": 6
+      }
+    }
+  },
+  "paired_bpp_vs_bare": {
+    "n_paired": 12,
+    "bpp_wins": 9,
+    "bare_wins": 0,
+    "exact_mcnemar_p": 0.00390625
+  }
+}

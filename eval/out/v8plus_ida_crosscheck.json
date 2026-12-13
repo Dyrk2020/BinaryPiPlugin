@@ -1,0 +1,1530 @@
+{
+ "schema": "pi.eval.v8plus_ida_crosscheck/1",
+ "note": "IDA answers are a second opinion only; corpus truth comes from eval/truth_dwarf.py.  'shipped_tool' is what an arm gets from graph.py's public callers/reach/xrefs/depth.  'literal' rebuilds the edge set from graph.py's own edge primitive over IDA's function list, 'thunk_resolved' adds thunk following on top, and 'fde_normalized' is this builder's independent scan (own FDE/PLT/thunk model, and it keeps indirect targets that only a value analysis resolved, which the shipped tool deliberately drops).",
+ "binaries": [
+  {
+   "id": "qemu_aarch64",
+   "binary_path": "eval/targets_v8plus/qemu_aarch64.stripped",
+   "ida_functions": 14207,
+   "truth_functions": 15928,
+   "ida_thunks": 495,
+   "boundaries": {
+    "fde_starts": 15928,
+    "ida_functions": 14207,
+    "fde_merged_into_ida_function": 2649,
+    "fde_absent_from_ida": 0,
+    "ida_only_function_starts": 928,
+    "samples": {
+     "merged": [
+      "0x71c80",
+      "0x71ca0",
+      "0x71cfe",
+      "0x71d1d",
+      "0x71d3c",
+      "0x71d5b",
+      "0x71db8",
+      "0x71e15"
+     ],
+     "absent": [],
+     "ida_only": [
+      "0x70000",
+      "0x70020",
+      "0x70030",
+      "0x70040",
+      "0x70050",
+      "0x70060",
+      "0x70070",
+      "0x70080"
+     ]
+    }
+   },
+   "fde_edge_discovery": {
+    "edges": 48243,
+    "self_recursive_or_intra_fde": 82,
+    "site_outside_fde_table": 1,
+    "site_undecodable": 1149,
+    "xref_indirect_resolved": 323,
+    "xref_target_outside_fde_table": 474
+   },
+   "by_kind": {
+    "callers": {
+     "targets": 2,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 1
+    },
+    "depth_count": {
+     "targets": 1,
+     "exact_literal": 0,
+     "exact_thunk_resolved": 0,
+     "exact_fde_normalized": 0,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 0
+    },
+    "reach": {
+     "targets": 2,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 1
+    },
+    "xrefs": {
+     "targets": 1,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 1,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 1
+    }
+   },
+   "targets": [
+    {
+     "id": "v8p_qemu_aarch64_callers_d1a80",
+     "kind": "callers",
+     "sizes": {
+      "truth": 221,
+      "literal": 220,
+      "thunk_resolved": 220,
+      "fde_normalized": 221
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x18a430",
+         "name": "loc_18A430"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x18a430",
+         "name": "loc_18A430"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_qemu_aarch64_callers_29dcc0",
+     "kind": "callers",
+     "sizes": {
+      "truth": 204,
+      "literal": 204,
+      "thunk_resolved": 204,
+      "fde_normalized": 204
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_qemu_aarch64_reach_1c0da0_k2",
+     "kind": "reach",
+     "sizes": {
+      "truth": 361,
+      "literal": 361,
+      "thunk_resolved": 361,
+      "fde_normalized": 361
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_qemu_aarch64_reach_3a5450_k3",
+     "kind": "reach",
+     "sizes": {
+      "truth": 346,
+      "literal": 336,
+      "thunk_resolved": 336,
+      "fde_normalized": 346
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 10,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x1046b0",
+         "name": "loc_1046B0"
+        },
+        {
+         "ea": "0x107790",
+         "name": "loc_107790"
+        },
+        {
+         "ea": "0x15a620",
+         "name": "loc_15A620"
+        },
+        {
+         "ea": "0x358660",
+         "name": "loc_358660"
+        },
+        {
+         "ea": "0x3844c0",
+         "name": null
+        },
+        {
+         "ea": "0x384f00",
+         "name": null
+        },
+        {
+         "ea": "0x384ff0",
+         "name": null
+        },
+        {
+         "ea": "0x3a2730",
+         "name": null
+        },
+        {
+         "ea": "0x3acfe0",
+         "name": null
+        },
+        {
+         "ea": "0x3acff0",
+         "name": "loc_3ACFF0"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 10,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x1046b0",
+         "name": "loc_1046B0"
+        },
+        {
+         "ea": "0x107790",
+         "name": "loc_107790"
+        },
+        {
+         "ea": "0x15a620",
+         "name": "loc_15A620"
+        },
+        {
+         "ea": "0x358660",
+         "name": "loc_358660"
+        },
+        {
+         "ea": "0x3844c0",
+         "name": null
+        },
+        {
+         "ea": "0x384f00",
+         "name": null
+        },
+        {
+         "ea": "0x384ff0",
+         "name": null
+        },
+        {
+         "ea": "0x3a2730",
+         "name": null
+        },
+        {
+         "ea": "0x3acfe0",
+         "name": null
+        },
+        {
+         "ea": "0x3acff0",
+         "name": "loc_3ACFF0"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_qemu_aarch64_xrefs_405020",
+     "kind": "xrefs",
+     "sizes": {
+      "truth": 337,
+      "literal": 337,
+      "thunk_resolved": 337,
+      "fde_normalized": 337
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_qemu_aarch64_depth_5",
+     "kind": "depth_count",
+     "sizes": {
+      "truth": 98,
+      "literal": 130,
+      "thunk_resolved": 170,
+      "fde_normalized": 171
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": false,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "thunk_resolved": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "fde_normalized": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "shipped_tool": {
+       "tool_only": null,
+       "truth_only": null
+      }
+     },
+     "tool_matches_scan": false
+    }
+   ]
+  },
+  {
+   "id": "libzstd",
+   "binary_path": "eval/targets_v8plus/libzstd.stripped",
+   "ida_functions": 853,
+   "truth_functions": 610,
+   "ida_thunks": 224,
+   "boundaries": {
+    "fde_starts": 610,
+    "ida_functions": 853,
+    "fde_merged_into_ida_function": 9,
+    "fde_absent_from_ida": 0,
+    "ida_only_function_starts": 252,
+    "samples": {
+     "merged": [
+      "0x8e00",
+      "0x8e0a",
+      "0x8e16",
+      "0x8e22",
+      "0x8ff3",
+      "0x908e",
+      "0x946e",
+      "0x9585"
+     ],
+     "absent": [],
+     "ida_only": [
+      "0x8000",
+      "0x8020",
+      "0x8030",
+      "0x8040",
+      "0x8050",
+      "0x8060",
+      "0x8070",
+      "0x8080"
+     ]
+    }
+   },
+   "fde_edge_discovery": {
+    "edges": 2179,
+    "self_recursive_or_intra_fde": 3,
+    "site_outside_fde_table": 203,
+    "site_undecodable": 7,
+    "xref_indirect_resolved": 8,
+    "xref_target_outside_fde_table": 31
+   },
+   "by_kind": {
+    "callers": {
+     "targets": 2,
+     "exact_literal": 2,
+     "exact_thunk_resolved": 2,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 2
+    },
+    "depth_count": {
+     "targets": 1,
+     "exact_literal": 0,
+     "exact_thunk_resolved": 0,
+     "exact_fde_normalized": 0,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 0
+    },
+    "reach": {
+     "targets": 2,
+     "exact_literal": 2,
+     "exact_thunk_resolved": 2,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 2
+    },
+    "xrefs": {
+     "targets": 1,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 1,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 1
+    }
+   },
+   "targets": [
+    {
+     "id": "v8p_libzstd_callers_1aee0",
+     "kind": "callers",
+     "sizes": {
+      "truth": 12,
+      "literal": 12,
+      "thunk_resolved": 12,
+      "fde_normalized": 12
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_libzstd_callers_7ecd0",
+     "kind": "callers",
+     "sizes": {
+      "truth": 8,
+      "literal": 8,
+      "thunk_resolved": 8,
+      "fde_normalized": 8
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_libzstd_reach_1aa10_k3",
+     "kind": "reach",
+     "sizes": {
+      "truth": 44,
+      "literal": 44,
+      "thunk_resolved": 44,
+      "fde_normalized": 44
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_libzstd_reach_1ba80_k3",
+     "kind": "reach",
+     "sizes": {
+      "truth": 17,
+      "literal": 17,
+      "thunk_resolved": 17,
+      "fde_normalized": 17
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_libzstd_xrefs_9dbe0",
+     "kind": "xrefs",
+     "sizes": {
+      "truth": 8,
+      "literal": 8,
+      "thunk_resolved": 8,
+      "fde_normalized": 8
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_libzstd_depth_9",
+     "kind": "depth_count",
+     "sizes": {
+      "truth": 26,
+      "literal": 46,
+      "thunk_resolved": 47,
+      "fde_normalized": 46
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": false,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "thunk_resolved": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "fde_normalized": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "shipped_tool": {
+       "tool_only": null,
+       "truth_only": null
+      }
+     },
+     "tool_matches_scan": false
+    }
+   ]
+  },
+  {
+   "id": "libsqlite3",
+   "binary_path": "eval/targets_v8plus/libsqlite3.stripped",
+   "ida_functions": 1813,
+   "truth_functions": 1619,
+   "ida_thunks": 182,
+   "boundaries": {
+    "fde_starts": 1619,
+    "ida_functions": 1813,
+    "fde_merged_into_ida_function": 56,
+    "fde_absent_from_ida": 0,
+    "ida_only_function_starts": 250,
+    "samples": {
+     "merged": [
+      "0xfb40",
+      "0xfb4a",
+      "0xfb54",
+      "0xfb5e",
+      "0xfb67",
+      "0xfb71",
+      "0xfb7b",
+      "0xfb85"
+     ],
+     "absent": [],
+     "ida_only": [
+      "0xf000",
+      "0xf020",
+      "0xf030",
+      "0xf040",
+      "0xf050",
+      "0xf060",
+      "0xf070",
+      "0xf080"
+     ]
+    }
+   },
+   "fde_edge_discovery": {
+    "edges": 11076,
+    "self_recursive_or_intra_fde": 115,
+    "site_outside_fde_table": 136,
+    "site_undecodable": 37,
+    "xref_indirect_resolved": 5,
+    "xref_target_outside_fde_table": 74
+   },
+   "by_kind": {
+    "callers": {
+     "targets": 2,
+     "exact_literal": 0,
+     "exact_thunk_resolved": 0,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 0
+    },
+    "depth_count": {
+     "targets": 1,
+     "exact_literal": 0,
+     "exact_thunk_resolved": 0,
+     "exact_fde_normalized": 0,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 0
+    },
+    "reach": {
+     "targets": 2,
+     "exact_literal": 0,
+     "exact_thunk_resolved": 0,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 0
+    },
+    "xrefs": {
+     "targets": 1,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 1,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 1
+    }
+   },
+   "targets": [
+    {
+     "id": "v8p_libsqlite3_callers_14b90",
+     "kind": "callers",
+     "sizes": {
+      "truth": 93,
+      "literal": 92,
+      "thunk_resolved": 92,
+      "fde_normalized": 93
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_libsqlite3_callers_16e50",
+     "kind": "callers",
+     "sizes": {
+      "truth": 153,
+      "literal": 152,
+      "thunk_resolved": 152,
+      "fde_normalized": 153
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_libsqlite3_reach_32bd0_k3",
+     "kind": "reach",
+     "sizes": {
+      "truth": 298,
+      "literal": 296,
+      "thunk_resolved": 296,
+      "fde_normalized": 298
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 2,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x42ec0",
+         "name": "loc_42EC0"
+        },
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 2,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x42ec0",
+         "name": "loc_42EC0"
+        },
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_libsqlite3_reach_4abb0_k3",
+     "kind": "reach",
+     "sizes": {
+      "truth": 304,
+      "literal": 300,
+      "thunk_resolved": 300,
+      "fde_normalized": 304
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 4,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        },
+        {
+         "ea": "0x8a530",
+         "name": "sqlite3_close"
+        },
+        {
+         "ea": "0x8a540",
+         "name": "sqlite3_close_v2"
+        },
+        {
+         "ea": "0x8e010",
+         "name": "loc_8E010"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 4,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x8a230",
+         "name": "loc_8A230"
+        },
+        {
+         "ea": "0x8a530",
+         "name": "sqlite3_close"
+        },
+        {
+         "ea": "0x8a540",
+         "name": "sqlite3_close_v2"
+        },
+        {
+         "ea": "0x8e010",
+         "name": "loc_8E010"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_libsqlite3_xrefs_ef380",
+     "kind": "xrefs",
+     "sizes": {
+      "truth": 49,
+      "literal": 49,
+      "thunk_resolved": 49,
+      "fde_normalized": 49
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_libsqlite3_depth_4",
+     "kind": "depth_count",
+     "sizes": {
+      "truth": 142,
+      "literal": 156,
+      "thunk_resolved": 157,
+      "fde_normalized": 157
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": false,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "thunk_resolved": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "fde_normalized": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "shipped_tool": {
+       "tool_only": null,
+       "truth_only": null
+      }
+     },
+     "tool_matches_scan": false
+    }
+   ]
+  },
+  {
+   "id": "sqlite3",
+   "binary_path": "eval/targets_v8plus/sqlite3.stripped",
+   "ida_functions": 2218,
+   "truth_functions": 2121,
+   "ida_thunks": 106,
+   "boundaries": {
+    "fde_starts": 2121,
+    "ida_functions": 2218,
+    "fde_merged_into_ida_function": 129,
+    "fde_absent_from_ida": 0,
+    "ida_only_function_starts": 226,
+    "samples": {
+     "merged": [
+      "0xe680",
+      "0xe6be",
+      "0xe73d",
+      "0xe75c",
+      "0xe77b",
+      "0xe79a",
+      "0xe7b9",
+      "0xe7d8"
+     ],
+     "absent": [],
+     "ida_only": [
+      "0xe000",
+      "0xe020",
+      "0xe030",
+      "0xe040",
+      "0xe050",
+      "0xe060",
+      "0xe070",
+      "0xe080"
+     ]
+    }
+   },
+   "fde_edge_discovery": {
+    "edges": 15436,
+    "self_recursive_or_intra_fde": 125,
+    "site_outside_fde_table": 1,
+    "site_undecodable": 92,
+    "xref_indirect_resolved": 6,
+    "xref_target_outside_fde_table": 127
+   },
+   "by_kind": {
+    "callers": {
+     "targets": 2,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 1
+    },
+    "depth_count": {
+     "targets": 1,
+     "exact_literal": 0,
+     "exact_thunk_resolved": 0,
+     "exact_fde_normalized": 1,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 0
+    },
+    "reach": {
+     "targets": 2,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 2,
+     "exact_shipped_tool": 2,
+     "tool_consistent": 1
+    },
+    "xrefs": {
+     "targets": 1,
+     "exact_literal": 1,
+     "exact_thunk_resolved": 1,
+     "exact_fde_normalized": 1,
+     "exact_shipped_tool": 1,
+     "tool_consistent": 1
+    }
+   },
+   "targets": [
+    {
+     "id": "v8p_sqlite3_callers_4edf0",
+     "kind": "callers",
+     "sizes": {
+      "truth": 263,
+      "literal": 262,
+      "thunk_resolved": 262,
+      "fde_normalized": 263
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0xade30",
+         "name": "loc_ADE30"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 1,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0xade30",
+         "name": "loc_ADE30"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_sqlite3_callers_57570",
+     "kind": "callers",
+     "sizes": {
+      "truth": 35,
+      "literal": 35,
+      "thunk_resolved": 35,
+      "fde_normalized": 35
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_sqlite3_reach_57040_k2",
+     "kind": "reach",
+     "sizes": {
+      "truth": 233,
+      "literal": 233,
+      "thunk_resolved": 233,
+      "fde_normalized": 233
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_sqlite3_reach_77ba0_k3",
+     "kind": "reach",
+     "sizes": {
+      "truth": 320,
+      "literal": 317,
+      "thunk_resolved": 317,
+      "fde_normalized": 320
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 3,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x34930",
+         "name": null
+        },
+        {
+         "ea": "0x79310",
+         "name": "loc_79310"
+        },
+        {
+         "ea": "0xade30",
+         "name": "loc_ADE30"
+        }
+       ]
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 3,
+       "tool_only": [],
+       "truth_only": [
+        {
+         "ea": "0x34930",
+         "name": null
+        },
+        {
+         "ea": "0x79310",
+         "name": "loc_79310"
+        },
+        {
+         "ea": "0xade30",
+         "name": "loc_ADE30"
+        }
+       ]
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": false
+    },
+    {
+     "id": "v8p_sqlite3_xrefs_142ce0",
+     "kind": "xrefs",
+     "sizes": {
+      "truth": 41,
+      "literal": 41,
+      "thunk_resolved": 41,
+      "fde_normalized": 41
+     },
+     "exact": {
+      "literal": true,
+      "thunk_resolved": true,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "thunk_resolved": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "fde_normalized": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      },
+      "shipped_tool": {
+       "tool_only_count": 0,
+       "truth_only_count": 0,
+       "tool_only": [],
+       "truth_only": []
+      }
+     },
+     "tool_matches_scan": true
+    },
+    {
+     "id": "v8p_sqlite3_depth_8",
+     "kind": "depth_count",
+     "sizes": {
+      "truth": 190,
+      "literal": 180,
+      "thunk_resolved": 180,
+      "fde_normalized": 190
+     },
+     "exact": {
+      "literal": false,
+      "thunk_resolved": false,
+      "fde_normalized": true,
+      "shipped_tool": true
+     },
+     "residuals": {
+      "literal": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "thunk_resolved": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "fde_normalized": {
+       "tool_only": null,
+       "truth_only": null
+      },
+      "shipped_tool": {
+       "tool_only": null,
+       "truth_only": null
+      }
+     },
+     "tool_matches_scan": false
+    }
+   ]
+  }
+ ]
+}

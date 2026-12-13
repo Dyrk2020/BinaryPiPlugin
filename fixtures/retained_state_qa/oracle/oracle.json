@@ -1,0 +1,17 @@
+{
+  "binary_sha256": "40832daa5a7d3bd8fb67f160fdd2765cd216440a830a411122bf5905bb11b897",
+  "oracle_elf_sha256": "2366454e8cf321912c51b699d053b717a153b75e9176b4d6eb008dd448513916",
+  "symbols": {
+    "check_header": "0x4011c0",
+    "g_accum": "0x404050",
+    "g_req_count": "0x40404c",
+    "handle_frame": "0x4011f0",
+    "main": "0x401070"
+  },
+  "true_mask": "0x3ff",
+  "undiscriminated_probe_inputs": [
+    "0x00000040",
+    "0x00000080"
+  ],
+  "discriminating_probe_input_withheld": "0x00000180"
+}

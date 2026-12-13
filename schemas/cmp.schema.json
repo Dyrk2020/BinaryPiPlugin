@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pi.cmp/1",
+  "title": "pi.cmp/1 - runtime compare operands captured via LD_PRELOAD interposer",
+  "description": "Aggregated libc boundary comparisons (memcmp, strcmp, strncmp, strcasecmp, strncasecmp) with ASLR load-bias rebasing onto static IDA effective addresses and bounded hex/ASCII operand samples.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "prov",
+    "trust",
+    "source",
+    "log_executable",
+    "load_bias",
+    "provenance_verified",
+    "pairs",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pi.cmp/1"
+    },
+    "prov": {
+      "$ref": "#/definitions/prov"
+    },
+    "trust": {
+      "const": "untrusted-target-data"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "log_executable": {
+      "type": ["string", "null"]
+    },
+    "load_bias": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/address"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "runs_observed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "provenance_verified": {
+      "type": "boolean"
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fn",
+          "pc",
+          "ea",
+          "lens",
+          "n",
+          "samples"
+        ],
+        "properties": {
+          "fn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pc": {
+            "$ref": "#/definitions/address"
+          },
+          "ea": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/address"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lens": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "a",
+                "b",
+                "a_ascii",
+                "b_ascii",
+                "len",
+                "ret",
+                "count"
+              ],
+              "properties": {
+                "a": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]*$"
+                },
+                "b": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]*$"
+                },
+                "a_ascii": {
+                  "type": "string"
+                },
+                "b_ascii": {
+                  "type": "string"
+                },
+                "len": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ret": {
+                  "type": "integer"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]+$"
+    },
+    "prov": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "binary_sha256",
+        "idb",
+        "ir"
+      ],
+      "properties": {
+        "binary_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "idb": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ir": {
+          "const": "hexrays-9.4"
+        },
+        "idb_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "func_epoch": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "ea": {
+          "$ref": "#/definitions/address"
+        },
+        "ida_imagebase": {
+          "$ref": "#/definitions/address"
+        },
+        "pie": {
+          "type": "boolean"
+        },
+        "maturity": {
+          "type": ["string", "integer"]
+        },
+        "runtime": {
+          "type": ["string", "integer"]
+        }
+      }
+    }
+  }
+}

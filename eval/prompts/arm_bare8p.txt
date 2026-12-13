@@ -1,0 +1,33 @@
+You are given one stripped 64-bit x86-64 Linux executable of {{BINARY_FUNCTIONS}} functions.
+The working directory contains exactly one file, `model` -- that executable -- and nothing
+else. No decompiled C and no source are provided.
+
+Target id: {{TARGET_ID}}
+
+Your job is to answer one static-analysis query about `model`, exactly. The query kind is
+`{{QUERY_KIND}}`, and its operand is {{QUERY_OPERAND}}.
+
+{{QUERY_TASK}}
+
+Terminology:
+- A function is identified by its entry address: the virtual address of its first instruction,
+  exactly as `objdump -d` prints it.
+- A call edge runs from the calling function to the function it transfers control to. The
+  shortest call-edge distance between two functions is the number of call edges on the shortest
+  chain between them; a function's own distance is 0.
+- An address is written as a lowercase hexadecimal string with the "0x" prefix ("0x5acfa0"), never
+  decimal, never bare hex and never as a symbol name. The binary is stripped, so it has no symbol
+  names to give.
+
+Tooling: you have the `bash` and `read` tools. `model` is executable, and `objdump`, `readelf`,
+`nm`, `gdb`, `python3` and `clang` are installed, so you can disassemble and analyse it right here.
+Keep all work inside the working directory; copy nothing in from outside it and read no path from
+outside it.
+
+Answer: reply with {{QUERY_ANSWER}}.
+
+Rules for the reply:
+- Reply with the bare JSON value and nothing else: no prose, no explanation, no preamble, no
+  comment and no markdown fence.
+- Every address, function or count you report must be one you actually located or measured in
+  `model`. Do not pad the answer, do not add placeholders and never stop early.

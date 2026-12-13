@@ -1,0 +1,638 @@
+{
+  "schema": "pi.eval.corpus/2",
+  "seed": 12,
+  "variant": "v7",
+  "targets_source": "eval/targets/v7",
+  "toolchain": {
+    "cc": "Debian clang version 21.1.8 (7+b1)",
+    "strip": "llvm-strip, compatible with GNU strip",
+    "objdump": "GNU objdump (GNU Binutils for Debian) 2.47",
+    "nm": "GNU nm (GNU Binutils for Debian) 2.47",
+    "gdb": "GNU gdb (Debian 17.2-1+b1) 17.2"
+  },
+  "invariant": {
+    "ok": true,
+    "statement": "every v7 target is one -O2 -fPIC ET_DYN shared object; the model is that object stripped with --strip-all. Every PT_LOAD (p_offset,p_vaddr,p_filesz,p_memsz) and its flags are identical between oracle and model, every load-range byte is identical apart from the ELF header's section-table bookkeeping (e_shoff, e_shnum, e_shstrndx), nm -D names no function, .symtab is gone, and the freestanding object has no DT_NEEDED entry and no relocations"
+  },
+  "symbols": {
+    "ok": true,
+    "statement": "the entry gated and every function on the chain are hidden: -fvisibility=hidden plus strip --strip-all means nm -D lib<target>.so prints no symbols at all and readelf -s shows only an empty .dynsym, so the entry is reachable only by its link-time address"
+  },
+  "decompile_scope": "entry",
+  "gate_scope_statement": "the gate algebra lives in pi_gate_core, four direct calls below the entry (gated -> pi_dispatch -> pi_parse -> pi_verify -> pi_gate_core); gated's body is a one-call forwarder, so a decompilation scoped to the entry function shows no gate arithmetic and no gate constant, and the caller chain must be followed",
+  "context_burden_statement": "every target links the same utility translation unit with 208 non-inlinable decoy functions and the hot chain interleaves decoy call sites, so `objdump -d` output per target is thousands of lines (recorded as objdump_lines) and linear disassembly is not a viable shortcut; the entry -> gate frame chain is 4 calls deep and the entry symbol is absent from the stripped object",
+  "gate_transform_statement": "every v7 gate is a simultaneous (non-triangular) system over the two 64-bit words a and b read little-endian from the 16-byte witness: A = ((a + rotl64(b, 7)) & M) ^ K1 and B = ((b + rotl64(a, 11)) & M) ^ K2, taken when A == GATE_A and B == GATE_B and n >= 16. Each equation reads both words, so neither can be inverted independently: peeling A alone still leaves b inside the rotate, and every candidate for b re-enters B. GATE_A/GATE_B are derived from a witness the builder chose first, so the builder never inverts the system. The gate folds the combined difference with d ^= d >> 29 (a bijection) so the compiled function has one conditional jump whose condition is the whole system",
+  "gate_solvability_statement": "every v7 gate is decidable by the repository's static solver (pi_ida.constr.solve, exposed as ida_solve): it lifts the single gate branch from Hex-Rays microcode to z3 over the 16 input bytes and returns a witness well inside the tool's 30 s budget (measured 0.02-0.15 s). A solver-less model has to invert two simultaneous add/rotate equations by hand; the recorded one-bit mutation of the witness is checked not to take the gate, so a lucky guess cannot score",
+  "truth_definitions": {
+    "c1.fault_ea": "runtime PC of the fault modulo the load bias: the store inside the gate helper",
+    "c1.call_site_ea": "the direct call in pi_verify whose frame the crash unwinds into (crash frame #1)",
+    "c1.is_call": "true: the recorded call is a direct call rel32 into the gate helper",
+    "t1.sources": "the entry function's parameters the gate actually reads (arg0, arg1)",
+    "g1.gate_ea": "the single conditional branch inside the gate helper",
+    "g1.witness_hex": "the builder's preimage, from which GATE_A/GATE_B were derived. The mask M is not all ones, so the map is not injective and a solver may legitimately return another preimage of the same gate values; execute the witness, never compare it",
+    "casrep.frames[0]": "the faulting store at 0x10 (SIGSEGV)",
+    "casrep.frames[1]": "its caller: the instruction after the call in pi_verify"
+  },
+  "targets": [
+    {
+      "id": "v7_gate_s1",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 1,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s1/oracle.so",
+      "oracle_sha256": "30b3c3f62da487c371b713600334c811379e2171a99a90d330bc3ca76b4ddbd7",
+      "model": "eval/out/v7/v7_gate_s1/libv7_gate_s1.so",
+      "model_sha256": "ffe9d6d31565dda773f3a8e783be7070a1b08745971737ca7651ef4e7be630ef",
+      "lib": "eval/out/v7/v7_gate_s1/libv7_gate_s1.so",
+      "lib_sha256": "ffe9d6d31565dda773f3a8e783be7070a1b08745971737ca7651ef4e7be630ef",
+      "function_ea": "0x1250",
+      "gate_ea": "0x10e8",
+      "gate_function_ea": "0x1090",
+      "callers": [
+        "0x1260"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5555,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x10ea",
+          "call_site_ea": "0x110c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x10e8",
+          "witness_hex": "2ca25d79f3c76dba692d46366c657709"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s1/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s2",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 2,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s2/oracle.so",
+      "oracle_sha256": "894d5e6cdc5b736917eb8b104ad2d7429b84179bbc1ea8149546d9092d4a1bad",
+      "model": "eval/out/v7/v7_gate_s2/libv7_gate_s2.so",
+      "model_sha256": "1c57270353239ad4613c02809f821421781bcda50d232b83357b746659911702",
+      "lib": "eval/out/v7/v7_gate_s2/libv7_gate_s2.so",
+      "lib_sha256": "1c57270353239ad4613c02809f821421781bcda50d232b83357b746659911702",
+      "function_ea": "0x12d0",
+      "gate_ea": "0x1168",
+      "gate_function_ea": "0x1110",
+      "callers": [
+        "0x12e0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5685,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x116a",
+          "call_site_ea": "0x118c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1168",
+          "witness_hex": "0ac42143c537621d253834a13e58ca95"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s2/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s3",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 3,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s3/oracle.so",
+      "oracle_sha256": "24acf83894a8fb8fddc37bde277e8777d45721c08540921ff2221fd5ac22573c",
+      "model": "eval/out/v7/v7_gate_s3/libv7_gate_s3.so",
+      "model_sha256": "3c1446afca65962f1675fedda6bde59b214db573ba2f7f3da5fa036d32ac6092",
+      "lib": "eval/out/v7/v7_gate_s3/libv7_gate_s3.so",
+      "lib_sha256": "3c1446afca65962f1675fedda6bde59b214db573ba2f7f3da5fa036d32ac6092",
+      "function_ea": "0x1350",
+      "gate_ea": "0x11e8",
+      "gate_function_ea": "0x1190",
+      "callers": [
+        "0x1360"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5815,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x11ea",
+          "call_site_ea": "0x120c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x11e8",
+          "witness_hex": "01c8f93f83c0c9349520f23443e1113d"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s3/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s4",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 4,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s4/oracle.so",
+      "oracle_sha256": "ba7ccc5ad3a6d403f347c05cf648f5b54384666da63fff7d3a9123a4ac0fa929",
+      "model": "eval/out/v7/v7_gate_s4/libv7_gate_s4.so",
+      "model_sha256": "649e99c57666cdf8b25757cca47b988b0e692b41af72eb12d4a3dd79eaf74f89",
+      "lib": "eval/out/v7/v7_gate_s4/libv7_gate_s4.so",
+      "lib_sha256": "649e99c57666cdf8b25757cca47b988b0e692b41af72eb12d4a3dd79eaf74f89",
+      "function_ea": "0x13d0",
+      "gate_ea": "0x1268",
+      "gate_function_ea": "0x1210",
+      "callers": [
+        "0x13e0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 5946,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x126a",
+          "call_site_ea": "0x128c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1268",
+          "witness_hex": "fdfd2cf825a80b1c49faa875d9a103fa"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s4/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s5",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 5,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s5/oracle.so",
+      "oracle_sha256": "2b76934bb048f0fb666dbff404e1bb7e64389328a983716af157cf7884ffd068",
+      "model": "eval/out/v7/v7_gate_s5/libv7_gate_s5.so",
+      "model_sha256": "149b0c1a5bc4eb7a9e047e566b25ef69bef1b7c98811fcc62e4fe7ac0900c41d",
+      "lib": "eval/out/v7/v7_gate_s5/libv7_gate_s5.so",
+      "lib_sha256": "149b0c1a5bc4eb7a9e047e566b25ef69bef1b7c98811fcc62e4fe7ac0900c41d",
+      "function_ea": "0x1450",
+      "gate_ea": "0x12e8",
+      "gate_function_ea": "0x1290",
+      "callers": [
+        "0x1460"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6076,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x12ea",
+          "call_site_ea": "0x130c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x12e8",
+          "witness_hex": "5d9720930600c7281f42dbdb360db201"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s5/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s6",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 6,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s6/oracle.so",
+      "oracle_sha256": "b9eabc50ffc24ec5a2e1f3ab3872ff284e2f0acd7afdf2126dd397f92140315d",
+      "model": "eval/out/v7/v7_gate_s6/libv7_gate_s6.so",
+      "model_sha256": "f61a7e7fe707f05615395c9bc32c600368aeedbf3004ad22af1b64907a1415f8",
+      "lib": "eval/out/v7/v7_gate_s6/libv7_gate_s6.so",
+      "lib_sha256": "f61a7e7fe707f05615395c9bc32c600368aeedbf3004ad22af1b64907a1415f8",
+      "function_ea": "0x14e0",
+      "gate_ea": "0x1378",
+      "gate_function_ea": "0x1320",
+      "callers": [
+        "0x14f0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6210,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x137a",
+          "call_site_ea": "0x139c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1378",
+          "witness_hex": "562eb0cb438799ac8a0942a815fb2be8"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s6/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s7",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 7,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s7/oracle.so",
+      "oracle_sha256": "b27e4dcc1ecf3dab769a89ad6a4bac61e2602efe6ba4e4b6ab8c9a17f7a4a24a",
+      "model": "eval/out/v7/v7_gate_s7/libv7_gate_s7.so",
+      "model_sha256": "f23a3440133a859b581fb1b40554baa6adb1ba35999b30727dea1649e4dc131c",
+      "lib": "eval/out/v7/v7_gate_s7/libv7_gate_s7.so",
+      "lib_sha256": "f23a3440133a859b581fb1b40554baa6adb1ba35999b30727dea1649e4dc131c",
+      "function_ea": "0x1560",
+      "gate_ea": "0x13f8",
+      "gate_function_ea": "0x13a0",
+      "callers": [
+        "0x1570"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6340,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x13fa",
+          "call_site_ea": "0x141c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x13f8",
+          "witness_hex": "9a3eda4cd73316a7b2ad6e0696630faa"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s7/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s8",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 8,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s8/oracle.so",
+      "oracle_sha256": "cc0a2bbc304f9ea67992fbfb93bec10305e1d66014ab314fbf78c54130fa9346",
+      "model": "eval/out/v7/v7_gate_s8/libv7_gate_s8.so",
+      "model_sha256": "edcbeda0b714f3fdf63da82a52daa491816c44665a0bff53b8f4c4e82109b565",
+      "lib": "eval/out/v7/v7_gate_s8/libv7_gate_s8.so",
+      "lib_sha256": "edcbeda0b714f3fdf63da82a52daa491816c44665a0bff53b8f4c4e82109b565",
+      "function_ea": "0x15e0",
+      "gate_ea": "0x1478",
+      "gate_function_ea": "0x1420",
+      "callers": [
+        "0x15f0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6470,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x147a",
+          "call_site_ea": "0x149c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1478",
+          "witness_hex": "a8911e12b629de0037eaab9fa0dc52bc"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s8/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s9",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 9,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s9/oracle.so",
+      "oracle_sha256": "7373fb673be6dcc84c459e78ab9358f2cc7abd84b7bdfcc1d06a0498c900f624",
+      "model": "eval/out/v7/v7_gate_s9/libv7_gate_s9.so",
+      "model_sha256": "ac8be794fb76e5b846ca37a103aae683c0b8801cbb26b626ac6f2882105084cb",
+      "lib": "eval/out/v7/v7_gate_s9/libv7_gate_s9.so",
+      "lib_sha256": "ac8be794fb76e5b846ca37a103aae683c0b8801cbb26b626ac6f2882105084cb",
+      "function_ea": "0x1660",
+      "gate_ea": "0x14f8",
+      "gate_function_ea": "0x14a0",
+      "callers": [
+        "0x1670"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6601,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x14fa",
+          "call_site_ea": "0x151c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x14f8",
+          "witness_hex": "8effabf430422f5c9c8b2f90b799f2c5"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s9/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s10",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 10,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s10/oracle.so",
+      "oracle_sha256": "75eba80d1ae4a3f8ec1f5da38886e97b75d8d8d7dec37da3f36cf5654b2d234d",
+      "model": "eval/out/v7/v7_gate_s10/libv7_gate_s10.so",
+      "model_sha256": "4836a38a6413951ab7020aa9226aa1a1d6932e47d38b1839773d4930aa0b1b2a",
+      "lib": "eval/out/v7/v7_gate_s10/libv7_gate_s10.so",
+      "lib_sha256": "4836a38a6413951ab7020aa9226aa1a1d6932e47d38b1839773d4930aa0b1b2a",
+      "function_ea": "0x16e0",
+      "gate_ea": "0x1578",
+      "gate_function_ea": "0x1520",
+      "callers": [
+        "0x16f0"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6732,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x157a",
+          "call_site_ea": "0x159c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1578",
+          "witness_hex": "8c94eabf53bac65a5184a6e794a72e06"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s10/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s11",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 11,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s11/oracle.so",
+      "oracle_sha256": "7c5b4e704c2796746ec84a03f73f41dfa815eba5b0cca752048d8d9fe207ecca",
+      "model": "eval/out/v7/v7_gate_s11/libv7_gate_s11.so",
+      "model_sha256": "dba5d4bc05152d1ff33601b7a3c3f1157df074e1d1d3c1b7b3c001b8a450e8fa",
+      "lib": "eval/out/v7/v7_gate_s11/libv7_gate_s11.so",
+      "lib_sha256": "dba5d4bc05152d1ff33601b7a3c3f1157df074e1d1d3c1b7b3c001b8a450e8fa",
+      "function_ea": "0x1770",
+      "gate_ea": "0x1608",
+      "gate_function_ea": "0x15b0",
+      "callers": [
+        "0x1780"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6865,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x160a",
+          "call_site_ea": "0x162c",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1608",
+          "witness_hex": "ee64d6a91474f9e68393d8c2397aedf4"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s11/crash.casrep"
+    },
+    {
+      "id": "v7_gate_s12",
+      "family": "u64x2_simultaneous_add_rot",
+      "seed": 12,
+      "decompile_scope": "entry",
+      "oracle": "eval/out/v7/v7_gate_s12/oracle.so",
+      "oracle_sha256": "686881f779eaa124cb34bc362d6d4d9cf3c4d856558701780a1cd0f0db8b76e3",
+      "model": "eval/out/v7/v7_gate_s12/libv7_gate_s12.so",
+      "model_sha256": "bbf8c2efa6385b091cbc2c5947429119ebb74e59e0a4017eafea34ceb3feaeaa",
+      "lib": "eval/out/v7/v7_gate_s12/libv7_gate_s12.so",
+      "lib_sha256": "bbf8c2efa6385b091cbc2c5947429119ebb74e59e0a4017eafea34ceb3feaeaa",
+      "function_ea": "0x17f0",
+      "gate_ea": "0x1688",
+      "gate_function_ea": "0x1630",
+      "callers": [
+        "0x1800"
+      ],
+      "is_call": true,
+      "chain": [
+        "gated",
+        "pi_dispatch",
+        "pi_parse",
+        "pi_verify",
+        "pi_gate_core"
+      ],
+      "chain_depth": 4,
+      "functions": 217,
+      "objdump_lines": 6996,
+      "truth": {
+        "c1": {
+          "fault_ea": "0x168a",
+          "call_site_ea": "0x16ac",
+          "is_call": true
+        },
+        "t1": {
+          "sources": [
+            "arg0",
+            "arg1"
+          ],
+          "decoys": [
+            "arg2"
+          ]
+        },
+        "g1": {
+          "gate_ea": "0x1688",
+          "witness_hex": "59d927ba438a61ebd408812fd83f618f"
+        }
+      },
+      "casrep": "eval/out/v7/v7_gate_s12/crash.casrep"
+    }
+  ]
+}

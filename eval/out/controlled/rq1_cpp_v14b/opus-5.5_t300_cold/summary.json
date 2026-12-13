@@ -1,0 +1,59 @@
+{
+  "suite": "rq1_cpp_v14b",
+  "agent_host": "pi --print --mode json inside symmetric Linux bwrap (RO /, masked ground truth)",
+  "model_alias": "opus-5.5",
+  "model_uid": "yeta/opus5.5",
+  "model_label": "Claude Opus 5.5",
+  "cold_idb": true,
+  "timeout_s": 300,
+  "compactions": 1,
+  "run_id": null,
+  "corpus_sha256": "b0ebb80d73a1212647d5f51cb4a1a453a64e757f98259b97d925bb6b73b9bafe",
+  "n": 12,
+  "arms": {
+    "bare_bwrap": {
+      "completed": 12,
+      "exact": 5,
+      "rate": 0.4167,
+      "mean_jaccard": 0.5786,
+      "timeouts": 2,
+      "median_wall_s": 222.1,
+      "iqr_wall_s": [
+        137.35,
+        274.84
+      ],
+      "median_tokens_all": 526808.5,
+      "median_tokens_nontimeout": 491974.0,
+      "total_tokens_sum": 6359007,
+      "total_estimated_cost_usd": 9.1153
+    }
+  },
+  "by_kind": {
+    "reach": {
+      "bare_bwrap": {
+        "n": 8,
+        "exact": 3
+      }
+    },
+    "callers": {
+      "bare_bwrap": {
+        "n": 4,
+        "exact": 2
+      }
+    }
+  },
+  "by_group": {
+    "tinyxml2": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 3
+      }
+    },
+    "leveldb": {
+      "bare_bwrap": {
+        "n": 6,
+        "exact": 2
+      }
+    }
+  }
+}

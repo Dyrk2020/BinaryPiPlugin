@@ -1,0 +1,265 @@
+{
+ "schema": "pi.eval.v8plus_verify/1",
+ "corpus": "eval/out/corpus_v8plus.json",
+ "targets": 24,
+ "recomputed_exactly": 24,
+ "positive_exact": 24,
+ "perturbed_rejected": 24,
+ "empty_rejected": 24,
+ "naive_differing": 24,
+ "naive_rejected": 24,
+ "objdump_callers_targets": 8,
+ "objdump_exact": 4,
+ "objdump_superset": 4,
+ "problems": [],
+ "rows": [
+  {
+   "id": "v8p_qemu_aarch64_callers_d1a80",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_exact"
+   ]
+  },
+  {
+   "id": "v8p_qemu_aarch64_callers_29dcc0",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_exact"
+   ]
+  },
+  {
+   "id": "v8p_qemu_aarch64_reach_1c0da0_k2",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_qemu_aarch64_reach_3a5450_k3",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_qemu_aarch64_xrefs_405020",
+   "kind": "xrefs",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_qemu_aarch64_depth_5",
+   "kind": "depth_count",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libzstd_callers_1aee0",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_stub_routed"
+   ]
+  },
+  {
+   "id": "v8p_libzstd_callers_7ecd0",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_stub_routed"
+   ]
+  },
+  {
+   "id": "v8p_libzstd_reach_1aa10_k3",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libzstd_reach_1ba80_k3",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libzstd_xrefs_9dbe0",
+   "kind": "xrefs",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libzstd_depth_9",
+   "kind": "depth_count",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libsqlite3_callers_14b90",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_stub_routed"
+   ]
+  },
+  {
+   "id": "v8p_libsqlite3_callers_16e50",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_stub_routed"
+   ]
+  },
+  {
+   "id": "v8p_libsqlite3_reach_32bd0_k3",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libsqlite3_reach_4abb0_k3",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libsqlite3_xrefs_ef380",
+   "kind": "xrefs",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_libsqlite3_depth_4",
+   "kind": "depth_count",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_sqlite3_callers_4edf0",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_exact"
+   ]
+  },
+  {
+   "id": "v8p_sqlite3_callers_57570",
+   "kind": "callers",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected",
+    "objdump_exact"
+   ]
+  },
+  {
+   "id": "v8p_sqlite3_reach_57040_k2",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_sqlite3_reach_77ba0_k3",
+   "kind": "reach",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_sqlite3_xrefs_142ce0",
+   "kind": "xrefs",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  },
+  {
+   "id": "v8p_sqlite3_depth_8",
+   "kind": "depth_count",
+   "checks": [
+    "recompute",
+    "positive",
+    "perturbed_rejected",
+    "empty_rejected"
+   ]
+  }
+ ]
+}
