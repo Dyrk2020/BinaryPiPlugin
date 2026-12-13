@@ -23,7 +23,7 @@ All primary evaluations hold the agent host (**`Pi CLI`** `--print --mode json -
 | **RQ1d. Localized 1–3 Fn Boundary** (`v7, v9–v12`, $N=84$ negative controls) | Parity on localized tasks | Parity (`12/12` on `v7`) | **`-31.7%` mean tokens** (`$0.039` $\to$ `$0.026`/q on `v7`) | $p \ge 0.18$ (honest boundary) |
 | **RQ2a. 4-Arm Control-Plane Ablation** (`A0` Bare $\to$ `A2` Hand JSON $\to$ `A3` `draft_claim`, $N=24$) | `13/24` (`A0`) / `16/24` (`A2` trap) | **`24/24` (`100%` acc), `23/24` (`95.8%` Zero-IDA)** | `$6.14` (`A2`) $\to$ **`$4.10` (`A3`, `-33.2%`)** | **$9.77 \times 10^{-4}$** (`A3` vs `A0`) |
 | **RQ2b. 3-Hop Context-Compaction Decay** (`full` $\to$ `<=80w` $\to$ `<=45w`, $N=24$ at Hop 3) | `9/24` (`37.5%`, **`54.2%` overclaim** prose) | **`24/24` (`100%`, `0.0%` overclaim)** | `$0.039`/q (DS) \| `$0.322`/q (Opus) across 3 hops | **$6.10 \times 10^{-5}$** |
-| **RQ3. vs. Official Hex-Rays IDA MCP** (`HexRaysSA/ida-mcp`, `180 s` Cold IDB, $N=24$) | `11/24` (`45.8%` acc, **`0/24` Zero-IDA**) | **`23/24` (`95.8%` acc, `23/24` Zero-IDA, `1.6x`)** | `-24.1%` med. tokens \| **`-27.6%` med. $/query** | **$4.88 \times 10^{-4}$ / $2.38 \times 10^{-7}$** |
+| **RQ3. vs. Official Hex-Rays IDA MCP** (`HexRaysSA/ida-mcp`, `180 s` Cold IDB, $N=24$) | `11/24` (`45.8%` acc, **`0/24` Zero-IDA**) | **`23/24` (`95.8%` acc, `23/24` Zero-IDA, `1.4x–1.8x`)** | `-22.7%` to `-26.4%` med. tok \| **`-27.6%` med. $/query** | **$4.88 \times 10^{-4}$ / $2.38 \times 10^{-7}$** |
 | **RQ4. Sidecar, `-O2` `ptrace` & Security** (Deterministic systems & `audit-pilot`) | `0%` `LD_PRELOAD` on `-O2` inlined `cmp` | **`0.443 ms`** warm graph query; **`100%`** `-O2` `ptrace`; **`8/8`** security gates | Zero LLM tokens (`2.43 s` full 8-gate pilot) | `26/26` `pytest` + `2/2` Node |
 
 ---
@@ -94,7 +94,7 @@ Verify deterministic scorers, extension contracts, DWARF ground-truth registrati
 # 1. Offline Zero-IDA claim ledger replay inside Linux bwrap (unset IDADIR explicitly)
 env -u IDADIR bash fixtures/retained_state_qa/verify_no_ida.sh
 
-# 2. Scorer self-tests (28/28 assertions executing real stripped ELF binaries)
+# 2. Scorer self-tests (26/26 assertions executing real stripped ELF binaries)
 .venv/bin/python eval/score.py --selftest
 
 # 3. Node extension contract & 64 KiB / path-containment tests (2/2)
